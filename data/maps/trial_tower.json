@@ -37,13 +37,14 @@
     {
       "id": "to_trial_observatory",
       "rect": [
-        773,
-        190,
-        126,
-        92
+        800,
+        254,
+        72,
+        44
       ],
       "target": "trial_observatory",
-      "target_spawn": "default"
+      "target_spawn": "default",
+      "interaction_padding": 26
     }
   ],
   "collision_rects": [
@@ -76,6 +77,36 @@
       839,
       644,
       102
+    ],
+    [
+      792,
+      145,
+      88,
+      40
+    ],
+    [
+      784,
+      186,
+      17,
+      75
+    ],
+    [
+      871,
+      186,
+      17,
+      75
+    ],
+    [
+      776,
+      261,
+      17,
+      35
+    ],
+    [
+      879,
+      261,
+      17,
+      35
     ]
   ],
   "objects": [],
@@ -148,9 +179,9 @@
   ],
   "decals": [
     {
-      "image": "assets/maps/portals/observatory_gate.png",
-      "x": 781,
-      "y": 152
+      "image": "assets/maps/portals/observatory_stairs.png",
+      "x": 776,
+      "y": 122
     }
   ],
   "story_points": [
@@ -160,7 +191,7 @@
         520
       ],
       "label": "觀測筆記",
-      "text": "筆記寫著：古代法師用星圖校準守門人。塔北的傳送門通往原本的觀測室。",
+      "text": "筆記寫著：古代法師用星圖校準守門人。塔北的石梯通往原本的觀測室。",
       "flag": "star_tower_record"
     }
   ],
