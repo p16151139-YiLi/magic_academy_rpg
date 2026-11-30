@@ -119,6 +119,38 @@
         320
       ],
       "level": 7
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        350,
+        490
+      ],
+      "level": 7
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        525,
+        405
+      ],
+      "level": 7
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1390,
+        470
+      ],
+      "level": 7
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1145,
+        415
+      ],
+      "level": 7
     }
   ],
   "story_points": [

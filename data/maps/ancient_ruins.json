@@ -136,6 +136,38 @@
         445
       ],
       "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        485,
+        515
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        580,
+        345
+      ],
+      "level": 2
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        980,
+        290
+      ],
+      "level": 2
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        1260,
+        540
+      ],
+      "level": 2
     }
   ],
   "defeat_exit": "to_meadow"
