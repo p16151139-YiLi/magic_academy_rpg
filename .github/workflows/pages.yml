@@ -24,6 +24,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Build Pygame browser bundle
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
           python -m pip install pygbag==0.9.3
           python tools/install_tc_font.py
           mkdir -p browser-stage/gatekeeper_qa/assets/characters/gatekeeper
