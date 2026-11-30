@@ -1,25 +1,13 @@
 
 import pygame
-from pathlib import Path
 
 from scenes.scene_base import BaseScene
+from ui.character_portrait import CharacterPortraitManager
 from ui.menu_art import draw_academy_backdrop, draw_arcane_star, draw_etched_panel, draw_meter
 from systems.class_selection_bridge import ClassSelectionBridge
 
 
 class ClassSelectionScene(BaseScene):
-
-    CLASS_IDS = [
-        "balanced_mage",
-        "melee_mage",
-        "ranged_mage",
-    ]
-
-    PORTRAIT_FILES = [
-        "balanced_mage_portrait.png",
-        "melee_mage_portrait.png",
-        "ranged_mage_portrait.png",
-    ]
 
     def __init__(self, ctx):
         super().__init__(ctx)
@@ -55,27 +43,7 @@ class ClassSelectionScene(BaseScene):
             },
         ]
 
-        root = Path(__file__).resolve().parents[1]
-        portrait_dir = root / "assets/characters/portraits"
-
-        self.portraits = []
-
-        for filename in self.PORTRAIT_FILES:
-            image_path = portrait_dir / filename
-
-            if image_path.exists():
-                image = pygame.image.load(
-                    str(image_path)
-                ).convert_alpha()
-
-                # 保留像素風格
-                image = pygame.transform.scale(
-                    image, (154, 154)
-                )
-            else:
-                image = None
-
-            self.portraits.append(image)
+        self.portraits = CharacterPortraitManager()
 
     def draw_background(self):
         screen = self.ctx.screen
@@ -169,23 +137,9 @@ class ClassSelectionScene(BaseScene):
 
         draw_etched_panel(screen, portrait_box, selected=False, edge=12)
 
-        portrait = self.portraits[index]
+        portrait = self.portraits.get_portrait(info["id"], (154, 154))
+        screen.blit(portrait, portrait.get_rect(center=portrait_box.center))
 
-        if portrait is not None:
-            portrait_rect = portrait.get_rect(
-                center=portrait_box.center
-            )
-            screen.blit(portrait, portrait_rect)
-        else:
-            ctx.draw_text(
-                "角色立繪",
-                ctx.font_small,
-                self.gray,
-                portrait_box.centerx,
-                portrait_box.centery
-            )
-
-        # 分隔線
         draw_meter(screen, pygame.Rect(rect.left + 25, top + 251, rect.width - 50, 2),
                    1.0, theme["accent"])
 
@@ -305,10 +259,11 @@ class ClassSelectionScene(BaseScene):
     def confirm_selection(self):
         selected_index = self.ctx.selected_class
 
-        if not 0 <= selected_index < 3:
+        if not 0 <= selected_index < len(self.cards):
             return None
 
-        selected_id = self.CLASS_IDS[selected_index]
+        selected_class = self.ctx.classes[selected_index]
+        selected_id = selected_class["id"]
 
         # 正式套用職業資料
         try:
@@ -321,9 +276,7 @@ class ClassSelectionScene(BaseScene):
             return None
 
         # 保留原本的職業資料
-        self.ctx.selected_character_class = (
-            self.ctx.classes[selected_index]
-        )
+        self.ctx.selected_character_class = selected_class
 
         self.ctx.selected_class_id = selected_id
 
