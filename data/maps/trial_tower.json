@@ -96,6 +96,22 @@
         390
       ],
       "level": 5
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        495,
+        590
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1120,
+        600
+      ],
+      "level": 5
     }
   ],
   "decals": [

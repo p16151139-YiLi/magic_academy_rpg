@@ -283,7 +283,7 @@
       "talk_animation": true,
       "dialogue_profile": "erin",
       "hair_style": "波浪盤髮",
-      "counter_prompt_offset_y": 77,
+      "counter_prompt_offset_y": 98,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 108,

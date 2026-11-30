@@ -77,6 +77,25 @@ def _key(path):
     return PREFIX + path.as_posix().split('/data/')[-1]
 
 
+def _restore_browser_text(value):
+    # Earlier WebAssembly builds transported UTF-8 as Latin-1 repeatedly.
+    if isinstance(value, dict):
+        return {key: _restore_browser_text(text) for key, text in value.items()}
+    if isinstance(value, list):
+        return [_restore_browser_text(text) for text in value]
+    if not isinstance(value, str):
+        return value
+    decoded = value
+    while not decoded.isascii():
+        try:
+            decoded = decoded.encode('latin-1').decode('utf-8')
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            break
+        if any('㐀' <= char <= '鿿' for char in decoded):
+            return decoded
+    return value
+
+
 def read_json(path, default=None, *, slot=None):
     slot = _active_slot if slot is None else slot
     path = _slot_path(Path(path), slot)
@@ -85,7 +104,7 @@ def read_json(path, default=None, *, slot=None):
         try:
             saved = storage.getItem(_key(path))
             if saved is not None and str(saved) not in ('null', 'undefined', 'None', ''):
-                return json.loads(str(saved))
+                return _restore_browser_text(json.loads(str(saved)))
         except Exception as ex:
             print('localStorage read failed', type(ex).__name__)
     try:
@@ -102,7 +121,7 @@ def write_json(path, data):
     storage = _storage()
     if storage is not None and '/data/' in path.as_posix():
         try:
-            storage.setItem(_key(path), dumped)
+            storage.setItem(_key(path), json.dumps(data, ensure_ascii=True))
             saved_browser = True
         except Exception as ex:
             print('localStorage write failed', type(ex).__name__)

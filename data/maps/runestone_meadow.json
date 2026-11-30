@@ -108,6 +108,22 @@
         380
       ],
       "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        360,
+        470
+      ],
+      "level": 2
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        1195,
+        290
+      ],
+      "level": 2
     }
   ],
   "defeat_exit": "to_entrance"

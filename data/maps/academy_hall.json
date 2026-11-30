@@ -414,7 +414,7 @@
       "name": "菲雅・洛斯",
       "role": "visitor",
       "position": [
-        495,
+        502,
         585
       ],
       "pose": "sit",
@@ -446,7 +446,6 @@
         "runtime_sdl_visual_review_required": true,
         "preserve_original_art_and_identity": true
       },
-      "sprite_pose_adjust_y_px": -20,
       "scale_check_v9848": {
         "player_standing_visible_height_px": 90,
         "artwork_form": "seated_full_body",
@@ -467,7 +466,7 @@
       "name": "亞登・莫雷",
       "role": "visitor",
       "position": [
-        1162,
+        1182,
         585
       ],
       "pose": "sit",
@@ -499,7 +498,6 @@
         "runtime_sdl_visual_review_required": true,
         "preserve_original_art_and_identity": true
       },
-      "sprite_pose_adjust_y_px": -20,
       "scale_check_v9848": {
         "player_standing_visible_height_px": 90,
         "artwork_form": "seated_full_body",
@@ -997,10 +995,10 @@
       "depth_y": 217,
       "collision_rects": [
         [
-          8,
+          5,
           132,
-          129,
-          19
+          138,
+          20
         ]
       ],
       "collision_type": "precise_footprint",
@@ -1023,10 +1021,10 @@
       "depth_y": 218,
       "collision_rects": [
         [
-          8,
+          5,
           133,
-          132,
-          19
+          141,
+          20
         ]
       ],
       "collision_type": "precise_footprint",
@@ -1169,49 +1167,49 @@
     {
       "id": "hall_bench_seat_01",
       "image": "assets/maps/furniture/academy_bench_variant.png",
-      "x": 455,
+      "x": 462,
       "y": 515,
       "width": 80,
       "height": 90,
       "facing": "down",
       "seat_anchor": [
-        495,
+        502,
         585
       ],
       "occupied_by": "visitor_faye",
       "virtual_seat": true,
       "collision_rects": [],
       "seat_block_rect": [
-        479,
+        486,
         585,
         32,
         12
       ],
-      "seated_foot_offset_y": 35,
+      "seated_foot_offset_y": 23,
       "chair_art_version": "generated_hall_bench"
     },
     {
       "id": "hall_bench_seat_02",
       "image": "assets/maps/furniture/academy_bench_variant.png",
-      "x": 1122,
+      "x": 1142,
       "y": 515,
       "width": 80,
       "height": 90,
       "facing": "down",
       "seat_anchor": [
-        1162,
+        1182,
         585
       ],
       "occupied_by": "visitor_arden",
       "virtual_seat": true,
       "collision_rects": [],
       "seat_block_rect": [
-        1146,
+        1166,
         585,
         32,
         12
       ],
-      "seated_foot_offset_y": 35,
+      "seated_foot_offset_y": 23,
       "chair_art_version": "generated_hall_bench"
     }
   ],
@@ -1294,6 +1292,18 @@
       515,
       44,
       36
+    ],
+    [
+      531,
+      120,
+      138,
+      78
+    ],
+    [
+      1020,
+      120,
+      141,
+      79
     ]
   ],
   "collision_source": "painted_world_plus_structural_colliders_v986",
