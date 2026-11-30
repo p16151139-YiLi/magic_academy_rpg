@@ -29,7 +29,12 @@ jobs:
           mkdir -p browser-stage/gatekeeper_qa/assets/characters/gatekeeper
           cp -r main.py settings.py scenes systems ui characters utils ai maps assets data browser-stage/
           cp -r gatekeeper_qa/assets/characters/gatekeeper/phase1 browser-stage/gatekeeper_qa/assets/characters/gatekeeper/
-          python -m pygbag --build --title "Magic Academy" browser-stage
+          find browser-stage/assets/audio -name '*.wav' -print0 | while IFS= read -r -d '' sound; do
+            ffmpeg -nostdin -v error -i "$sound" -c:a libvorbis "${sound%.wav}.ogg"
+            rm "$sound"
+          done
+          find browser-stage -name '*.py' -print0 | xargs -0 sed -i 's/\.wav/\.ogg/g'
+          python -m pygbag --build --width 1280 --height 720 --title "Magic Academy" browser-stage
           test -s browser-stage/build/web/index.html
           test -s browser-stage/build/web/browser-stage.apk
       - uses: actions/upload-pages-artifact@v3
