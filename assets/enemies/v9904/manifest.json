@@ -1,0 +1,314 @@
+{
+  "mana_slime": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "mana_slime_move_4dir_6.png",
+    "attack": "mana_slime_attack_4dir_6.png",
+    "original_source": "original_source/魔法藍紫史萊姆八向攻擊動畫圖集.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "training_doll": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "training_doll_move_4dir_6.png",
+    "attack": "training_doll_attack_4dir_6.png",
+    "original_source": "original_source/魔法訓練木偶八方向動作精靈表.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "runaway_grimoire": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "runaway_grimoire_move_4dir_6.png",
+    "attack": "runaway_grimoire_attack_4dir_6.png",
+    "original_source": "original_source/紫霧魔典逃亡者動畫精靈表.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "rune_wisp": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "rune_wisp_move_4dir_6.png",
+    "attack": "rune_wisp_attack_4dir_6.png",
+    "original_source": "original_source/符文靈晶精靈八向攻擊動畫圖集.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "stone_sentinel": {
+    "cell": [
+      160,
+      160
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      80,
+      142
+    ],
+    "walk_stride_px": 15,
+    "move": "stone_sentinel_move_4dir_6.png",
+    "attack": "stone_sentinel_attack_4dir_6.png",
+    "original_source": "original_source/石甲哨兵_行走與重擊動作精靈表.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "shadow_arcanist": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "shadow_arcanist_move_4dir_6.png",
+    "attack": "shadow_arcanist_attack_4dir_6.png",
+    "original_source": "original_source/影之秘術師八向施法動畫圖集.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "crystal_hound": {
+    "cell": [
+      160,
+      160
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      80,
+      142
+    ],
+    "walk_stride_px": 15,
+    "move": "crystal_hound_move_4dir_6.png",
+    "attack": "crystal_hound_attack_4dir_6.png",
+    "original_source": "original_source/紫晶獵犬奔襲攻擊精靈圖集.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "ancient_construct": {
+    "cell": [
+      160,
+      160
+    ],
+    "frames": 6,
+    "attack_frames": 6,
+    "attack_phase_counts": [
+      3,
+      2,
+      1
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      80,
+      142
+    ],
+    "walk_stride_px": 15,
+    "move": "ancient_construct_move_4dir_6.png",
+    "attack": "ancient_construct_attack_4dir_6.png",
+    "original_source": "original_source/遠古符文機械魔像精靈表.png",
+    "status": "AI-generated body animation (move+attack), headless atlas QA only"
+  },
+  "elite_training_doll": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 12,
+    "attack_phase_counts": [
+      3,
+      7,
+      2
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "elite_training_doll_move_4dir_6.png",
+    "attack": "elite_training_doll_attack_4dir_12.png",
+    "original_source": "original_source/木偶魔像六連擊像素動畫腳本.png",
+    "status": "same AI-generated body for move and attack; held frames preserve 12-step combo timing"
+  },
+  "elite_rune_guard": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 12,
+    "attack_phase_counts": [
+      3,
+      7,
+      2
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "elite_rune_guard_move_4dir_6.png",
+    "attack": "elite_rune_guard_attack_4dir_12.png",
+    "original_source": "original_source/紫晶符文守衛攻擊動畫精靈表.png",
+    "status": "same AI-generated body for move and attack; held frames preserve 12-step combo timing"
+  },
+  "elite_forbidden_arcanist": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "attack_frames": 12,
+    "attack_phase_counts": [
+      3,
+      7,
+      2
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "foot_anchor": [
+      64,
+      114
+    ],
+    "walk_stride_px": 10,
+    "move": "elite_forbidden_arcanist_move_4dir_6.png",
+    "attack": "elite_forbidden_arcanist_attack_4dir_12.png",
+    "original_source": "original_source/紫晶禁術法師施法動畫精靈表格.png",
+    "status": "same AI-generated body for move and attack; held frames preserve 12-step combo timing",
+    "attack_variants": {
+      "elite_fan_bolts": "elite_forbidden_arcanist_attack_4dir_12.png",
+      "elite_forbidden_seal": "elite_forbidden_arcanist_attack_4dir_12.png"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "V9.8.74",
+  "baseline": "V9.8.73",
+  "intent": "stop abnormal before/after skill body twisting",
+  "changed": [
+    "removed upper-body rotation and seam compositing from both balanced forms",
+    "stable cast actor for all four facings",
+    "melee class no longer swaps actor to giant combined artwork",
+    "action frame 0 and frame 11 match original combat-ready actor for all directions"
+  ],
+  "unchanged": [
+    "skill damage and release timing",
+    "character collision boxes",
+    "seven maps, NPCs, shops, saves"
+  ],
+  "limits": [
+    "balanced front/back action source still uses existing V9.8.72 poses; new independently drawn keyframes not created",
+    "Pygame SDL visual playback not run in this environment"
+  ]
+}

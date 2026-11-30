@@ -1,0 +1,43 @@
+{
+  "version": "V9.8.89",
+  "base_version": "V9.8.88",
+  "purpose": "Magic Burst single-source actor ring / beam world origin alignment",
+  "range_px": 650,
+  "width_px": 72,
+  "release_seconds": 0.35,
+  "muzzle_offset_px": {
+    "down": [
+      0,
+      -41
+    ],
+    "left": [
+      -24,
+      -42
+    ],
+    "right": [
+      28,
+      -42
+    ],
+    "up": [
+      0,
+      -64
+    ]
+  },
+  "changes": [
+    "systems/burst_alignment.py",
+    "systems/combat_skills.py",
+    "systems/balanced_skill_art.py",
+    "tests/test_v9889_burst_muzzle_alignment.py",
+    "tests/test_v9887_burst_range_and_directions.py",
+    "tests/test_v9867_balanced_weapon_keyframes.py",
+    "tools/capture_v9889_burst_alignment_gamescene.py",
+    "Magic_Academy_RPG_V9_8_89_Colab_Real_GameScene_Burst_Alignment_Review.ipynb",
+    "V9_8_89_BURST_MUZZLE_ALIGNMENT_AND_QA.md",
+    "docs/burst_v9889/V9_8_89_Burst_Muzzle_Aligned_4Dir_Asset_QA_NOT_GameScene.png",
+    "docs/burst_v9889/V9_8_89_Left_Right_Muzzle_Join_QA_NOT_GameScene.png"
+  ],
+  "checked_actor_and_other_skill_art_unchanged": true,
+  "focused_tests_passed": 24,
+  "real_GameScene_draw_test_executed": false,
+  "qa_images": "asset composition only; not game screenshots"
+}

@@ -1,0 +1,298 @@
+{
+  "version": "V9.8.95",
+  "type": "mixed-existing-and-new-authored-ai-effect-only-sprites",
+  "notes": "ONE AI generated effect-only sheet integrated, all remaining active skills require future AI regeneration and actual GameScene capture; NOT fully visually approved.",
+  "sheets": [
+    {
+      "skill": "magic_bolt_cast",
+      "file": "assets/effects/skills/v9895/magic_bolt_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 118
+    },
+    {
+      "skill": "melee_mana_fortify",
+      "file": "assets/effects/skills/v9895/melee_mana_fortify_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 161
+    },
+    {
+      "skill": "melee_defense_conversion",
+      "file": "assets/effects/skills/v9895/melee_defense_conversion_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 166
+    },
+    {
+      "skill": "melee_empowered_slash",
+      "file": "assets/effects/skills/v9895/melee_empowered_slash_ai_authored_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 132,
+      "generation_method": "AI image generation; individual six-frame four-facing RGBA sheet",
+      "source_sha256": "72a3d3b709ddb1bbdcb0c6ae65b219946dde1b3991da2647f528c32517da0fc1"
+    },
+    {
+      "skill": "melee_last_stand",
+      "file": "assets/effects/skills/v9895/melee_last_stand_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 199
+    },
+    {
+      "skill": "ranged_meteor",
+      "file": "assets/effects/skills/v9895/ranged_meteor_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "world",
+      "world_size": 277
+    },
+    {
+      "skill": "ranged_mana_shield",
+      "file": "assets/effects/skills/v9895/ranged_mana_shield_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 184
+    },
+    {
+      "skill": "ranged_mana_shield_sustain",
+      "file": "assets/effects/skills/v9895/ranged_mana_shield_sustain_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 166
+    },
+    {
+      "skill": "balanced_form_to_melee",
+      "file": "assets/effects/skills/v9895/balanced_form_to_melee_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130
+    },
+    {
+      "skill": "balanced_form_to_ranged",
+      "file": "assets/effects/skills/v9895/balanced_form_to_ranged_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130
+    },
+    {
+      "skill": "balanced_arrow",
+      "file": "assets/effects/skills/v9895/balanced_arrow_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 126
+    },
+    {
+      "skill": "balanced_burst",
+      "file": "assets/effects/skills/v9895/balanced_burst_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 133
+    },
+    {
+      "skill": "balanced_slash",
+      "file": "assets/effects/skills/v9895/balanced_slash_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 155
+    },
+    {
+      "skill": "mana_recovery_pulse",
+      "file": "assets/effects/skills/v9895/mana_recovery_pulse_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 126
+    },
+    {
+      "skill": "ranged_staff_cast",
+      "file": "assets/effects/skills/v9895/ranged_staff_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 66
+    },
+    {
+      "skill": "ranged_focus",
+      "file": "assets/effects/skills/v9895/ranged_focus_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 102
+    },
+    {
+      "skill": "ranged_arcane_power",
+      "file": "assets/effects/skills/v9895/ranged_arcane_power_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 104
+    }
+  ]
+}

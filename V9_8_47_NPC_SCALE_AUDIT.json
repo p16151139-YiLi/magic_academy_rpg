@@ -1,0 +1,76 @@
+{
+  "version": "V9.8.47",
+  "baseline": "V9.8.46 full project",
+  "world_size": [
+    1280,
+    720
+  ],
+  "actual_player_alpha_box_96px": [
+    15,
+    3,
+    81,
+    93
+  ],
+  "actual_player_alpha_visible_height_px": 90,
+  "npc_count": 26,
+  "map_npc_target_heights_px": {
+    "academy_classroom": {
+      "oscar": 100,
+      "cora": 94,
+      "leo": 94,
+      "student_anya": 94,
+      "student_fio": 94,
+      "student_kati": 94,
+      "student_iven": 94,
+      "student_vira": 94,
+      "student_ron": 94
+    },
+    "academy_entrance": {
+      "guard": 95
+    },
+    "academy_hall": {
+      "edwin": 96,
+      "lia": 94,
+      "rain": 92,
+      "noah": 92,
+      "mira": 92,
+      "sophie": 92,
+      "visitor_faye": 84,
+      "visitor_arden": 84
+    },
+    "academy_library": {
+      "selena": 84,
+      "isaac": 94,
+      "nina": 85,
+      "lib14_library_assistant": 94,
+      "lib14_standing_scholar": 94
+    },
+    "item_shop": {
+      "erin": 108,
+      "berk": 92
+    },
+    "weapon_shop": {
+      "grant": 94
+    }
+  },
+  "unchanged_contract": [
+    "background",
+    "collision_rects",
+    "collision_metadata",
+    "furniture",
+    "objects",
+    "chairs",
+    "exits",
+    "spawn_points",
+    "layers",
+    "NPC IDs",
+    "names",
+    "sprite sources",
+    "poses",
+    "seat anchors",
+    "world positions",
+    "dialogues"
+  ],
+  "scope": "Art-size review with data-only scaling; no new images generated or map furniture modified",
+  "validation": "Pygame SDL game captures supplied as Colab tools but not executable in current offline environment; static tests only run locally"
+}

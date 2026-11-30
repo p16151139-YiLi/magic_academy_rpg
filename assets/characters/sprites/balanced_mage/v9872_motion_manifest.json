@@ -1,0 +1,54 @@
+{
+  "version": "V9.8.72",
+  "class_id": "balanced_mage",
+  "source": "V9.8.71",
+  "combat_walk": {
+    "files": [
+      "combat_walk_melee.png",
+      "combat_walk_ranged.png"
+    ],
+    "frames_per_facing": 6,
+    "facings": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "cell_size": [
+      96,
+      96
+    ]
+  },
+  "combat_actions": {
+    "files": [
+      "combat_action_melee.png",
+      "combat_action_ranged.png"
+    ],
+    "frames_per_facing": 12,
+    "facings": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "cell_size": [
+      160,
+      112
+    ]
+  },
+  "events_preserved": {
+    "balanced_slash": {
+      "event_time": 0.40833333333333327,
+      "frame_zero_based": 7
+    },
+    "balanced_arrow": {
+      "event_time": 0.3,
+      "frame_zero_based": 9
+    }
+  },
+  "limitations": [
+    "Side melee swing uses artist-authored new poses, mirrored left.",
+    "Down/up melee and bow animations are adapted from existing in-game directional sprites rather than individually hand-drawn.",
+    "Pygame runtime validation pending."
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "V9.8.98",
+  "method": "Pillow-backed loader compatibility test, not pygame/SDL",
+  "manifests_loaded": 20,
+  "draw_blit_calls": 482,
+  "frame_counts": "PASS",
+  "approved_actor_no_double_draw": "PASS",
+  "magic_bolt_projectile_loader": "PASS",
+  "melee_buff_sustain": "PASS",
+  "real_game_screenshot_captured": false
+}

@@ -1,5 +1,6 @@
 import pygame
 from scenes.scene_base import BaseScene
+from ui.menu_art import draw_academy_backdrop, draw_etched_panel, draw_arcane_star
 
 
 class CreditsScene(BaseScene):
@@ -20,42 +21,9 @@ class CreditsScene(BaseScene):
         screen = ctx.screen
         mouse = pygame.mouse.get_pos()
 
-        screen.fill((15, 13, 35))
+        draw_academy_backdrop(screen)
 
-        # 背景魔法圓環
-        pygame.draw.circle(
-            screen, (35, 30, 70), (640, 360), 330
-        )
-        pygame.draw.circle(
-            screen, (75, 60, 115), (640, 360), 310, 2
-        )
-
-        # 面板陰影
-        pygame.draw.rect(
-            screen, (7, 7, 20),
-            self.panel.move(8, 10),
-            border_radius=18
-        )
-
-        # 主面板
-        pygame.draw.rect(
-            screen, (28, 24, 57),
-            self.panel,
-            border_radius=18
-        )
-        pygame.draw.rect(
-            screen, self.gold,
-            self.panel, 3,
-            border_radius=18
-        )
-
-        # 內框
-        pygame.draw.rect(
-            screen, (85, 68, 120),
-            self.panel.inflate(-18, -18),
-            1,
-            border_radius=14
-        )
+        draw_etched_panel(screen, self.panel)
 
         ctx.draw_text(
             "製作團隊",
@@ -64,10 +32,7 @@ class CreditsScene(BaseScene):
             640, 165
         )
 
-        pygame.draw.line(
-            screen, self.gold,
-            (400, 220), (880, 220), 2
-        )
+        draw_arcane_star(screen, (640, 220), 22)
 
         ctx.draw_text(
             "Magic Academy",
@@ -99,20 +64,7 @@ class CreditsScene(BaseScene):
 
         hovered = self.back_button.collidepoint(mouse)
 
-        pygame.draw.rect(
-            screen,
-            (105, 82, 42) if hovered else (45, 38, 80),
-            self.back_button,
-            border_radius=12
-        )
-
-        pygame.draw.rect(
-            screen,
-            self.bright_gold if hovered else self.gold,
-            self.back_button,
-            2,
-            border_radius=12
-        )
+        draw_etched_panel(screen, self.back_button, selected=hovered)
 
         ctx.draw_text(
             "返回主選單",

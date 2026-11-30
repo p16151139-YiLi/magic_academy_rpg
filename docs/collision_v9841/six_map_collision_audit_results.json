@@ -1,0 +1,123 @@
+{
+  "version": "V9.8.41",
+  "player_footbox": [
+    24,
+    18
+  ],
+  "method": "actual runtime MapManager + furniture/chair geometry; 8px reachability grid; route and interaction checks",
+  "note": "Static geometry verification only. Pygame gameplay and dynamic semi-transparent masks remain unverified.",
+  "maps": [
+    {
+      "map": "academy_entrance",
+      "name": "魔法學院入口",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 16,
+      "background_footprints": 4,
+      "independent_furniture": 3,
+      "chair_parts": 0,
+      "total_exact_rectangles": 23,
+      "spawns": 2,
+      "exits": 1,
+      "npcs": 1,
+      "reachable_centers_from_default": 12115,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": [
+        "entrance_pillar_left",
+        "entrance_pillar_right"
+      ]
+    },
+    {
+      "map": "academy_hall",
+      "name": "魔法學院中央大廳",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 18,
+      "background_footprints": 5,
+      "independent_furniture": 2,
+      "chair_parts": 2,
+      "total_exact_rectangles": 27,
+      "spawns": 6,
+      "exits": 5,
+      "npcs": 8,
+      "reachable_centers_from_default": 13707,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": []
+    },
+    {
+      "map": "academy_library",
+      "name": "古代魔法圖書館",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 5,
+      "background_footprints": 0,
+      "independent_furniture": 28,
+      "chair_parts": 31,
+      "total_exact_rectangles": 64,
+      "spawns": 1,
+      "exits": 1,
+      "npcs": 5,
+      "reachable_centers_from_default": 10838,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": [
+        "lib13_stack_L1",
+        "lib13_stack_L2",
+        "lib13_stack_L3",
+        "lib13_stack_R1",
+        "lib13_stack_R2",
+        "lib13_stack_R3"
+      ]
+    },
+    {
+      "map": "academy_classroom",
+      "name": "魔法教室",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 55,
+      "background_footprints": 0,
+      "independent_furniture": 54,
+      "chair_parts": 52,
+      "total_exact_rectangles": 161,
+      "spawns": 1,
+      "exits": 1,
+      "npcs": 9,
+      "reachable_centers_from_default": 10669,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": []
+    },
+    {
+      "map": "item_shop",
+      "name": "星露雜貨店",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 6,
+      "background_footprints": 942,
+      "independent_furniture": 0,
+      "chair_parts": 0,
+      "total_exact_rectangles": 948,
+      "spawns": 1,
+      "exits": 1,
+      "npcs": 2,
+      "reachable_centers_from_default": 7679,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": []
+    },
+    {
+      "map": "weapon_shop",
+      "name": "赤鐵武器鋪",
+      "width": 1672,
+      "height": 941,
+      "static_architecture": 14,
+      "background_footprints": 627,
+      "independent_furniture": 0,
+      "chair_parts": 0,
+      "total_exact_rectangles": 641,
+      "spawns": 1,
+      "exits": 1,
+      "npcs": 1,
+      "reachable_centers_from_default": 8467,
+      "open_aisle_samples": 3,
+      "upper_fade_objects": []
+    }
+  ]
+}

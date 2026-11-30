@@ -1,0 +1,13 @@
+{
+  "version": "V9.8.98",
+  "runtime_effect_sheets": 14,
+  "event_effect_sheets": 6,
+  "integrated_ai_sheets": 12,
+  "sprite_frame_cells_checked": 672,
+  "approved_files_hash_checked": 10,
+  "gameplay_event_to_sprite_id": "PASS",
+  "runtime_path": "assets/effects/skills/v9898",
+  "actual_pygame_gamescene_executed": false,
+  "actual_game_screenshots_captured": false,
+  "visual_acceptance": "PENDING REAL SDL GAME RENDER"
+}

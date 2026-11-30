@@ -1,0 +1,102 @@
+{
+  "schema": "gatekeeper_animation_assets_v1",
+  "status": "technical_preview_not_game_visual_approved",
+  "actor_direction_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "source_actor_action_frames": 6,
+  "actor_cell_size": 320,
+  "actor_sheets": {
+    "charged_slash": "assets/characters/gatekeeper/phase1/charged_slash_4dir_6f_rgba.png",
+    "equipment_break": "assets/characters/gatekeeper/phase1/equipment_break_4dir_6f_rgba.png",
+    "fire_rain": "assets/characters/gatekeeper/phase1/fire_rain_4dir_6f_rgba.png",
+    "lightning": "assets/characters/gatekeeper/phase1/lightning_4dir_6f_rgba.png",
+    "binding_strike": "assets/characters/gatekeeper/phase1/binding_strike_4dir_6f_rgba.png",
+    "core_cycle": "assets/characters/gatekeeper/phase1/core_cycle_4dir_6f_rgba.png",
+    "ultimate_slash_exploration": "assets/characters/gatekeeper/phase1/ultimate_slash_exploration_4dir_6f_rgba.png"
+  },
+  "separate_effects": {
+    "binding_projectile": {
+      "file": "assets/effects/gatekeeper/binding_projectile_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "binding_impact": {
+      "file": "assets/effects/gatekeeper/binding_impact_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "lightning_warning": {
+      "file": "assets/effects/gatekeeper/lightning_warning_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "lightning_strike": {
+      "file": "assets/effects/gatekeeper/lightning_strike_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 256,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "fire_warning": {
+      "file": "assets/effects/gatekeeper/fire_warning_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "fire_fall": {
+      "file": "assets/effects/gatekeeper/fire_fall_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 256,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "fire_impact": {
+      "file": "assets/effects/gatekeeper/fire_impact_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    },
+    "equipment_lock": {
+      "file": "assets/effects/gatekeeper/equipment_lock_8f.png",
+      "frames": 8,
+      "frame_width": 160,
+      "frame_height": 160,
+      "background": "transparent",
+      "contains_actor": false
+    }
+  },
+  "phase2": "phase2 transformed actor still requires visually consistent approved asset; no substitute from cinematic collage",
+  "legacy_error_corrected": "binding_strike=remote projectile, NOT melee sword attack",
+  "animation_isolated_tracks": {
+    "body": 1,
+    "mechanical_device": 1,
+    "effect_tracks": 2
+  },
+  "effect_rules": {
+    "binding_projectile": "spawn from boss cast -> fly -> terrain blocks -> on hit only bind",
+    "lightning": "capture player position -> fixed warning -> lightning at marked position",
+    "fire_rain": "random large area distinct valid ground positions; separate telegraphs and impacts",
+    "equipment_break": "100 percent equipment numeric buff suppression for 5 seconds, no damage"
+  },
+  "qa": "not actual GameScene.draw screenshots",
+  "binding_actor": "dedicated_AI_generated_4dir_cast_with_longsword_held_while_opposite_hand_casts"
+}

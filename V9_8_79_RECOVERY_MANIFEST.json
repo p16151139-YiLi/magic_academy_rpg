@@ -1,0 +1,94 @@
+{
+  "tag": "V9.8.79 RECOVERY BASELINE ONLY — NOT ANIMATION APPROVED",
+  "restored_entire_png_from_v9875": {
+    "assets/characters/sprites/balanced_mage/combat_action_melee.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "ddf0151f18a6aca0d97efb72b726778d113acd8aa84868a5ad963aa94cbe198d",
+      "bytes": 289924,
+      "size": [
+        1920,
+        448
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_action_ranged.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "4aea298a27449cfaab03f12f5b6c4df8eacca1994ddae44a337ccadf318755d2",
+      "bytes": 305368,
+      "size": [
+        1920,
+        448
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_cast_melee.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "bb36f3f38dc87de07ba465d7e28e1bb1cb47cc48f922a4d4a2819413b3181872",
+      "bytes": 67146,
+      "size": [
+        1280,
+        448
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_cast_ranged.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "51494f70e352971dfc6a600a776914d6e70220112ff2312ecc98f406052b2cd7",
+      "bytes": 70889,
+      "size": [
+        1280,
+        448
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_ready_melee.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "ce29a759379272cb4b3e5aded6520d5685778c47febeb839da6baf28e4595ea6",
+      "bytes": 52163,
+      "size": [
+        96,
+        384
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_ready_ranged.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "5bf44f52fa4302232d4557de53bc8022d68aacb96d175c90cf737cd44c27d7d0",
+      "bytes": 55729,
+      "size": [
+        96,
+        384
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_walk_melee.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "21d24690bf6821fa388d9d0a0488de2c5578c4d8ccc70a1ec931734b0d4a0d34",
+      "bytes": 113549,
+      "size": [
+        576,
+        384
+      ]
+    },
+    "assets/characters/sprites/balanced_mage/combat_walk_ranged.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "f3604a4a8e0696d544bdeb001dccd9653e98bb6938595c25bc36f305e433ba9f",
+      "bytes": 114345,
+      "size": [
+        576,
+        384
+      ]
+    },
+    "assets/characters/sprites/melee_mage/attack.png": {
+      "source": "V9.8.75 full uncut PNG",
+      "sha256": "95f546f675774c7f2d67aa5b77ddf1ab517b026f29e132c92c43e246e93e4ebd",
+      "bytes": 105405,
+      "size": [
+        384,
+        256
+      ]
+    }
+  },
+  "art_not_approved": [
+    "balanced slash 4-dir postures and slash arc",
+    "balanced bow 4-dir hand animation",
+    "melee mage enhanced slash VFX occlusion",
+    "full visual consistency"
+  ],
+  "actual_pygame_sdl_checked": false,
+  "gameplay_combat_code_unchanged": true
+}

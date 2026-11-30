@@ -1,0 +1,31 @@
+{
+  "version": "V9.8.60",
+  "base": "V9.8.58 full project ZIP",
+  "changed_files": [
+    "Magic_Academy_RPG_V9_8_60_Real_Pygame_Skill_Review_Colab.ipynb",
+    "README.md",
+    "V9_8_60_SKILL_SYSTEM_INTEGRATION.md",
+    "data/player/player_data.json",
+    "data/skills/skill_tree.json",
+    "scenes/game_scene.py",
+    "systems/character_progression.py",
+    "systems/combat_skill_renderer.py",
+    "systems/combat_skills.py",
+    "systems/player_class_manager.py",
+    "systems/player_world_bridge.py",
+    "systems/skill_quest_events.py",
+    "systems/skill_tree.py",
+    "tests/test_v9860_real_skill_rules.py",
+    "tools/capture_v9860_skill_game_sdl.py",
+    "ui/skill_tree_panel.py"
+  ],
+  "test_command": "python -m unittest tests.test_shopkeeper_v9838_contract tests.test_v9860_real_skill_rules tests.test_v9857_user_background_shop -v",
+  "tests_passed": 19,
+  "shopkeeper_v9838_separate_static": "passed",
+  "compileall": "passed",
+  "pygame_runtime": "not executed - pygame unavailable",
+  "story_quest_content": "pending",
+  "enemy_ai": "pending",
+  "final_vfx": "pending",
+  "maps_unchanged": true
+}

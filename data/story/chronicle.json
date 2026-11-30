@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "related_sources": {
+    "npc_greetings_and_optional_conversations": "data/npcs/dialogue_profiles.json",
+    "npc_quest_routing": "systems/npc_shop_system.py",
+    "reading_notes_and_manuscript_dialogue": "systems/academy_side_quests.py",
+    "observatory_interaction_text": ["data/maps/trial_tower.json", "data/maps/trial_observatory.json"]
+  },
+  "arcs": {
+    "academy_ruins": {
+      "title": "學院與遺跡",
+      "events": [
+        ["ancient_record", "艾德溫委託玩家到圖書館找伊薩克。"],
+        ["ancient_record_clue", "伊薩克交出與學院基礎魔法相符的符文抄本。"],
+        ["ancient_record_complete", "回報院長，完成新手任務並取得共通技能及初級勳章。"],
+        ["skill_quest_flags.breakthrough", "奧斯卡主持職業考核，通過後開放該職業技能。"],
+        ["ancient_ruins_cleared", "從學院入口穿過符石草甸，清理遺跡外庭。"],
+        ["gatekeeper_defeated", "擊敗密室守門人，取得鎧甲與需 Lv.30 研讀的技能書。"],
+        ["ruins_chapter_complete", "回報艾德溫，發現抄本的新符文。舊存檔亦可能使用 ancient_magic_ending。"]
+      ],
+      "open_threads": ["第二道符文指向星圖上被抹去的一顆星。缺失星位的原因尚未揭露。"]
+    },
+    "observatory": {
+      "title": "封存觀測塔與古代星象室",
+      "events": [
+        ["star_tower_record", "在封存觀測塔讀到古代法師用星圖校準守門人的紀錄。"],
+        ["star_west", "查閱古代星象室西側記錄。"],
+        ["star_east", "查閱古代星象室東側記錄。"],
+        ["star_chart", "在星象室查閱星圖。"],
+        ["star_chart_returned", "向艾德溫回報，拓本收入圖書館。"]
+      ],
+      "open_threads": ["星圖曾用於校準守門人。玩家可自由探索觀測區域。"]
+    },
+    "reading_notes": {
+      "title": "米菈的讀書筆記",
+      "events": [
+        ["side_quests.reading_notes:accepted", "米菈委託玩家找回遺落的練習筆記。"],
+        ["side_quests.reading_notes:recovered", "向圖書館的賽琳娜取回筆記。"],
+        ["side_quests.reading_notes:complete", "還給米菈並獲得 60 金幣。"]
+      ]
+    },
+    "star_manuscript": {
+      "title": "星印手稿",
+      "events": [
+        ["hidden_quest_attempts.star_manuscript", "完成古代魔法調查和讀書筆記後，可查閱古籍並進行一次隱藏判定。"],
+        ["hidden_skill_books.star_resonance", "判定成功取得星印手稿。"],
+        ["hidden_skills.star_resonance", "再次查閱可研讀手稿，習得幻步分身。"]
+      ]
+    },
+    "last_lantern": {
+      "title": "最後一盞燈",
+      "independent": true,
+      "events": [
+        ["lantern_wolf_defeated", "在戰鬥區域偶遇並首次擊敗 Lv.50 守燈之狼・赫洛，取得守燈旅靴。"],
+        ["lantern_wolf_curse", "全程未被赫洛命中時，留下永久詛咒。"],
+        ["lantern_wolf_story_read", "讀完提燈記憶，記下霧棲村並取得尋燈人勳章。"]
+      ],
+      "open_threads": ["霧棲村的位置與最後一名旅人的下落尚未揭露。後續延續獨立支線。"]
+    }
+  },
+  "scenes": {
+    "ruins_report": [
+      "艾德溫把抄本放到燈下，指著紙邊一條原先看不見的細線。「你解除密室封印後，這道符文才浮現。把你在密室看到的細節再說一遍。」",
+      "你說起守門人的核心短暫亮起時，牆上也出現了相同的輪廓。艾德溫找出觀測塔的舊圖，依著你的描述，把六個刻痕一一對齊。",
+      "圖上的六個刻痕都落在星位上。只有抄本最後那道符文對應的地方，被人從紙上仔細刮去。艾德溫用書籤標住空缺，收起抄本。",
+      "「大廳右側通往封存觀測塔。你可以繼續探索，有新發現再來找我。」你把空缺的位置抄進手冊。遺跡篇・未完待續。"
+    ],
+    "star_chart_report": [
+      "艾德溫請你把拓本攤開，指著環繞星位的刻度。「這些刻度用來校準守門人的核心。觀測員根據季節重畫刻度，密室才能維持穩定。」",
+      "他在拓本背面寫下你的名字與查閱日期。「我會把拓本收進圖書館。以後有人要比對刻度，就有完整的紀錄可查。」"
+    ],
+    "last_lantern_memory": [
+      "戰場上留下一盞還亮著的提燈。你碰到提柄，聽見遠處有人踩過碎石，眼前浮現一條霧中的山路。",
+      "赫洛蹲在路旁，提燈掛在牠胸前。每當有人走到岔路，牠就往回走幾步，等對方跟上才繼續帶路。",
+      "深夜，一個披斗篷的旅人把備用的燈油交給守夜人。他一邊收緊背袋，一邊望向山路。「我出去找最後一個人。你替我顧著燈。」",
+      "守夜人問什麼時候可以收燈。旅人回頭說：「等最後一個人回來，你就可以熄燈了。」赫洛跟著他走到岔路，然後回到石階旁坐下。",
+      "天已經亮了，霧裡依然沒有腳步聲。守夜人離開前又添了一次燈油。赫洛抬起頭，把提燈帶回第一個岔路口。",
+      "記憶散去。你在燈底摸到三個刻字：霧棲村。你把地名記進手冊，並替提燈擋住了吹過戰場的風。"
+    ]
+  }
+}

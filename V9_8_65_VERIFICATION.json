@@ -1,0 +1,26 @@
+{
+  "baseline": "V9.8.64",
+  "version": "V9.8.65",
+  "project_file_count": 590,
+  "changed_or_added_files": [
+    "ASSET_CREDITS.md",
+    "README.md",
+    "V9_8_65_RANGED_SPELL_ANIMATION_INTEGRATION.md",
+    "assets/effects/skills/ranged_mage/arcane_glint.png",
+    "assets/effects/skills/ranged_mage/focus_glint.png",
+    "assets/effects/skills/ranged_mage/mana_shield.png",
+    "assets/effects/skills/ranged_mage/mana_shield_sustain.png",
+    "assets/effects/skills/ranged_mage/meteor_rain.png",
+    "scenes/game_scene.py",
+    "systems/combat_skill_renderer.py",
+    "systems/combat_skills.py",
+    "systems/player_entity.py",
+    "systems/ranged_skill_art.py",
+    "systems/skill_animation_timeline.py",
+    "tests/test_v9860_real_skill_rules.py",
+    "tests/test_v9865_ranged_keyframe_rules.py"
+  ],
+  "protected_files_byte_identical": 242,
+  "source_image_origin": "generated purple meteor pixels plus prior authored purple shield VFX art",
+  "validation": "33 selected headless gameplay/asset tests passed; real Pygame runtime not verified"
+}

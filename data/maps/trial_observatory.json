@@ -1,0 +1,162 @@
+{
+  "id": "trial_observatory",
+  "name": "古代星象室",
+  "width": 1672,
+  "height": 941,
+  "tile_size": 32,
+  "background": "assets/maps/backgrounds/trial_observatory.png",
+  "chapter": "學院探索・失落的星圖・魔物 Lv.7",
+  "spawn_points": {
+    "default": [
+      836,
+      756
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_star_tower",
+      "rect": [
+        746,
+        880,
+        180,
+        61
+      ],
+      "target": "trial_tower",
+      "target_spawn": "from_observatory"
+    }
+  ],
+  "collision_rects": [
+    [
+      0,
+      0,
+      1672,
+      115
+    ],
+    [
+      0,
+      115,
+      57,
+      742
+    ],
+    [
+      1615,
+      115,
+      57,
+      742
+    ],
+    [
+      0,
+      857,
+      766,
+      84
+    ],
+    [
+      906,
+      857,
+      766,
+      84
+    ],
+    [
+      720,
+      813,
+      46,
+      44
+    ],
+    [
+      906,
+      813,
+      46,
+      44
+    ]
+  ],
+  "objects": [],
+  "npcs": [],
+  "enemies": [
+    {
+      "type": "rune_wisp",
+      "position": [
+        325,
+        365
+      ],
+      "level": 7
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1320,
+        350
+      ],
+      "level": 7
+    },
+    {
+      "type": "elite_training_doll",
+      "position": [
+        835,
+        235
+      ],
+      "level": 7
+    }
+  ],
+  "story_points": [
+    {
+      "position": [
+        435,
+        465
+      ],
+      "label": "西側刻印",
+      "text": "西側刻印記下星光的來向：先確認光源，再調整符石。",
+      "flag": "star_west"
+    },
+    {
+      "position": [
+        1237,
+        465
+      ],
+      "label": "東側刻印",
+      "text": "東側刻印是緊急停機符文。它的作用是保護學院，而非封鎖知識。",
+      "flag": "star_east"
+    },
+    {
+      "position": [
+        836,
+        365
+      ],
+      "label": "中央星圖",
+      "text": "星圖標出古代學院觀測星光的方位。你拓下一份副本，可以拿去和艾德溫討論。",
+      "flag": "star_chart"
+    }
+  ],
+  "defeat_exit": "to_star_tower",
+  "furniture": [
+    {
+      "id": "observatory_bench",
+      "image": "assets/maps/furniture/observatory_bench.png",
+      "x": 235,
+      "y": 650,
+      "width": 144,
+      "height": 100,
+      "depth_y": 748,
+      "solid": true,
+      "collision_rects": [
+        [
+          3,
+          64,
+          138,
+          23
+        ],
+        [
+          3,
+          87,
+          11,
+          12
+        ],
+        [
+          129,
+          87,
+          12,
+          12
+        ]
+      ]
+    }
+  ]
+}

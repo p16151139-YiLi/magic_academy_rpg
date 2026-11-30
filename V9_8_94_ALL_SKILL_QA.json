@@ -1,0 +1,28 @@
+{
+  "version": "V9.8.94",
+  "input": "uploaded V9.8.92 with V9.8.93 spirit integration preserved",
+  "skill_count_active": 11,
+  "skill_count_passive": 8,
+  "fresh_4dir_effect_sheets": 17,
+  "new_animated_frames": 816,
+  "integrated_spirit_event_4dir_sheets": 6,
+  "spirit_event_animation_frames": 288,
+  "all_active_skill_ids_covered": [
+    "balanced_arrow",
+    "balanced_burst",
+    "balanced_form",
+    "balanced_slash",
+    "magic_bolt",
+    "melee_defense_conversion",
+    "melee_empowered_slash",
+    "melee_last_stand",
+    "melee_mana_fortify",
+    "ranged_mana_shield",
+    "ranged_meteor"
+  ],
+  "previous_approved_character_sources_unchanged": true,
+  "all_static_asset_checks_passed": true,
+  "actual_sdl_game_scene_executed": false,
+  "actual_gameplay_screenshot_verified": false,
+  "visual_release_status": "NOT_APPROVED_UNTIL_REAL_GAME_RENDER"
+}

@@ -4,26 +4,26 @@
   "width": 1672,
   "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/academy_classroom_modular.png",
+  "background": "assets/maps/classroom_v9829/classroom_with_bookshelves_baked_1672x941.png",
   "spawn_points": {
     "default": [
-      835,
-      820
+      836,
+      843
     ]
   },
   "exits": [
     {
       "id": "to_hall",
       "rect": [
-        801,
-        825,
-        70,
-        24
+        800,
+        906,
+        72,
+        30
       ],
       "target": "academy_hall",
       "target_spawn": "from_classroom",
       "interaction_padding": 52,
-      "portal_art": "original_background",
+      "portal_art": "new_classroom_background_entrance",
       "floor": "1F"
     }
   ],
@@ -32,31 +32,331 @@
       0,
       0,
       1672,
-      266
+      220
     ],
     [
       0,
       0,
-      78,
+      65,
       941
     ],
     [
-      1594,
+      1607,
       0,
-      78,
+      65,
       941
     ],
     [
       0,
-      838,
-      738,
-      103
+      907,
+      735,
+      34
     ],
     [
-      936,
-      838,
-      736,
-      103
+      937,
+      907,
+      735,
+      34
+    ],
+    [
+      184,
+      223,
+      59,
+      18
+    ],
+    [
+      181,
+      241,
+      64,
+      18
+    ],
+    [
+      178,
+      259,
+      61,
+      18
+    ],
+    [
+      176,
+      277,
+      56,
+      18
+    ],
+    [
+      171,
+      295,
+      55,
+      18
+    ],
+    [
+      165,
+      313,
+      54,
+      18
+    ],
+    [
+      158,
+      331,
+      55,
+      18
+    ],
+    [
+      151,
+      349,
+      53,
+      18
+    ],
+    [
+      139,
+      367,
+      58,
+      18
+    ],
+    [
+      131,
+      385,
+      58,
+      18
+    ],
+    [
+      126,
+      403,
+      56,
+      12
+    ],
+    [
+      65,
+      410,
+      113,
+      12
+    ],
+    [
+      65,
+      422,
+      101,
+      10
+    ],
+    [
+      65,
+      432,
+      90,
+      14
+    ],
+    [
+      65,
+      446,
+      89,
+      21
+    ],
+    [
+      65,
+      467,
+      87,
+      84
+    ],
+    [
+      65,
+      551,
+      93,
+      65
+    ],
+    [
+      65,
+      616,
+      84,
+      16
+    ],
+    [
+      65,
+      632,
+      75,
+      35
+    ],
+    [
+      65,
+      667,
+      65,
+      31
+    ],
+    [
+      65,
+      698,
+      55,
+      23
+    ],
+    [
+      65,
+      721,
+      40,
+      24
+    ],
+    [
+      65,
+      745,
+      30,
+      30
+    ],
+    [
+      65,
+      775,
+      14,
+      21
+    ],
+    [
+      65,
+      796,
+      8,
+      12
+    ],
+    [
+      1429,
+      223,
+      59,
+      18
+    ],
+    [
+      1427,
+      241,
+      64,
+      18
+    ],
+    [
+      1433,
+      259,
+      61,
+      18
+    ],
+    [
+      1440,
+      277,
+      56,
+      18
+    ],
+    [
+      1446,
+      295,
+      55,
+      18
+    ],
+    [
+      1453,
+      313,
+      54,
+      18
+    ],
+    [
+      1459,
+      331,
+      55,
+      18
+    ],
+    [
+      1468,
+      349,
+      53,
+      18
+    ],
+    [
+      1475,
+      367,
+      58,
+      18
+    ],
+    [
+      1483,
+      385,
+      58,
+      18
+    ],
+    [
+      1490,
+      403,
+      56,
+      12
+    ],
+    [
+      1494,
+      410,
+      113,
+      12
+    ],
+    [
+      1506,
+      422,
+      101,
+      10
+    ],
+    [
+      1517,
+      432,
+      90,
+      14
+    ],
+    [
+      1518,
+      446,
+      89,
+      21
+    ],
+    [
+      1520,
+      467,
+      87,
+      84
+    ],
+    [
+      1514,
+      551,
+      93,
+      65
+    ],
+    [
+      1523,
+      616,
+      84,
+      16
+    ],
+    [
+      1532,
+      632,
+      75,
+      35
+    ],
+    [
+      1542,
+      667,
+      65,
+      31
+    ],
+    [
+      1552,
+      698,
+      55,
+      23
+    ],
+    [
+      1567,
+      721,
+      40,
+      24
+    ],
+    [
+      1577,
+      745,
+      30,
+      30
+    ],
+    [
+      1593,
+      775,
+      14,
+      21
+    ],
+    [
+      1599,
+      796,
+      8,
+      12
     ]
   ],
   "objects": [],
@@ -66,8 +366,8 @@
       "name": "奧斯卡・貝爾",
       "role": "normal",
       "position": [
-        835,
-        449
+        836,
+        335
       ],
       "color": [
         112,
@@ -76,73 +376,368 @@
       ],
       "dialogue": [
         "我是奧斯卡老師，現在正在教室指導基礎魔法。",
-        "我站在講台附近確認學生的學習進度，隨時可以回答課程問題。"
+        "我站在黑板前確認學生的學習進度，隨時可以回答課程問題。"
       ],
       "interaction_radius": 160,
       "sprite": "npc_oscar",
       "behavior": "stationary",
       "pose": "stand",
       "facing": "down",
-      "face_player": true,
+      "face_player": false,
       "activity": "teaching",
       "dialogue_profile": "oscar",
-      "render_note": "講師站在講桌正前方、第一排課桌前的可通行帶，面向學生；依家具碰撞邊界定位。"
+      "render_note": "teacher feet on the open floor below chalkboard, clear of front-row desks and central carpet",
+      "draw_depth": 340,
+      "sprite_scale": 1.06382979,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 100,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 100,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "cora",
       "name": "可菈・費恩",
       "role": "student",
       "position": [
-        602,
-        430
+        474,
+        487
       ],
       "pose": "sit",
-      "facing": "down",
+      "facing": "up",
       "face_player": false,
       "behavior": "stationary",
       "sprite": "npc_cora",
       "interaction_radius": 105,
       "dialogue": [
         "我是可菈，剛才的符文課資訊量真大。",
-        "我坐在自己的椅子上整理課堂筆記。"
+        "我正坐在課桌前整理魔法筆記，等老師講完再核對。"
       ],
-      "render_note": "正面坐姿；臉、身體與雙腳皆朝下，椅子位於課桌北側，人物面向課桌",
-      "activity": "review",
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "activity": "studying",
       "dialogue_profile": "cora",
-      "seat_id": "academy_classroom_seat_02",
-      "seated_sprite_art": "front_v969",
-      "seated_visual_height_px": 94
+      "seat_id": "academy_classroom_seat_01",
+      "seated_visual_height_px": 99,
+      "sprite_scale": 0.74468085,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "leo",
       "name": "里歐・凡斯",
       "role": "student",
       "position": [
-        1082,
-        650
+        596,
+        487
       ],
       "pose": "sit",
-      "facing": "down",
+      "facing": "up",
       "face_player": false,
       "behavior": "stationary",
       "sprite": "npc_leo",
       "interaction_radius": 105,
       "dialogue": [
-        "我是里歐，剛剛被一道魔法矩陣題目難住了。",
-        "我坐在課桌旁思考這道題目。"
+        "我是里歐，最近正在研究一道魔法矩陣題目。",
+        "我正在座位上推算魔法矩陣，還需要想一會兒。"
       ],
-      "render_note": "正面坐姿；臉、身體與雙腳皆朝下，椅子位於課桌北側，人物面向課桌",
-      "activity": "thinking",
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "activity": "studying",
       "dialogue_profile": "leo",
+      "seat_id": "academy_classroom_seat_02",
+      "seated_visual_height_px": 99,
+      "sprite_scale": 0.74468085,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_anya",
+      "name": "安雅・洛希",
+      "role": "student",
+      "position": [
+        1074,
+        487
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_anya",
+      "interaction_radius": 105,
+      "seat_id": "academy_classroom_seat_03",
+      "activity": "studying",
+      "dialogue_profile": "student_anya",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是安雅，正在教室上課。",
+        "我在抄寫老師剛講的魔力迴路，不想漏掉任何步驟。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_fio",
+      "name": "菲奧・艾恩",
+      "role": "student",
+      "position": [
+        1196,
+        487
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_fio",
+      "interaction_radius": 105,
+      "seat_id": "academy_classroom_seat_04",
+      "activity": "studying",
+      "dialogue_profile": "student_fio",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是菲奧，正在教室上課。",
+        "我在對照黑板的古代文字，還差一個符號就能讀懂。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_kati",
+      "name": "凱蒂・瑞斯",
+      "role": "student",
+      "position": [
+        474,
+        641
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_kati",
+      "interaction_radius": 105,
+      "seat_id": "academy_classroom_seat_05",
+      "activity": "studying",
+      "dialogue_profile": "student_kati",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是凱蒂，正在教室上課。",
+        "我在筆記上標示施法安全距離，上課時不能太大意。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_iven",
+      "name": "伊恩・卡洛",
+      "role": "student",
+      "position": [
+        596,
+        641
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_iven",
+      "interaction_radius": 105,
+      "seat_id": "academy_classroom_seat_06",
+      "activity": "studying",
+      "dialogue_profile": "student_iven",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是伊恩，正在教室上課。",
+        "我坐在這裡複習今天的元素課，想把每個公式記牢。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_vira",
+      "name": "薇拉・諾汀",
+      "role": "student",
+      "position": [
+        1074,
+        641
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_vira",
+      "interaction_radius": 105,
       "seat_id": "academy_classroom_seat_07",
-      "seated_sprite_art": "front_v969",
-      "seated_visual_height_px": 94
+      "activity": "studying",
+      "dialogue_profile": "student_vira",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是薇拉，正在教室上課。",
+        "老師正在講解魔力穩定的原理，我正認真聽。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "student_ron",
+      "name": "洛恩・席恩",
+      "role": "student",
+      "position": [
+        1196,
+        641
+      ],
+      "pose": "sit",
+      "facing": "up",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_student_ron",
+      "interaction_radius": 105,
+      "seat_id": "academy_classroom_seat_08",
+      "activity": "studying",
+      "dialogue_profile": "student_ron",
+      "seated_visual_height_px": 99,
+      "dialogue": [
+        "我是洛恩，正在教室上課。",
+        "我正在畫課堂的符文結構圖，方便回去重看。"
+      ],
+      "sprite_scale": 0.74468085,
+      "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -22,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     }
   ],
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/academy_classroom_modular.png"
+    "ground": "assets/maps/classroom_v9829/classroom_with_bookshelves_baked_1672x941.png"
   },
   "save_crystals": [
     {
@@ -176,892 +771,1853 @@
     }
   ],
   "collision_metadata": {
-    "version": "v970_modular",
-    "furniture_source": "furniture[]",
-    "collision_policy": "object-local segmented physical footprints",
+    "version": "V9832_REAL_BACKGROUND_TWO_OUTER_BOOKCASE_EDGES",
+    "furniture_source": "collision_rects[] for baked wall bookcases; furniture[].collision_rects for desks; chairs[] for seats",
+    "collision_policy": "25 contiguous bookcase-footprint strips/side (rear 11, near 14 with corner and bottom foot), mirrored; 9 desk contact parts; player feet 24x18",
     "seat_policy": "reservation separate from chair legs"
   },
-  "collision_calibration_version": "v968_desk_surface_plus_small_legs_and_chair_reservations",
+  "collision_calibration_version": "V9832_bookshelf_outer_edges_and_desk_verified",
   "occluders": [],
   "floor": "1F",
   "chairs": [
     {
       "id": "academy_classroom_seat_01",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 211,
-      "y": 370,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 436,
+      "y": 425,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "cora",
       "seat_anchor": [
-        252,
-        430
+        474,
+        487
       ],
       "collision_rects": [
         [
-          225,
-          438,
-          11,
-          17
+          445,
+          493,
+          8,
+          14
         ],
         [
-          269,
-          438,
-          11,
-          17
+          495,
+          493,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        239,
-        422,
-        26,
-        16
+        458,
+        478,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          443,
+          480,
+          8,
+          13
+        ],
+        [
+          497,
+          480,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_02",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 561,
-      "y": 370,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": "cora",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 558,
+      "y": 425,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "leo",
       "seat_anchor": [
-        602,
-        430
+        596,
+        487
       ],
       "collision_rects": [
         [
-          575,
-          438,
-          11,
-          17
+          567,
+          493,
+          8,
+          14
         ],
         [
-          619,
-          438,
-          11,
-          17
+          617,
+          493,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        589,
-        422,
-        26,
-        16
+        580,
+        478,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          565,
+          480,
+          8,
+          13
+        ],
+        [
+          619,
+          480,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_03",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1041,
-      "y": 370,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1036,
+      "y": 425,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_anya",
       "seat_anchor": [
-        1082,
-        430
+        1074,
+        487
       ],
       "collision_rects": [
         [
-          1055,
-          438,
-          11,
-          17
+          1045,
+          493,
+          8,
+          14
         ],
         [
-          1099,
-          438,
-          11,
-          17
+          1095,
+          493,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        1069,
-        422,
-        26,
-        16
+        1058,
+        478,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          1043,
+          480,
+          8,
+          13
+        ],
+        [
+          1097,
+          480,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_04",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1391,
-      "y": 370,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1158,
+      "y": 425,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_fio",
       "seat_anchor": [
-        1432,
-        430
+        1196,
+        487
       ],
       "collision_rects": [
         [
-          1405,
-          438,
-          11,
-          17
+          1167,
+          493,
+          8,
+          14
         ],
         [
-          1449,
-          438,
-          11,
-          17
+          1217,
+          493,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        1419,
-        422,
-        26,
-        16
+        1180,
+        478,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          1165,
+          480,
+          8,
+          13
+        ],
+        [
+          1219,
+          480,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_05",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 211,
-      "y": 590,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 436,
+      "y": 579,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_kati",
       "seat_anchor": [
-        252,
-        650
+        474,
+        641
       ],
       "collision_rects": [
         [
-          225,
-          658,
-          11,
-          17
+          445,
+          647,
+          8,
+          14
         ],
         [
-          269,
-          658,
-          11,
-          17
+          495,
+          647,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        239,
-        642,
-        26,
-        16
+        458,
+        632,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          443,
+          634,
+          8,
+          13
+        ],
+        [
+          497,
+          634,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_06",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 561,
-      "y": 590,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 558,
+      "y": 579,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_iven",
       "seat_anchor": [
-        602,
-        650
+        596,
+        641
       ],
       "collision_rects": [
         [
-          575,
-          658,
-          11,
-          17
+          567,
+          647,
+          8,
+          14
+        ],
+        [
+          617,
+          647,
+          8,
+          14
+        ]
+      ],
+      "seat_block_rect": [
+        580,
+        632,
+        32,
+        17
+      ],
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          565,
+          634,
+          8,
+          13
         ],
         [
           619,
-          658,
-          11,
-          17
+          634,
+          8,
+          13
         ]
-      ],
-      "seat_block_rect": [
-        589,
-        642,
-        26,
-        16
-      ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      ]
     },
     {
       "id": "academy_classroom_seat_07",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1041,
-      "y": 590,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": "leo",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1036,
+      "y": 579,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_vira",
       "seat_anchor": [
-        1082,
-        650
+        1074,
+        641
       ],
       "collision_rects": [
         [
-          1055,
-          658,
-          11,
-          17
+          1045,
+          647,
+          8,
+          14
         ],
         [
-          1099,
-          658,
-          11,
-          17
+          1095,
+          647,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        1069,
-        642,
-        26,
-        16
+        1058,
+        632,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          1043,
+          634,
+          8,
+          13
+        ],
+        [
+          1097,
+          634,
+          8,
+          13
+        ]
+      ]
     },
     {
       "id": "academy_classroom_seat_08",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1391,
-      "y": 590,
-      "width": 82,
-      "height": 88,
-      "facing": "down",
-      "occupied_by": null,
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1158,
+      "y": 579,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": "student_ron",
       "seat_anchor": [
-        1432,
-        650
+        1196,
+        641
       ],
       "collision_rects": [
         [
-          1405,
-          658,
-          11,
-          17
+          1167,
+          647,
+          8,
+          14
         ],
         [
-          1449,
-          658,
-          11,
-          17
+          1217,
+          647,
+          8,
+          14
         ]
       ],
       "seat_block_rect": [
-        1419,
-        642,
-        26,
-        16
+        1180,
+        632,
+        32,
+        17
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": [
+        [
+          1165,
+          634,
+          8,
+          13
+        ],
+        [
+          1219,
+          634,
+          8,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "academy_classroom_seat_09",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 436,
+      "y": 733,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": null,
+      "seat_anchor": [
+        474,
+        795
+      ],
+      "collision_rects": [
+        [
+          445,
+          801,
+          8,
+          14
+        ],
+        [
+          495,
+          801,
+          8,
+          14
+        ]
+      ],
+      "seat_block_rect": [
+        458,
+        786,
+        32,
+        17
+      ],
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": []
+    },
+    {
+      "id": "academy_classroom_seat_10",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 558,
+      "y": 733,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": null,
+      "seat_anchor": [
+        596,
+        795
+      ],
+      "collision_rects": [
+        [
+          567,
+          801,
+          8,
+          14
+        ],
+        [
+          617,
+          801,
+          8,
+          14
+        ]
+      ],
+      "seat_block_rect": [
+        580,
+        786,
+        32,
+        17
+      ],
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": []
+    },
+    {
+      "id": "academy_classroom_seat_11",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1036,
+      "y": 733,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": null,
+      "seat_anchor": [
+        1074,
+        795
+      ],
+      "collision_rects": [
+        [
+          1045,
+          801,
+          8,
+          14
+        ],
+        [
+          1095,
+          801,
+          8,
+          14
+        ]
+      ],
+      "seat_block_rect": [
+        1058,
+        786,
+        32,
+        17
+      ],
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": []
+    },
+    {
+      "id": "academy_classroom_seat_12",
+      "image": "assets/maps/classroom_v9827/academy_chair_rear_independent.png",
+      "x": 1158,
+      "y": 733,
+      "width": 76,
+      "height": 84,
+      "facing": "up",
+      "occupied_by": null,
+      "seat_anchor": [
+        1196,
+        795
+      ],
+      "collision_rects": [
+        [
+          1167,
+          801,
+          8,
+          14
+        ],
+        [
+          1217,
+          801,
+          8,
+          14
+        ]
+      ],
+      "seat_block_rect": [
+        1180,
+        786,
+        32,
+        17
+      ],
+      "collision_style": "exact_two_legs_seat_and_optional_side_supports",
+      "seated_foot_offset_y": -4,
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9827_one_generated_rear_chair_once_chair_over_seated_torso",
+      "occupied_side_foot_blocks": []
     }
   ],
-  "chair_art_version": "v972_high_back_occluding_chair",
+  "chair_art_version": "V9827_true_rear_backrest_76x84_uniform_12",
   "decals": [],
-  "compositing_method": "independent_furniture_depth_sort_no_background_crop",
-  "visual_revision": "V9.7.4 eight desks, eight down-facing seats, seated direction and feet aligned; V9.7.5 direction audit and AI initial-facing synchronization",
+  "compositing_method": "one isolated whole chair sprite AFTER occupied NPC; no duplicate backrest layer; no scene cutouts",
+  "visual_revision": "V9.8.29: bookshelves now painted in new classroom background; desks/chairs/NPC remain independent",
   "furniture": [
     {
-      "id": "classroom_teacher",
-      "image": "assets/maps/furniture/academy_teacher_desk.png",
-      "x": 718,
-      "y": 306,
-      "width": 236,
-      "height": 115,
-      "depth_y": 415,
+      "id": "classroom_new_double_desk_1_1",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 355,
+      "y": 355,
+      "width": 360,
+      "height": 144,
+      "depth_y": 492,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
       "collision_rects": [
         [
-          9,
-          25,
-          72,
-          20
-        ],
-        [
-          81,
-          25,
-          72,
-          20
-        ],
-        [
-          153,
-          25,
-          74,
-          20
-        ],
-        [
-          10,
-          45,
-          70,
-          14
-        ],
-        [
-          80,
-          45,
-          78,
-          14
-        ],
-        [
-          158,
-          45,
-          65,
-          14
-        ],
-        [
-          21,
-          60,
+          68,
           20,
-          34
+          224,
+          5
         ],
         [
-          197,
           60,
+          25,
+          240,
+          10
+        ],
+        [
+          56,
+          35,
+          248,
+          11
+        ],
+        [
+          52,
+          46,
+          256,
+          12
+        ],
+        [
+          48,
+          58,
+          264,
+          13
+        ],
+        [
+          49,
+          71,
+          262,
+          6
+        ],
+        [
+          54,
+          77,
+          252,
+          15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
+        ]
+      ],
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
+    },
+    {
+      "id": "classroom_new_double_desk_1_2",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 955,
+      "y": 355,
+      "width": 360,
+      "height": 144,
+      "depth_y": 492,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
+      "collision_rects": [
+        [
+          68,
           20,
-          34
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_books_L",
-      "image": "assets/maps/furniture/academy_bookshelf.png",
-      "x": 205,
-      "y": 145,
-      "width": 166,
-      "height": 171,
-      "depth_y": 310,
-      "collision_rects": [
-        [
-          8,
-          130,
-          52,
-          22
+          224,
+          5
         ],
         [
           60,
-          130,
-          52,
-          22
+          25,
+          240,
+          10
         ],
         [
-          112,
-          130,
+          56,
+          35,
+          248,
+          11
+        ],
+        [
+          52,
           46,
-          22
+          256,
+          12
         ],
         [
-          8,
-          152,
-          52,
+          48,
+          58,
+          264,
           13
         ],
         [
-          60,
-          152,
-          52,
-          13
+          49,
+          71,
+          262,
+          6
         ],
         [
-          112,
-          152,
-          46,
-          13
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_books_R",
-      "image": "assets/maps/furniture/academy_bookshelf.png",
-      "x": 1300,
-      "y": 145,
-      "width": 166,
-      "height": 171,
-      "depth_y": 310,
-      "collision_rects": [
-        [
-          8,
-          130,
-          52,
-          22
-        ],
-        [
-          60,
-          130,
-          52,
-          22
-        ],
-        [
-          112,
-          130,
-          46,
-          22
-        ],
-        [
-          8,
-          152,
-          52,
-          13
-        ],
-        [
-          60,
-          152,
-          52,
-          13
-        ],
-        [
-          112,
-          152,
-          46,
-          13
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_potted_L",
-      "image": "assets/maps/furniture/academy_potted_plant.png",
-      "x": 75,
-      "y": 685,
-      "width": 75,
-      "height": 93,
-      "depth_y": 772,
-      "collision_rects": [
-        [
-          24,
-          70,
-          26,
+          54,
+          77,
+          252,
           15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
         ]
       ],
-      "group": "furniture"
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
     },
     {
-      "id": "classroom_potted_R",
-      "image": "assets/maps/furniture/academy_potted_plant.png",
-      "x": 1510,
-      "y": 685,
-      "width": 75,
-      "height": 93,
-      "depth_y": 772,
+      "id": "classroom_new_double_desk_2_1",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 355,
+      "y": 509,
+      "width": 360,
+      "height": 144,
+      "depth_y": 646,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
       "collision_rects": [
         [
-          24,
-          70,
-          26,
+          68,
+          20,
+          224,
+          5
+        ],
+        [
+          60,
+          25,
+          240,
+          10
+        ],
+        [
+          56,
+          35,
+          248,
+          11
+        ],
+        [
+          52,
+          46,
+          256,
+          12
+        ],
+        [
+          48,
+          58,
+          264,
+          13
+        ],
+        [
+          49,
+          71,
+          262,
+          6
+        ],
+        [
+          54,
+          77,
+          252,
           15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
         ]
       ],
-      "group": "furniture"
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
     },
     {
-      "id": "classroom_desk_01",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 170,
-      "y": 430,
-      "width": 164,
-      "height": 82,
-      "depth_y": 506,
+      "id": "classroom_new_double_desk_2_2",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 955,
+      "y": 509,
+      "width": 360,
+      "height": 144,
+      "depth_y": 646,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
       "collision_rects": [
         [
-          8,
-          25,
-          74,
-          19
+          68,
+          20,
+          224,
+          5
         ],
         [
-          82,
+          60,
           25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
+          240,
           10
         ],
         [
-          85,
-          44,
-          67,
-          10
+          56,
+          35,
+          248,
+          11
         ],
         [
-          16,
-          54,
-          19,
-          19
+          52,
+          46,
+          256,
+          12
         ],
         [
-          128,
+          48,
+          58,
+          264,
+          13
+        ],
+        [
+          49,
+          71,
+          262,
+          6
+        ],
+        [
           54,
-          19,
-          19
+          77,
+          252,
+          15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
         ]
       ],
-      "group": "furniture"
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
     },
     {
-      "id": "classroom_desk_02",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 520,
-      "y": 430,
-      "width": 164,
-      "height": 82,
-      "depth_y": 506,
+      "id": "classroom_new_double_desk_3_1",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 355,
+      "y": 663,
+      "width": 360,
+      "height": 144,
+      "depth_y": 800,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
       "collision_rects": [
         [
-          8,
-          25,
-          74,
-          19
+          68,
+          20,
+          224,
+          5
         ],
         [
-          82,
+          60,
           25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
+          240,
           10
         ],
         [
-          85,
-          44,
-          67,
-          10
+          56,
+          35,
+          248,
+          11
         ],
         [
-          16,
-          54,
-          19,
-          19
+          52,
+          46,
+          256,
+          12
         ],
         [
-          128,
+          48,
+          58,
+          264,
+          13
+        ],
+        [
+          49,
+          71,
+          262,
+          6
+        ],
+        [
           54,
-          19,
-          19
+          77,
+          252,
+          15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
         ]
       ],
-      "group": "furniture"
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
     },
     {
-      "id": "classroom_desk_03",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 1000,
-      "y": 430,
-      "width": 164,
-      "height": 82,
-      "depth_y": 506,
+      "id": "classroom_new_double_desk_3_2",
+      "image": "assets/maps/classroom_v9826/double_student_desk_generated_single.png",
+      "x": 955,
+      "y": 663,
+      "width": 360,
+      "height": 144,
+      "depth_y": 800,
+      "group": "furniture",
+      "collision_type": "solid",
+      "solid": true,
       "collision_rects": [
         [
-          8,
-          25,
-          74,
-          19
+          68,
+          20,
+          224,
+          5
         ],
         [
-          82,
+          60,
           25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
+          240,
           10
         ],
         [
-          85,
-          44,
-          67,
-          10
+          56,
+          35,
+          248,
+          11
         ],
         [
-          16,
-          54,
-          19,
-          19
+          52,
+          46,
+          256,
+          12
         ],
         [
-          128,
+          48,
+          58,
+          264,
+          13
+        ],
+        [
+          49,
+          71,
+          262,
+          6
+        ],
+        [
           54,
-          19,
-          19
+          77,
+          252,
+          15
+        ],
+        [
+          58,
+          92,
+          29,
+          35
+        ],
+        [
+          274,
+          92,
+          29,
+          35
         ]
       ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_desk_04",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 1350,
-      "y": 430,
-      "width": 164,
-      "height": 82,
-      "depth_y": 506,
-      "collision_rects": [
-        [
-          8,
-          25,
-          74,
-          19
-        ],
-        [
-          82,
-          25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
-          10
-        ],
-        [
-          85,
-          44,
-          67,
-          10
-        ],
-        [
-          16,
-          54,
-          19,
-          19
-        ],
-        [
-          128,
-          54,
-          19,
-          19
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_desk_05",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 170,
-      "y": 650,
-      "width": 164,
-      "height": 82,
-      "depth_y": 726,
-      "collision_rects": [
-        [
-          8,
-          25,
-          74,
-          19
-        ],
-        [
-          82,
-          25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
-          10
-        ],
-        [
-          85,
-          44,
-          67,
-          10
-        ],
-        [
-          16,
-          54,
-          19,
-          19
-        ],
-        [
-          128,
-          54,
-          19,
-          19
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_desk_06",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 520,
-      "y": 650,
-      "width": 164,
-      "height": 82,
-      "depth_y": 726,
-      "collision_rects": [
-        [
-          8,
-          25,
-          74,
-          19
-        ],
-        [
-          82,
-          25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
-          10
-        ],
-        [
-          85,
-          44,
-          67,
-          10
-        ],
-        [
-          16,
-          54,
-          19,
-          19
-        ],
-        [
-          128,
-          54,
-          19,
-          19
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_desk_07",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 1000,
-      "y": 650,
-      "width": 164,
-      "height": 82,
-      "depth_y": 726,
-      "collision_rects": [
-        [
-          8,
-          25,
-          74,
-          19
-        ],
-        [
-          82,
-          25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
-          10
-        ],
-        [
-          85,
-          44,
-          67,
-          10
-        ],
-        [
-          16,
-          54,
-          19,
-          19
-        ],
-        [
-          128,
-          54,
-          19,
-          19
-        ]
-      ],
-      "group": "furniture"
-    },
-    {
-      "id": "classroom_desk_08",
-      "image": "assets/maps/furniture/academy_student_desk.png",
-      "x": 1350,
-      "y": 650,
-      "width": 164,
-      "height": 82,
-      "depth_y": 726,
-      "collision_rects": [
-        [
-          8,
-          25,
-          74,
-          19
-        ],
-        [
-          82,
-          25,
-          74,
-          19
-        ],
-        [
-          11,
-          44,
-          74,
-          10
-        ],
-        [
-          85,
-          44,
-          67,
-          10
-        ],
-        [
-          16,
-          54,
-          19,
-          19
-        ],
-        [
-          128,
-          54,
-          19,
-          19
-        ]
-      ],
-      "group": "furniture"
+      "fade_when_overlapping": false,
+      "notes": "V9.8.27 real-world classroom layout: central 2 columns, 154px row spacing; independently generated whole desk",
+      "collision_style": "V9831_full_tabletop_stair_step_body_and_two_contact_legs"
     }
-  ]
+  ],
+  "npc_rework_version": "9.8.5",
+  "independent_upper_occlusion_v9821": true,
+  "collision_collision_art_scope": "independent_furniture_and_npcs; baked_background_visuals_cannot_fade_individually",
+  "precise_surface_footprints_v9822": true,
+  "design_review_status": "PENDING: user visual signoff; game movement and upper-occlusion runtime not verified",
+  "collision_stage": "V9832 integrated map collision and route/visual QA; Pygame movement NOT VERIFIED",
+  "background_baked_furniture": false,
+  "bookshelf_art_version": "V9829_generated_room_background_including_both_wall_bookcase_rows; NOT independent meshes",
+  "bookshelves_baked_in_background": true,
+  "bookshelf_baked_colliders": [
+    [
+      184,
+      223,
+      59,
+      18
+    ],
+    [
+      181,
+      241,
+      64,
+      18
+    ],
+    [
+      178,
+      259,
+      61,
+      18
+    ],
+    [
+      176,
+      277,
+      56,
+      18
+    ],
+    [
+      171,
+      295,
+      55,
+      18
+    ],
+    [
+      165,
+      313,
+      54,
+      18
+    ],
+    [
+      158,
+      331,
+      55,
+      18
+    ],
+    [
+      151,
+      349,
+      53,
+      18
+    ],
+    [
+      139,
+      367,
+      58,
+      18
+    ],
+    [
+      131,
+      385,
+      58,
+      18
+    ],
+    [
+      126,
+      403,
+      56,
+      12
+    ],
+    [
+      65,
+      410,
+      113,
+      12
+    ],
+    [
+      65,
+      422,
+      101,
+      10
+    ],
+    [
+      65,
+      432,
+      90,
+      14
+    ],
+    [
+      65,
+      446,
+      89,
+      21
+    ],
+    [
+      65,
+      467,
+      87,
+      84
+    ],
+    [
+      65,
+      551,
+      93,
+      65
+    ],
+    [
+      65,
+      616,
+      84,
+      16
+    ],
+    [
+      65,
+      632,
+      75,
+      35
+    ],
+    [
+      65,
+      667,
+      65,
+      31
+    ],
+    [
+      65,
+      698,
+      55,
+      23
+    ],
+    [
+      65,
+      721,
+      40,
+      24
+    ],
+    [
+      65,
+      745,
+      30,
+      30
+    ],
+    [
+      65,
+      775,
+      14,
+      21
+    ],
+    [
+      65,
+      796,
+      8,
+      12
+    ],
+    [
+      1429,
+      223,
+      59,
+      18
+    ],
+    [
+      1427,
+      241,
+      64,
+      18
+    ],
+    [
+      1433,
+      259,
+      61,
+      18
+    ],
+    [
+      1440,
+      277,
+      56,
+      18
+    ],
+    [
+      1446,
+      295,
+      55,
+      18
+    ],
+    [
+      1453,
+      313,
+      54,
+      18
+    ],
+    [
+      1459,
+      331,
+      55,
+      18
+    ],
+    [
+      1468,
+      349,
+      53,
+      18
+    ],
+    [
+      1475,
+      367,
+      58,
+      18
+    ],
+    [
+      1483,
+      385,
+      58,
+      18
+    ],
+    [
+      1490,
+      403,
+      56,
+      12
+    ],
+    [
+      1494,
+      410,
+      113,
+      12
+    ],
+    [
+      1506,
+      422,
+      101,
+      10
+    ],
+    [
+      1517,
+      432,
+      90,
+      14
+    ],
+    [
+      1518,
+      446,
+      89,
+      21
+    ],
+    [
+      1520,
+      467,
+      87,
+      84
+    ],
+    [
+      1514,
+      551,
+      93,
+      65
+    ],
+    [
+      1523,
+      616,
+      84,
+      16
+    ],
+    [
+      1532,
+      632,
+      75,
+      35
+    ],
+    [
+      1542,
+      667,
+      65,
+      31
+    ],
+    [
+      1552,
+      698,
+      55,
+      23
+    ],
+    [
+      1567,
+      721,
+      40,
+      24
+    ],
+    [
+      1577,
+      745,
+      30,
+      30
+    ],
+    [
+      1593,
+      775,
+      14,
+      21
+    ],
+    [
+      1599,
+      796,
+      8,
+      12
+    ]
+  ],
+  "baked_background_limitation": "Bookshelves are pixels of the ground PNG and cannot individually become semitransparent without a separately authored occlusion mask.",
+  "npc_furniture_integrity_v9829": {
+    "desks": 6,
+    "chairs": 12,
+    "seated_npcs": 8,
+    "other_npcs": 1,
+    "bookcases_baked": true,
+    "bookcases_drawn_as_independent": 0
+  },
+  "bookshelf_collision_annotation": "V9832: 50 symmetric bookshelf contact bands, including both rear inward-facing diagonal wooden sides and near wooden corner/base feet. Desk colliders retained from V9831.",
+  "precise_surface_footprints_v9830": true,
+  "rear_bookcase_baked_contact_left": [
+    [
+      184,
+      223,
+      59,
+      18
+    ],
+    [
+      181,
+      241,
+      64,
+      18
+    ],
+    [
+      178,
+      259,
+      61,
+      18
+    ],
+    [
+      176,
+      277,
+      56,
+      18
+    ],
+    [
+      171,
+      295,
+      55,
+      18
+    ],
+    [
+      165,
+      313,
+      54,
+      18
+    ],
+    [
+      158,
+      331,
+      55,
+      18
+    ],
+    [
+      151,
+      349,
+      53,
+      18
+    ],
+    [
+      139,
+      367,
+      58,
+      18
+    ],
+    [
+      131,
+      385,
+      58,
+      18
+    ],
+    [
+      126,
+      403,
+      56,
+      12
+    ]
+  ],
+  "rear_bookcase_baked_contact_right": [
+    [
+      1429,
+      223,
+      59,
+      18
+    ],
+    [
+      1427,
+      241,
+      64,
+      18
+    ],
+    [
+      1433,
+      259,
+      61,
+      18
+    ],
+    [
+      1440,
+      277,
+      56,
+      18
+    ],
+    [
+      1446,
+      295,
+      55,
+      18
+    ],
+    [
+      1453,
+      313,
+      54,
+      18
+    ],
+    [
+      1459,
+      331,
+      55,
+      18
+    ],
+    [
+      1468,
+      349,
+      53,
+      18
+    ],
+    [
+      1475,
+      367,
+      58,
+      18
+    ],
+    [
+      1483,
+      385,
+      58,
+      18
+    ],
+    [
+      1490,
+      403,
+      56,
+      12
+    ]
+  ],
+  "front_bookcase_baked_contact_left": [
+    [
+      65,
+      410,
+      113,
+      12
+    ],
+    [
+      65,
+      422,
+      101,
+      10
+    ],
+    [
+      65,
+      432,
+      90,
+      14
+    ],
+    [
+      65,
+      446,
+      89,
+      21
+    ],
+    [
+      65,
+      467,
+      87,
+      84
+    ],
+    [
+      65,
+      551,
+      93,
+      65
+    ],
+    [
+      65,
+      616,
+      84,
+      16
+    ],
+    [
+      65,
+      632,
+      75,
+      35
+    ],
+    [
+      65,
+      667,
+      65,
+      31
+    ],
+    [
+      65,
+      698,
+      55,
+      23
+    ],
+    [
+      65,
+      721,
+      40,
+      24
+    ],
+    [
+      65,
+      745,
+      30,
+      30
+    ],
+    [
+      65,
+      775,
+      14,
+      21
+    ],
+    [
+      65,
+      796,
+      8,
+      12
+    ]
+  ],
+  "front_bookcase_baked_contact_right": [
+    [
+      1494,
+      410,
+      113,
+      12
+    ],
+    [
+      1506,
+      422,
+      101,
+      10
+    ],
+    [
+      1517,
+      432,
+      90,
+      14
+    ],
+    [
+      1518,
+      446,
+      89,
+      21
+    ],
+    [
+      1520,
+      467,
+      87,
+      84
+    ],
+    [
+      1514,
+      551,
+      93,
+      65
+    ],
+    [
+      1523,
+      616,
+      84,
+      16
+    ],
+    [
+      1532,
+      632,
+      75,
+      35
+    ],
+    [
+      1542,
+      667,
+      65,
+      31
+    ],
+    [
+      1552,
+      698,
+      55,
+      23
+    ],
+    [
+      1567,
+      721,
+      40,
+      24
+    ],
+    [
+      1577,
+      745,
+      30,
+      30
+    ],
+    [
+      1593,
+      775,
+      14,
+      21
+    ],
+    [
+      1599,
+      796,
+      8,
+      12
+    ]
+  ],
+  "precise_surface_footprints_v9831": true,
+  "bookshelf_side_edges_v9832": {
+    "rear_left_inward": [
+      [
+        184,
+        223,
+        59,
+        18
+      ],
+      [
+        181,
+        241,
+        64,
+        18
+      ],
+      [
+        178,
+        259,
+        61,
+        18
+      ],
+      [
+        176,
+        277,
+        56,
+        18
+      ],
+      [
+        171,
+        295,
+        55,
+        18
+      ],
+      [
+        165,
+        313,
+        54,
+        18
+      ],
+      [
+        158,
+        331,
+        55,
+        18
+      ],
+      [
+        151,
+        349,
+        53,
+        18
+      ],
+      [
+        139,
+        367,
+        58,
+        18
+      ],
+      [
+        131,
+        385,
+        58,
+        18
+      ],
+      [
+        126,
+        403,
+        56,
+        12
+      ]
+    ],
+    "rear_right_inward": [
+      [
+        1429,
+        223,
+        59,
+        18
+      ],
+      [
+        1427,
+        241,
+        64,
+        18
+      ],
+      [
+        1433,
+        259,
+        61,
+        18
+      ],
+      [
+        1440,
+        277,
+        56,
+        18
+      ],
+      [
+        1446,
+        295,
+        55,
+        18
+      ],
+      [
+        1453,
+        313,
+        54,
+        18
+      ],
+      [
+        1459,
+        331,
+        55,
+        18
+      ],
+      [
+        1468,
+        349,
+        53,
+        18
+      ],
+      [
+        1475,
+        367,
+        58,
+        18
+      ],
+      [
+        1483,
+        385,
+        58,
+        18
+      ],
+      [
+        1490,
+        403,
+        56,
+        12
+      ]
+    ],
+    "front_left_wall_foot": [
+      [
+        65,
+        410,
+        113,
+        12
+      ],
+      [
+        65,
+        422,
+        101,
+        10
+      ],
+      [
+        65,
+        432,
+        90,
+        14
+      ],
+      [
+        65,
+        796,
+        8,
+        12
+      ]
+    ],
+    "front_right_wall_foot": [
+      [
+        1494,
+        410,
+        113,
+        12
+      ],
+      [
+        1506,
+        422,
+        101,
+        10
+      ],
+      [
+        1517,
+        432,
+        90,
+        14
+      ],
+      [
+        1599,
+        796,
+        8,
+        12
+      ]
+    ],
+    "coordinate_system": "original background pixel positions 1672x941; left-right mirror",
+    "note": "continuous solid footprint including both visible wooden side edges, not top-of-image bounds"
+  },
+  "precise_surface_footprints_v9832": true,
+  "architecture_boundary_audit": {
+    "version": "V9833_ARCHITECTURE_WALL_EXIT_BOUNDARY",
+    "scope": "all 7 maps reviewed; corrected rear structural walls and entrance columns where visibly grounded",
+    "new_wall_colliders": [],
+    "notes": "Existing doors and approach regions preserved; forest naturally bounded by movement; no arbitrary border filler."
+  },
+  "central_tall_occlusion_policy_v9841": {
+    "version": "V9.8.41",
+    "rule": "keep physical colliders independent from upper art; baked edge tall structures stay opaque; do not fake alpha with full background overlay",
+    "note": "Baked-background central tall obstruction requires a genuinely separate transparent source layer before runtime fading can be guaranteed"
+  }
 }

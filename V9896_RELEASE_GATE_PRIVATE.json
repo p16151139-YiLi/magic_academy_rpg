@@ -1,0 +1,28 @@
+{
+  "release_approved": false,
+  "source_art_version": "V9.8.97-staging",
+  "known_good_original_actor_ids": [
+    "balanced_arrow",
+    "balanced_burst",
+    "balanced_slash"
+  ],
+  "errors": [
+    "magic_bolt_cast:unapproved_programmatic_asset",
+    "ranged_meteor:unapproved_programmatic_asset",
+    "ranged_mana_shield:unapproved_programmatic_asset",
+    "balanced_form_to_melee:unapproved_programmatic_asset",
+    "balanced_form_to_ranged:unapproved_programmatic_asset",
+    "balanced_spirit_gain:no_verified_ai_art",
+    "balanced_drive:no_verified_ai_art",
+    "balanced_spirit_spend:no_verified_ai_art",
+    "balanced_spirit_decay:no_verified_ai_art",
+    "balanced_lifesteal:no_verified_ai_art",
+    "balanced_haste:no_verified_ai_art",
+    "real_SDL_game_visual_capture_not_possible_here",
+    "no_real_gamescene_screenshot_audit"
+  ],
+  "checks": {
+    "sheets": 17,
+    "passive_events": 6
+  }
+}

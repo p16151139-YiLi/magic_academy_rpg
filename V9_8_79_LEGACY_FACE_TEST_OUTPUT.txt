@@ -1,0 +1,36 @@
+...F.F..                                                                 [100%]
+=================================== FAILURES ===================================
+________ TestOriginalFaceAndSlash.test_original_face_reference_identity ________
+tests/test_v9878_original_face_and_unified_slash.py:31: in test_original_face_reference_identity
+    self.assertEqual(tuple(f[y0+y,x0+x]),tuple(re[y,x]),(form,fname,idx,x,y))
+E   AssertionError: Tuples differ: (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(200)) != (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(251))
+E   
+E   First differing element 3:
+E   np.uint8(200)
+E   np.uint8(251)
+E   
+E   - (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(200))
+E   ?                                                       ^^
+E   
+E   + (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(251))
+E   ?                                                       ^^
+E    : ('melee', 'combat_action_melee.png', 1, 47, 32)
+_____ TestFrontEyes.test_all_twelve_action_frames_have_original_head_face ______
+tests/test_v9877_eye_identity.py:23: in test_all_twelve_action_frames_have_original_head_face
+    self.assertTrue(np.array_equal(fig[32:45,36:56],old[32:45,36:56]),(form,idx))
+E   AssertionError: False is not true : ('melee', 1)
+=========================== short test summary info ============================
+FAILED tests/test_v9878_original_face_and_unified_slash.py::TestOriginalFaceAndSlash::test_original_face_reference_identity - AssertionError: Tuples differ: (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(200)) != (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(251))
+
+First differing element 3:
+np.uint8(200)
+np.uint8(251)
+
+- (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(200))
+?                                                       ^^
+
++ (np.uint8(119), np.uint8(81), np.uint8(87), np.uint8(251))
+?                                                       ^^
+ : ('melee', 'combat_action_melee.png', 1, 47, 32)
+FAILED tests/test_v9877_eye_identity.py::TestFrontEyes::test_all_twelve_action_frames_have_original_head_face - AssertionError: False is not true : ('melee', 1)
+2 failed, 6 passed in 0.31s

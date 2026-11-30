@@ -1,0 +1,117 @@
+[
+  {
+    "test": "test_equipment_v7.py",
+    "returncode": 0,
+    "output": "PASS: equip, unequip, restore exact item quantity, reload persistent inventory\n\n"
+  },
+  {
+    "test": "test_guard_ai_v7.py",
+    "returncode": 0,
+    "output": "PASS: guard moved 85.8 pixels from start, active ticks 620 without colliding\n\n"
+  },
+  {
+    "test": "test_segmented_shelves.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_segmented_shelves.py\", line 14, in <module>\n    if isinstance(meta,list): assert [x['rect'] for x in meta]==d['collision_rects']\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_shop_logic.py",
+    "returncode": 0,
+    "output": "PASS: merchant interaction, dialogue choices, shop buy, gold, inventory sync, selection, Esc close, reopen\n\n"
+  },
+  {
+    "test": "test_v9_1_hall_entry.py",
+    "returncode": 0,
+    "output": "地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.1: entrance E, bottom prompt click, distance check, hall priority over NPC\n\n"
+  },
+  {
+    "test": "test_v9_2_hall_input.py",
+    "returncode": 0,
+    "output": "地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.1: entrance E, bottom prompt click, distance check, hall priority over NPC\n地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.2: foot approach, E transition, far rejection, door click, KEYUP fallback\n\n"
+  },
+  {
+    "test": "test_v9_4_1_key_preservation.py",
+    "returncode": 0,
+    "output": "地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.1: entrance E, bottom prompt click, distance check, hall priority over NPC\nPASS V9.4.1: Back/Close, shortcuts, NPC priority, E fallback de-duplication\n\n"
+  },
+  {
+    "test": "test_v9_4_2_hall_streaming.py",
+    "returncode": 0,
+    "output": "PASS V9.4.2 regression: hall assets + pose-aware NPC assets stream across frames, old synchronous API retained\n\n"
+  },
+  {
+    "test": "test_v9_4_3_decals.py",
+    "returncode": 0,
+    "output": "PASS V9.4.3: all academy_hall decals render in both 4-field and 3-field formats\n\n"
+  },
+  {
+    "test": "test_v9_4_input.py",
+    "returncode": 1,
+    "output": "地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.1: entrance E, bottom prompt click, distance check, hall priority over NPC\n\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_4_input.py\", line 86, in <module>\n    assert release in game_source, f'game build tag must match release manifest: {release}'\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: game build tag must match release manifest: V9.8.55\n"
+  },
+  {
+    "test": "test_v9_5_1_error_recovery.py",
+    "returncode": 0,
+    "output": "地圖切換成功： academy_hall 出生點： (835, 755)\n地圖切換成功： academy_hall 出生點： (835, 755)\nPASS V9.1: entrance E, bottom prompt click, distance check, hall priority over NPC\nPASS V9.5.1: drawing error Esc returns out of panel, R retries, broken asset loading does not trap user\n\n"
+  },
+  {
+    "test": "test_v9_5_library_passages.py",
+    "returncode": 0,
+    "output": "PASS V9.5: walkable library corridors reachable with player foot collider\n\n"
+  },
+  {
+    "test": "test_v9_6_7_chair_pixel_and_split_geometry.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_6_7_chair_pixel_and_split_geometry.py\", line 13, in <module>\n    assert img.size==(c['width'],c['height'])==(82,88) and img.getpixel((0,0))[3]==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_v9_6_map_and_character_regression.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_6_map_and_character_regression.py\", line 18, in <module>\n    assert len(d.get('chairs',[]))==expected\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_v9_6_no_airwalls.py",
+    "returncode": 0,
+    "output": "PASS V9.6 passages: academy_hall chairs 2 accessible cells 4000\nPASS V9.6 passages: academy_classroom chairs 12 accessible cells 3417\nPASS V9.6 passages: item_shop chairs 0 accessible cells 1693\nPASS V9.6 passages: weapon_shop chairs 0 accessible cells 3544\nPASS V9.6 passages: academy_library chairs 9 accessible cells 3178\nPASS V9.6 passages: academy_entrance chairs 0 accessible cells 3319\nPASS V9.6: all seven map entrances remain connected with independent chairs\n\n"
+  },
+  {
+    "test": "test_v9_7_5_initial_facing_unit.py",
+    "returncode": 0,
+    "output": "PASS V9.7.5 initial facing unit: [('rain', 'down'), ('noah', 'down'), ('berk', 'down'), ('guard', 'left')]\n\n"
+  },
+  {
+    "test": "test_v9_7_6_pose_aware_preload.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_7_6_pose_aware_preload.py\", line 98, in <module>\n    assert entry['mode'] == 'four_direction_atlas', (map_path.name, npc['id'], entry['mode'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('item_shop.json', 'erin', 'front_static_png')\n"
+  },
+  {
+    "test": "test_v9_7_7_npc_height_contract.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_7_7_npc_height_contract.py\", line 14, in <module>\n    assert manifest['npc_scale'].startswith('standing and seated visible height 94px')\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_v9_7_8_legacy_runtime_height.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_7_8_legacy_runtime_height.py\", line 17, in <module>\n    assert version in scene,'in-game build tag must match current release'\n           ^^^^^^^^^^^^^^^^\nAssertionError: in-game build tag must match current release\n"
+  },
+  {
+    "test": "test_v986_visual_collision_contract.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v986_visual_collision_contract.py\", line 13, in <module>\n    assert len(maps)==7\n           ^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_v987_precise_colliders.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v987_precise_colliders.py\", line 11, in <module>\n    assert len(MAPS)==7\n           ^^^^^^^^^^^^\nAssertionError\n"
+  },
+  {
+    "test": "test_v9_8_5_npc_dialogues.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v9_8_5_npc_dialogues.py\", line 23, in <module>\n    assert len(all_ids)==24 and all_ids==set(profiles),(all_ids-set(profiles),set(profiles)-all_ids)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (set(), {'sophie'})\n"
+  },
+  {
+    "test": "test_v989_player_transparency.py",
+    "returncode": 1,
+    "output": "\nTraceback (most recent call last):\n  File \"/mnt/data/work_v9855_55/tests/test_v989_player_transparency.py\", line 15, in <module>\n    assert h==colliders[mid],mid\n           ^^^^^^^^^^^^^^^^^\nAssertionError: academy_hall\n"
+  }
+]

@@ -4,7 +4,7 @@
   "width": 1672,
   "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/academy_library_modular.png",
+  "background": "assets/maps/backgrounds/academy_library_v9814_architecture.png",
   "spawn_points": {
     "default": [
       837,
@@ -53,9 +53,9 @@
       103
     ],
     [
-      936,
+      934,
       838,
-      736,
+      738,
       103
     ]
   ],
@@ -66,8 +66,8 @@
       "name": "賽琳娜・莫爾",
       "role": "librarian",
       "position": [
-        390,
-        448
+        414,
+        683
       ],
       "color": [
         151,
@@ -76,22 +76,44 @@
       ],
       "dialogue": [
         "歡迎來到學院圖書館，我是賽琳娜。",
-        "我坐在閱覽桌旁整理借閱紀錄，也可以幫你查詢館藏。"
+        "我坐在閱覽區整理借閱書單，也能幫你查館藏。"
       ],
-      "interaction_radius": 170,
+      "interaction_radius": 160,
       "sprite": "npc_selena",
       "behavior": "stationary",
       "pose": "sit",
       "facing": "down",
       "face_player": false,
       "idle_animation": true,
-      "render_note": "賽琳娜使用正面完整坐姿；座位位於閱覽桌北側，臉、身體、雙腳朝下並面向桌面",
+      "render_note": "獨立可互動坐姿NPC，保留原本獨立椅子；手持書籍只顯示一次。",
       "activity": "cataloging",
       "talk_animation": true,
       "dialogue_profile": "selena",
-      "seat_id": "academy_library_seat_01",
-      "seated_sprite_art": "front_v969",
-      "seated_visual_height_px": 94
+      "seat_id": "lib13_left_back_A",
+      "seated_sprite_art": "v9817_user_approved_independently_generated_png",
+      "seated_visual_height_px": 84,
+      "sprite_scale": 0.59574468,
+      "scale_check_v9846": {
+        "player_visible_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "status": "player_relative_static_visual_review",
+        "no_gameplay_hitbox_change": true
+      },
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_upper_body",
+        "target_art_visible_height_px": 56,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "isaac",
@@ -99,8 +121,8 @@
       "real_name": "伊薩克・維爾",
       "role": "hidden",
       "position": [
-        1455,
-        540
+        1430,
+        495
       ],
       "color": [
         101,
@@ -120,35 +142,152 @@
       "face_player": true,
       "activity": "secret",
       "dialogue_profile": "isaac",
-      "render_note": "新圖書館右側書架通道角落"
+      "render_note": "書櫃旁空曠的研究區，與書架保持實際角色寬度的距離",
+      "sprite_scale": 1.0,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 94,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "nina",
       "name": "妮娜・亞爾",
       "role": "student",
       "position": [
-        1035,
-        655
+        564,
+        683
       ],
-      "pose": "stand",
+      "pose": "sit",
       "facing": "down",
       "face_player": false,
       "behavior": "stationary",
       "sprite": "npc_nina",
-      "interaction_radius": 175,
+      "interaction_radius": 160,
       "dialogue": [
         "我是妮娜，正在找有關古代魔法的資料。",
-        "我站在閱覽區附近比對幾個書名，希望找到提到古代符文的那一本。"
+        "我坐在圖書館的閱讀桌前比對古代魔法的記載。"
       ],
-      "render_note": "新圖書館中央右側通道讀書，腳底不與桌子或水晶碰撞",
+      "render_note": "獨立可互動坐姿NPC，自己的PNG已包含椅背；停用該座位另一張椅子圖，不重複繪製。",
       "activity": "research",
-      "dialogue_profile": "nina"
+      "dialogue_profile": "nina",
+      "seat_id": "lib13_left_back_B",
+      "seated_visual_height_px": 85,
+      "seated_sprite_art": "v9818_new_independent_generated_sprite_including_one_chair_94px",
+      "sprite_scale": 0.61702128,
+      "scale_check_v9846": {
+        "player_visible_height_px": 90,
+        "target_npc_visible_height_px": 85,
+        "status": "player_relative_static_visual_review",
+        "no_gameplay_hitbox_change": true
+      },
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 85,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_upper_body",
+        "target_art_visible_height_px": 58,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "lib14_library_assistant",
+      "name": "圖書館助理・艾琳",
+      "role": "library_assistant",
+      "position": [
+        842,
+        266
+      ],
+      "sprite": "npc_erin_wavy",
+      "behavior": "stationary",
+      "pose": "stand",
+      "facing": "down",
+      "face_player": true,
+      "interaction_radius": 165,
+      "activity": "cataloging",
+      "dialogue_profile": "lib14_library_assistant",
+      "dialogue": [
+        "需要找哪一類魔法典籍嗎？",
+        "中央書架按主題分區，閱讀區就在入口左側。"
+      ],
+      "render_note": "站在接待櫃台後方：身體由獨立櫃台依畫面深度遮擋，並保留 E 對話互動。",
+      "sprite_scale": 1.0,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 94,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
+    },
+    {
+      "id": "lib14_standing_scholar",
+      "name": "研究生・柏克",
+      "role": "scholar",
+      "position": [
+        1420,
+        705
+      ],
+      "sprite": "npc_berk",
+      "behavior": "stationary",
+      "pose": "stand",
+      "facing": "left",
+      "face_player": true,
+      "interaction_radius": 130,
+      "activity": "reading",
+      "dialogue_profile": "lib14_standing_scholar",
+      "dialogue": [
+        "這區的藏書相當完整，我正在找魔法陣的歷史記錄。",
+        "如果要找館藏，先問前方櫃台的助理吧。"
+      ],
+      "render_note": "站在東側通道；只有一份 NPC sprite，不會畫在背景。",
+      "sprite_scale": 1.0,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 94,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     }
   ],
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/academy_library_modular.png"
+    "ground": "assets/maps/backgrounds/academy_library_v9814_architecture.png"
   },
   "save_crystals": [
     {
@@ -182,874 +321,1018 @@
     }
   ],
   "collision_metadata": {
-    "version": "v970_modular",
-    "furniture_source": "furniture[]",
-    "collision_policy": "object-local segmented physical footprints",
-    "seat_policy": "reservation separate from chair legs"
+    "status": "STATIC_VERIFIED__LIVE_PYGAME_PLAYTEST_STILL_PENDING",
+    "coordinate_system": "world_px_exact_rectangles",
+    "player_foot_hitbox": "24x18 px",
+    "qa_grid_cell_size": 8,
+    "collision_strategy": "sprite base footprints + chair legs and seat reservations + dynamic standing NPC obstacles",
+    "npcs_first": "verified independent seated NPC positions retained before collider recalculation",
+    "ambient_lamps": "tabletop decorations; no separate floor collision",
+    "new_floor_colliders": "two globe bases and two front flowerpot bases"
   },
-  "collision_calibration_version": "v968_desk_surface_plus_small_legs_and_chair_reservations",
+  "collision_calibration_version": "v9821_visual_alpha_checked_ground_only_footprints",
   "occluders": [],
   "floor": "1F",
   "chairs": [
     {
-      "id": "academy_library_seat_01",
+      "id": "lib13_left_back_A",
       "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 349,
-      "y": 388,
+      "x": 373,
+      "y": 623,
       "width": 82,
       "height": 88,
       "facing": "down",
       "occupied_by": "selena",
       "seat_anchor": [
-        390,
-        448
+        414,
+        683
       ],
       "collision_rects": [
         [
-          363,
-          456,
-          11,
-          17
+          382,
+          694,
+          12,
+          15
         ],
         [
-          407,
-          456,
-          11,
-          17
+          434,
+          694,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        377,
-        440,
-        26,
-        16
+        398,
+        670,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
+      "collision_style": "two_feet_plus_reserved_seat_and_occupied_side_supports",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
       "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "occupied_side_foot_blocks": [
+        [
+          388,
+          678,
+          7,
+          13
+        ],
+        [
+          433,
+          678,
+          7,
+          13
+        ]
+      ],
+      "side_foot_collision_note": "Two 7x13px side supports beside the occupied cushion; NPC head has no physics hitbox."
     },
     {
-      "id": "academy_library_seat_02",
+      "id": "lib13_left_back_B",
       "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 449,
-      "y": 388,
+      "x": 523,
+      "y": 623,
       "width": 82,
       "height": 88,
       "facing": "down",
-      "occupied_by": null,
+      "occupied_by": "nina",
       "seat_anchor": [
-        490,
-        448
+        564,
+        683
       ],
       "collision_rects": [
         [
-          463,
-          456,
-          11,
-          17
+          532,
+          694,
+          12,
+          15
         ],
         [
-          507,
-          456,
-          11,
-          17
+          584,
+          694,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        477,
-        440,
-        26,
-        16
+        548,
+        670,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
+      "collision_style": "two_feet_plus_reserved_seat_and_occupied_side_supports",
+      "occupied_embedded_art": false,
+      "chair_art_version": "V9846 single separate chair plus separate new seated NPC (no furniture baked into the new PNG)",
       "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "rendering_note": "Do not draw this chair PNG: the independent seated NPC sprite already contains a chair back. Seat anchor and collision stay 82x88.",
+      "occupied_side_foot_blocks": [
+        [
+          538,
+          678,
+          7,
+          13
+        ],
+        [
+          583,
+          678,
+          7,
+          13
+        ]
+      ],
+      "side_foot_collision_note": "Two 7x13px side supports beside the occupied cushion; NPC head has no physics hitbox."
     },
     {
-      "id": "academy_library_seat_03",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1141,
-      "y": 388,
+      "id": "lib13_left_front_1",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 341,
+      "y": 744,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        1182,
-        448
+        382,
+        804
       ],
       "collision_rects": [
         [
-          1155,
-          456,
-          11,
-          17
+          350,
+          815,
+          12,
+          15
         ],
         [
-          1199,
-          456,
-          11,
-          17
+          402,
+          815,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        1169,
-        440,
-        26,
-        16
+        366,
+        791,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     },
     {
-      "id": "academy_library_seat_04",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1241,
-      "y": 388,
+      "id": "lib13_left_front_2",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 420,
+      "y": 744,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        1282,
-        448
+        461,
+        804
       ],
       "collision_rects": [
         [
-          1255,
-          456,
-          11,
-          17
+          429,
+          815,
+          12,
+          15
         ],
         [
-          1299,
-          456,
-          11,
-          17
+          481,
+          815,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        1269,
-        440,
-        26,
-        16
+        445,
+        791,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     },
     {
-      "id": "academy_library_seat_05",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 349,
-      "y": 578,
+      "id": "lib13_left_front_3",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 499,
+      "y": 744,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        390,
-        638
+        540,
+        804
       ],
       "collision_rects": [
         [
-          363,
-          646,
-          11,
-          17
+          508,
+          815,
+          12,
+          15
         ],
         [
-          407,
-          646,
-          11,
-          17
+          560,
+          815,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        377,
-        630,
-        26,
-        16
+        524,
+        791,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     },
     {
-      "id": "academy_library_seat_06",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 449,
-      "y": 578,
+      "id": "lib13_side_upper_L",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 123,
+      "y": 350,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        490,
-        638
+        164,
+        410
       ],
       "collision_rects": [
         [
-          463,
-          646,
-          11,
-          17
+          132,
+          421,
+          12,
+          15
         ],
         [
-          507,
-          646,
-          11,
-          17
+          184,
+          421,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        477,
-        630,
-        26,
-        16
+        148,
+        397,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     },
     {
-      "id": "academy_library_seat_07",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1141,
-      "y": 578,
+      "id": "lib13_side_upper_R",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 1398,
+      "y": 350,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        1182,
-        638
+        1439,
+        410
       ],
       "collision_rects": [
         [
-          1155,
-          646,
-          11,
-          17
+          1407,
+          421,
+          12,
+          15
         ],
         [
-          1199,
-          646,
-          11,
-          17
+          1459,
+          421,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        1169,
-        630,
-        26,
-        16
+        1423,
+        397,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     },
     {
-      "id": "academy_library_seat_08",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
-      "x": 1241,
-      "y": 578,
+      "id": "lib13_side_upper_L_second",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 213,
+      "y": 350,
       "width": 82,
       "height": 88,
-      "facing": "down",
+      "facing": "up",
       "occupied_by": null,
       "seat_anchor": [
-        1282,
-        638
+        254,
+        410
       ],
       "collision_rects": [
         [
-          1255,
-          646,
-          11,
-          17
+          222,
+          421,
+          12,
+          15
         ],
         [
-          1299,
-          646,
-          11,
-          17
+          274,
+          421,
+          12,
+          15
         ]
       ],
       "seat_block_rect": [
-        1269,
-        630,
-        26,
-        16
+        238,
+        397,
+        32,
+        19
       ],
-      "collision_style": "two_independent_legs_and_access_controlled_seat",
-      "seated_foot_offset_y": 0,
-      "chair_art_version": "high_back_gold_purple_v972_front_facing_down"
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
+    },
+    {
+      "id": "lib13_side_upper_R_second",
+      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "x": 1488,
+      "y": 350,
+      "width": 82,
+      "height": 88,
+      "facing": "up",
+      "occupied_by": null,
+      "seat_anchor": [
+        1529,
+        410
+      ],
+      "collision_rects": [
+        [
+          1497,
+          421,
+          12,
+          15
+        ],
+        [
+          1549,
+          421,
+          12,
+          15
+        ]
+      ],
+      "seat_block_rect": [
+        1513,
+        397,
+        32,
+        19
+      ],
+      "collision_style": "two_legs_plus_reserved_seat",
+      "occupied_embedded_art": false,
+      "chair_art_version": "v9814_straight_front_back_real_project_assets",
+      "seated_foot_offset_y": 0
     }
   ],
   "chair_art_version": "v972_high_back_occluding_chair",
-  "decals": [],
+  "decals": [
+    {
+      "image": "assets/maps/library_v9813/approved_central_carpet.png",
+      "x": 746,
+      "y": 308,
+      "asset_role": "walkable_floor_decal"
+    }
+  ],
   "compositing_method": "independent_furniture_depth_sort_no_background_crop",
-  "visual_revision": "V9.7.4 varied archive shelves, compact ornate reading tables, down-facing seated librarian; V9.7.5 direction audit and AI initial-facing synchronization",
+  "visual_revision": "V9.8.21: visible foot/base colliders; upper-only alpha of independently drawn objects and NPC heads, single render; no hidden air-wall from bookcase bottom PNG transparency.",
   "furniture": [
     {
-      "id": "library_counter",
-      "image": "assets/maps/furniture/academy_library_counter.png",
-      "x": 703,
-      "y": 276,
-      "width": 262,
-      "height": 121,
-      "depth_y": 391,
+      "id": "lib13_stack_L1",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 306,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
       "collision_rects": [
         [
-          12,
-          26,
-          80,
-          23
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_stack_L2",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 462,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
+      "collision_rects": [
+        [
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_stack_L3",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 616,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
+      "collision_rects": [
+        [
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_stack_R1",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 918,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
+      "collision_rects": [
+        [
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_stack_R2",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 1074,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
+      "collision_rects": [
+        [
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_stack_R3",
+      "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
+      "x": 1230,
+      "y": 326,
+      "width": 136,
+      "height": 274,
+      "group": "tall_bookshelf",
+      "depth_y": 595,
+      "collision_rects": [
+        [
+          15,
+          242,
+          106,
+          17
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "orientation": "front_straight_non_isometric",
+      "asset_version": "v9816_independently_generated_object_NO_CROP",
+      "collision_tuning": "v9821_alpha_verified_visible_bottom_base_only"
+    },
+    {
+      "id": "lib13_reading_left",
+      "image": "assets/maps/library_v9813/study_table_without_chairs.png",
+      "x": 324,
+      "y": 671,
+      "width": 347,
+      "height": 158,
+      "group": "study_table",
+      "depth_y": 821,
+      "collision_rects": [
+        [
+          24,
+          16,
+          299,
+          16
         ],
         [
-          92,
-          26,
-          80,
-          23
+          16,
+          32,
+          316,
+          16
         ],
         [
+          11,
+          48,
+          327,
+          36
+        ],
+        [
+          17,
+          84,
+          314,
+          45
+        ],
+        [
+          17,
+          131,
+          13,
+          22
+        ],
+        [
+          317,
+          131,
+          13,
+          22
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "collision_tuning": "v9821_two_visible_ground_feet_not_empty_png_margins"
+    },
+    {
+      "id": "lib13_table_upper_L",
+      "image": "assets/maps/library_v9813/study_table_without_chairs.png",
+      "x": 111,
+      "y": 294,
+      "width": 188,
+      "height": 101,
+      "group": "study_table",
+      "depth_y": 387,
+      "collision_rects": [
+        [
+          13,
+          10,
+          162,
+          17
+        ],
+        [
+          8,
+          27,
           172,
-          26,
-          77,
-          23
+          27
         ],
         [
           10,
-          49,
-          83,
-          15
+          54,
+          168,
+          34
         ],
         [
-          93,
-          49,
-          82,
-          15
+          9,
+          90,
+          14,
+          6
         ],
         [
-          175,
-          49,
-          74,
-          15
-        ],
-        [
-          20,
-          67,
-          20,
-          36
-        ],
-        [
-          222,
-          67,
-          20,
-          36
+          165,
+          90,
+          14,
+          6
         ]
       ],
-      "group": "furniture"
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true
     },
     {
-      "id": "library_crystal",
-      "image": "assets/maps/furniture/academy_crystal_pedestal.png",
-      "x": 777,
-      "y": 486,
-      "width": 118,
-      "height": 150,
-      "depth_y": 630,
+      "id": "lib13_table_upper_R",
+      "image": "assets/maps/library_v9813/study_table_without_chairs.png",
+      "x": 1386,
+      "y": 294,
+      "width": 188,
+      "height": 101,
+      "group": "study_table",
+      "depth_y": 387,
       "collision_rects": [
         [
-          23,
-          104,
-          36,
+          13,
+          10,
+          162,
           17
         ],
         [
-          59,
-          104,
-          34,
-          17
+          8,
+          27,
+          172,
+          27
         ],
         [
+          10,
+          54,
+          168,
+          34
+        ],
+        [
+          9,
+          90,
+          14,
+          6
+        ],
+        [
+          165,
+          90,
+          14,
+          6
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true
+    },
+    {
+      "id": "lib13_librarian_counter",
+      "image": "assets/maps/library_v9813/librarian_desk.png",
+      "x": 700,
+      "y": 194,
+      "width": 275,
+      "height": 132,
+      "group": "reception",
+      "depth_y": 320,
+      "collision_rects": [
+        [
+          12,
+          90,
+          251,
+          20
+        ],
+        [
+          10,
+          110,
+          255,
+          16
+        ]
+      ],
+      "collision_type": "segmented_footprint",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true
+    },
+    {
+      "id": "lib13_globe_L",
+      "image": "assets/maps/library_v9813/armillary_on_stand.png",
+      "x": 66,
+      "y": 640,
+      "width": 128,
+      "height": 184,
+      "group": "decor",
+      "depth_y": 816,
+      "collision_rects": [
+        [
+          25,
+          156,
+          79,
+          25
+        ]
+      ],
+      "collision_type": "sprite_base_footprint_not_full_art_bounds",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "collision_verified_by": "asset_foot_pixel_alpha_QA"
+    },
+    {
+      "id": "lib13_globe_R",
+      "image": "assets/maps/library_v9813/armillary_on_stand.png",
+      "x": 1478,
+      "y": 640,
+      "width": 128,
+      "height": 184,
+      "group": "decor",
+      "depth_y": 816,
+      "collision_rects": [
+        [
+          25,
+          156,
+          79,
+          25
+        ]
+      ],
+      "collision_type": "sprite_base_footprint_not_full_art_bounds",
+      "solid": true,
+      "fade_when_overlapping": true,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "collision_verified_by": "asset_foot_pixel_alpha_QA"
+    },
+    {
+      "id": "lib13_flower_front_L",
+      "image": "assets/maps/library_v9813/flower_vase.png",
+      "x": 227,
+      "y": 730,
+      "width": 75,
+      "height": 100,
+      "group": "decor",
+      "depth_y": 822,
+      "collision_rects": [
+        [
+          22,
+          77,
           33,
-          121,
-          50,
-          13
+          17
         ]
       ],
-      "group": "furniture"
+      "collision_type": "sprite_base_footprint_not_full_art_bounds",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "collision_verified_by": "asset_foot_pixel_alpha_QA"
     },
     {
-      "id": "library_potted_L",
-      "image": "assets/maps/furniture/academy_potted_plant.png",
-      "x": 82,
-      "y": 670,
+      "id": "lib13_flower_front_R",
+      "image": "assets/maps/library_v9813/flower_vase.png",
+      "x": 1317,
+      "y": 730,
       "width": 75,
-      "height": 93,
-      "depth_y": 757,
+      "height": 100,
+      "group": "decor",
+      "depth_y": 822,
       "collision_rects": [
         [
-          24,
-          70,
-          26,
-          15
+          22,
+          77,
+          33,
+          17
         ]
       ],
-      "group": "furniture"
+      "collision_type": "sprite_base_footprint_not_full_art_bounds",
+      "solid": true,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true,
+      "collision_verified_by": "asset_foot_pixel_alpha_QA"
     },
     {
-      "id": "library_potted_R",
-      "image": "assets/maps/furniture/academy_potted_plant.png",
-      "x": 1513,
-      "y": 670,
+      "id": "lib13_flower_rear_L",
+      "image": "assets/maps/library_v9813/flower_vase.png",
+      "x": 613,
+      "y": 145,
       "width": 75,
-      "height": 93,
-      "depth_y": 757,
-      "collision_rects": [
-        [
-          24,
-          70,
-          26,
-          15
-        ]
-      ],
-      "group": "furniture"
+      "height": 100,
+      "group": "decor",
+      "depth_y": 237,
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true
     },
     {
-      "id": "library_shelf_tall_L",
-      "image": "assets/maps/furniture/academy_bookshelf_tall.png",
-      "x": 170,
-      "y": 130,
-      "width": 180,
-      "height": 190,
-      "depth_y": 316,
-      "collision_rects": [
-        [
-          8,
-          148,
-          56,
-          22
-        ],
-        [
-          64,
-          148,
-          56,
-          22
-        ],
-        [
-          120,
-          148,
-          52,
-          22
-        ],
-        [
-          8,
-          170,
-          56,
-          13
-        ],
-        [
-          64,
-          170,
-          56,
-          13
-        ],
-        [
-          120,
-          170,
-          52,
-          13
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_flower_rear_R",
+      "image": "assets/maps/library_v9813/flower_vase.png",
+      "x": 971,
+      "y": 145,
+      "width": 75,
+      "height": 100,
+      "group": "decor",
+      "depth_y": 237,
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "style_family": "approved_nov18_library",
+      "separated_object": true
     },
     {
-      "id": "library_shelf_low_L",
-      "image": "assets/maps/furniture/academy_bookshelf_low.png",
-      "x": 420,
-      "y": 160,
-      "width": 150,
-      "height": 155,
-      "depth_y": 310,
-      "collision_rects": [
-        [
-          7,
-          116,
-          46,
-          18
-        ],
-        [
-          53,
-          116,
-          46,
-          18
-        ],
-        [
-          99,
-          116,
-          44,
-          18
-        ],
-        [
-          7,
-          134,
-          46,
-          12
-        ],
-        [
-          53,
-          134,
-          46,
-          12
-        ],
-        [
-          99,
-          134,
-          44,
-          12
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_left_lamp",
+      "image": "assets/maps/library_v9819/independent_new_generated_table_lamp_large.png",
+      "x": 488,
+      "y": 642,
+      "width": 43,
+      "height": 86,
+      "depth_y": 824,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library",
+      "art_source": "new_independent_image_generation_not_cropped_from_any_map"
     },
     {
-      "id": "library_shelf_low_R",
-      "image": "assets/maps/furniture/academy_bookshelf_low.png",
-      "x": 1102,
-      "y": 160,
-      "width": 150,
-      "height": 155,
-      "depth_y": 310,
-      "collision_rects": [
-        [
-          7,
-          116,
-          46,
-          18
-        ],
-        [
-          53,
-          116,
-          46,
-          18
-        ],
-        [
-          99,
-          116,
-          44,
-          18
-        ],
-        [
-          7,
-          134,
-          46,
-          12
-        ],
-        [
-          53,
-          134,
-          46,
-          12
-        ],
-        [
-          99,
-          134,
-          44,
-          12
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_left_book_pile",
+      "image": "assets/maps/library_v9813/book_stack.png",
+      "x": 350,
+      "y": 699,
+      "width": 47,
+      "height": 38,
+      "depth_y": 824,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library"
     },
     {
-      "id": "library_shelf_tall_R",
-      "image": "assets/maps/furniture/academy_bookshelf_tall.png",
-      "x": 1322,
-      "y": 130,
-      "width": 180,
-      "height": 190,
-      "depth_y": 316,
-      "collision_rects": [
-        [
-          8,
-          148,
-          56,
-          22
-        ],
-        [
-          64,
-          148,
-          56,
-          22
-        ],
-        [
-          120,
-          148,
-          52,
-          22
-        ],
-        [
-          8,
-          170,
-          56,
-          13
-        ],
-        [
-          64,
-          170,
-          56,
-          13
-        ],
-        [
-          120,
-          170,
-          52,
-          13
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_left_flowers",
+      "image": "assets/maps/library_v9813/flower_vase.png",
+      "x": 595,
+      "y": 676,
+      "width": 41,
+      "height": 54,
+      "depth_y": 824,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library"
     },
     {
-      "id": "library_table_01",
-      "image": "assets/maps/furniture/academy_reading_table_ornate.png",
-      "x": 340,
-      "y": 460,
-      "width": 200,
-      "height": 98,
-      "depth_y": 552,
-      "collision_rects": [
-        [
-          9,
-          20,
-          60,
-          19
-        ],
-        [
-          69,
-          20,
-          62,
-          19
-        ],
-        [
-          131,
-          20,
-          60,
-          19
-        ],
-        [
-          9,
-          39,
-          64,
-          10
-        ],
-        [
-          73,
-          39,
-          62,
-          10
-        ],
-        [
-          135,
-          39,
-          56,
-          10
-        ],
-        [
-          18,
-          51,
-          20,
-          29
-        ],
-        [
-          162,
-          51,
-          20,
-          29
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_upper_L_lamp",
+      "image": "assets/maps/library_v9819/independent_new_generated_table_lamp_small.png",
+      "x": 220,
+      "y": 254,
+      "width": 34,
+      "height": 63,
+      "depth_y": 390,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library",
+      "art_source": "new_independent_image_generation_not_cropped_from_any_map"
     },
     {
-      "id": "library_table_02",
-      "image": "assets/maps/furniture/academy_reading_table_ornate.png",
-      "x": 1132,
-      "y": 460,
-      "width": 200,
-      "height": 98,
-      "depth_y": 552,
-      "collision_rects": [
-        [
-          9,
-          20,
-          60,
-          19
-        ],
-        [
-          69,
-          20,
-          62,
-          19
-        ],
-        [
-          131,
-          20,
-          60,
-          19
-        ],
-        [
-          9,
-          39,
-          64,
-          10
-        ],
-        [
-          73,
-          39,
-          62,
-          10
-        ],
-        [
-          135,
-          39,
-          56,
-          10
-        ],
-        [
-          18,
-          51,
-          20,
-          29
-        ],
-        [
-          162,
-          51,
-          20,
-          29
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_upper_L_book",
+      "image": "assets/maps/library_v9813/open_magic_book.png",
+      "x": 134,
+      "y": 308,
+      "width": 52,
+      "height": 37,
+      "depth_y": 390,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library"
     },
     {
-      "id": "library_table_03",
-      "image": "assets/maps/furniture/academy_reading_table_ornate.png",
-      "x": 340,
-      "y": 650,
-      "width": 200,
-      "height": 98,
-      "depth_y": 742,
-      "collision_rects": [
-        [
-          9,
-          20,
-          60,
-          19
-        ],
-        [
-          69,
-          20,
-          62,
-          19
-        ],
-        [
-          131,
-          20,
-          60,
-          19
-        ],
-        [
-          9,
-          39,
-          64,
-          10
-        ],
-        [
-          73,
-          39,
-          62,
-          10
-        ],
-        [
-          135,
-          39,
-          56,
-          10
-        ],
-        [
-          18,
-          51,
-          20,
-          29
-        ],
-        [
-          162,
-          51,
-          20,
-          29
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_upper_R_lamp",
+      "image": "assets/maps/library_v9819/independent_new_generated_table_lamp_small.png",
+      "x": 1495,
+      "y": 254,
+      "width": 34,
+      "height": 63,
+      "depth_y": 390,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library",
+      "art_source": "new_independent_image_generation_not_cropped_from_any_map"
     },
     {
-      "id": "library_table_04",
-      "image": "assets/maps/furniture/academy_reading_table_ornate.png",
-      "x": 1132,
-      "y": 650,
-      "width": 200,
-      "height": 98,
-      "depth_y": 742,
-      "collision_rects": [
-        [
-          9,
-          20,
-          60,
-          19
-        ],
-        [
-          69,
-          20,
-          62,
-          19
-        ],
-        [
-          131,
-          20,
-          60,
-          19
-        ],
-        [
-          9,
-          39,
-          64,
-          10
-        ],
-        [
-          73,
-          39,
-          62,
-          10
-        ],
-        [
-          135,
-          39,
-          56,
-          10
-        ],
-        [
-          18,
-          51,
-          20,
-          29
-        ],
-        [
-          162,
-          51,
-          20,
-          29
-        ]
-      ],
-      "group": "furniture"
+      "id": "lib13_upper_R_book",
+      "image": "assets/maps/library_v9813/open_magic_book.png",
+      "x": 1409,
+      "y": 308,
+      "width": 52,
+      "height": 37,
+      "depth_y": 390,
+      "group": "tabletop_decoration",
+      "collision_rects": [],
+      "collision_type": "segmented_footprint",
+      "solid": false,
+      "fade_when_overlapping": false,
+      "separated_object": true,
+      "style_family": "approved_nov18_library"
     }
-  ]
+  ],
+  "npc_rework_version": "v9814_unique_npc_entities_two_seated_two_visible_standing_plus_quest_isaac",
+  "visual_review_version": "v9819_new_lamp_and_collision_static_qa",
+  "background_baked_furniture": false,
+  "collision_grid_pending_review": true,
+  "head_occlusion_visual_only": true,
+  "independent_upper_occlusion_v9821": true,
+  "upper_alpha_npc_head_only": true,
+  "precise_surface_footprints_v9822": true,
+  "architecture_boundary_audit": {
+    "version": "V9833_ARCHITECTURE_WALL_EXIT_BOUNDARY",
+    "scope": "all 7 maps reviewed; corrected rear structural walls and entrance columns where visibly grounded",
+    "new_wall_colliders": [],
+    "notes": "Existing doors and approach regions preserved; forest naturally bounded by movement; no arbitrary border filler."
+  },
+  "central_tall_occlusion_policy_v9841": {
+    "version": "V9.8.41",
+    "center_tall": [
+      "lib13_stack_L1",
+      "lib13_stack_L2",
+      "lib13_stack_L3",
+      "lib13_stack_R1",
+      "lib13_stack_R2",
+      "lib13_stack_R3"
+    ],
+    "edge_tall_fade_disabled": [
+      "lib13_globe_L",
+      "lib13_globe_R",
+      "lib13_flower_front_L",
+      "lib13_flower_front_R"
+    ],
+    "rule": "island bookshelf upper sprite may fade when player goes behind; grounded footprint remains solid; edge globes and plants need no alpha effect"
+  },
+  "npc_scale_pose_review_v9846": {
+    "reference_player_visible_standing_h": 90,
+    "range": "specific approved identity-matching sprites only",
+    "qa": "PIL project-source render, not Pygame live screenshot",
+    "classroom_purple_back_rejected": "not substituted for green-haired Cora; preserves character identity"
+  }
 }

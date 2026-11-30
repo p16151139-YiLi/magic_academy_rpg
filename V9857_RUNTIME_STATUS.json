@@ -1,0 +1,10 @@
+{
+  "version": "V9.8.57",
+  "map_integration": "complete",
+  "static_checks": "passed (5 static + headless shop dialogue)",
+  "real_pygame_GameScene_draw": "NOT_EXECUTED",
+  "reason": "pygame-ce is unavailable in current container; DNS unavailable for pip wheel download",
+  "fake_visual_images_substituted": false,
+  "external_runtime_script": "tools/capture_v9857_shop_real_sdl.py",
+  "expected_frame_count": 5
+}

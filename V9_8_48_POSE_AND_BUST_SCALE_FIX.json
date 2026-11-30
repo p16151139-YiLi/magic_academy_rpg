@@ -1,0 +1,285 @@
+{
+  "version": "V9.8.48",
+  "source_version": "V9.8.47",
+  "player_standing_visible_height_px": 90,
+  "definition": "Sprite alpha-visible PNG height including a bust / crop, NOT physical body height; chair occlusion hides a portion of full seated sprite",
+  "principle": "Standing body, seated body, and upper-body portrait are different art forms; never normalize them to one common on-screen height",
+  "modified_count": 13,
+  "total_npc_count": 26,
+  "modified_artwork_scaling": [
+    {
+      "map": "academy_classroom",
+      "npc_id": "cora",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "leo",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_anya",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_fio",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_kati",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_iven",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_vira",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_ron",
+      "form": "seated_full_body",
+      "previous_art_height_px": 94,
+      "corrected_art_height_px": 70,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "visitor_faye",
+      "form": "seated_full_body",
+      "previous_art_height_px": 84,
+      "corrected_art_height_px": 62,
+      "additional_art_visual_y_px": -12
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "visitor_arden",
+      "form": "seated_full_body",
+      "previous_art_height_px": 84,
+      "corrected_art_height_px": 64,
+      "additional_art_visual_y_px": -10
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "selena",
+      "form": "seated_upper_body",
+      "previous_art_height_px": 84,
+      "corrected_art_height_px": 56,
+      "additional_art_visual_y_px": 0
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "nina",
+      "form": "seated_upper_body",
+      "previous_art_height_px": 85,
+      "corrected_art_height_px": 58,
+      "additional_art_visual_y_px": 0
+    },
+    {
+      "map": "item_shop",
+      "npc_id": "erin",
+      "form": "counter_upper_body",
+      "previous_art_height_px": 108,
+      "corrected_art_height_px": 68,
+      "additional_art_visual_y_px": 0
+    }
+  ],
+  "all_npc_forms": [
+    {
+      "map": "academy_classroom",
+      "npc_id": "oscar",
+      "form": "standing_full_body",
+      "target_art_height_px": 100
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "cora",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "leo",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_anya",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_fio",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_kati",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_iven",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_vira",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_classroom",
+      "npc_id": "student_ron",
+      "form": "seated_full_body",
+      "target_art_height_px": 70
+    },
+    {
+      "map": "academy_entrance",
+      "npc_id": "guard",
+      "form": "standing_full_body",
+      "target_art_height_px": 95
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "edwin",
+      "form": "standing_full_body",
+      "target_art_height_px": 96
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "lia",
+      "form": "standing_full_body",
+      "target_art_height_px": 94
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "rain",
+      "form": "standing_full_body",
+      "target_art_height_px": 92
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "noah",
+      "form": "standing_full_body",
+      "target_art_height_px": 92
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "mira",
+      "form": "standing_full_body",
+      "target_art_height_px": 92
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "sophie",
+      "form": "standing_full_body",
+      "target_art_height_px": 92
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "visitor_faye",
+      "form": "seated_full_body",
+      "target_art_height_px": 62
+    },
+    {
+      "map": "academy_hall",
+      "npc_id": "visitor_arden",
+      "form": "seated_full_body",
+      "target_art_height_px": 64
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "selena",
+      "form": "seated_upper_body",
+      "target_art_height_px": 56
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "isaac",
+      "form": "standing_full_body",
+      "target_art_height_px": 94
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "nina",
+      "form": "seated_upper_body",
+      "target_art_height_px": 58
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "lib14_library_assistant",
+      "form": "standing_full_body",
+      "target_art_height_px": 94
+    },
+    {
+      "map": "academy_library",
+      "npc_id": "lib14_standing_scholar",
+      "form": "standing_full_body",
+      "target_art_height_px": 94
+    },
+    {
+      "map": "item_shop",
+      "npc_id": "erin",
+      "form": "counter_upper_body",
+      "target_art_height_px": 68
+    },
+    {
+      "map": "item_shop",
+      "npc_id": "berk",
+      "form": "standing_full_body",
+      "target_art_height_px": 92
+    },
+    {
+      "map": "weapon_shop",
+      "npc_id": "grant",
+      "form": "standing_full_body",
+      "target_art_height_px": 94
+    }
+  ],
+  "preserved": [
+    "ALL 6 original map backgrounds",
+    "independent NPC source PNGs and atlas assets",
+    "chair images and chair seat anchors",
+    "furniture positions",
+    "collision rectangles/grids",
+    "exits/spawns",
+    "dialogue and NPC IDs",
+    "NPC rendering once only"
+  ],
+  "verification": "Static assertions only; real GameScene SDL screenshots must still be reviewed, no claim of visual sign-off",
+  "no_new_images": true
+}

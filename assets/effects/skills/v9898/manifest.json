@@ -1,0 +1,365 @@
+{
+  "version": "V9.8.98",
+  "source": "V9.8.97 full game, AI authored atlases",
+  "notes": "Approved original characters, balanced bow/slash and Magic Burst beam not replaced. Fixed 4x6 cells for new AI effects.",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "sheets": [
+    {
+      "skill": "magic_bolt_cast",
+      "file": "assets/effects/skills/v9898/magic_bolt_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 118,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "f3ddd407906b614101c6025b170df3674e0f9cab5176fe9cb40a3bf884d1c73d"
+    },
+    {
+      "skill": "melee_mana_fortify",
+      "file": "assets/effects/skills/v9898/melee_mana_fortify_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 161,
+      "generation_method": "AI image generation, retained from previously integrated artwork",
+      "source_sha256": "3ee380cf65ba3027b47c22d96de1e0f8e90599d2d1b37cbc50cf6a75c6b4000f",
+      "sha256": "3ee380cf65ba3027b47c22d96de1e0f8e90599d2d1b37cbc50cf6a75c6b4000f"
+    },
+    {
+      "skill": "melee_defense_conversion",
+      "file": "assets/effects/skills/v9898/melee_defense_conversion_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 166,
+      "generation_method": "AI image generation, retained from previously integrated artwork",
+      "source_sha256": "93f799e710e9580a0c9d2942974726d386538ab3ac809db18250b734171ee7cf",
+      "sha256": "93f799e710e9580a0c9d2942974726d386538ab3ac809db18250b734171ee7cf"
+    },
+    {
+      "skill": "melee_empowered_slash",
+      "file": "assets/effects/skills/v9898/melee_empowered_slash_ai_authored_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 132,
+      "generation_method": "AI image generation, retained from previously integrated artwork",
+      "source_sha256": "72a3d3b709ddb1bbdcb0c6ae65b219946dde1b3991da2647f528c32517da0fc1",
+      "sha256": "4e6047fef0b9c3df66bb04c666a0a871d47936e39e5ac8131805f8047fdf5324"
+    },
+    {
+      "skill": "melee_last_stand",
+      "file": "assets/effects/skills/v9898/melee_last_stand_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 188,
+      "generation_method": "AI image generation, retained from previously integrated artwork",
+      "source_sha256": "e87cab8d2d6f8341413369ee3e479cf5b5f6faef552e34f98b47b3bc62e9a3db",
+      "sha256": "c4c363a94bda516747c0886835bac8028fcaa4e666190701107ec0b62e3ebd74"
+    },
+    {
+      "skill": "ranged_meteor",
+      "file": "assets/effects/skills/v9898/ranged_meteor_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "world",
+      "world_size": 277,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "3ffeb9551f516ee435779205f99c1270222482bf81bf7e739a200597d21dd7ba"
+    },
+    {
+      "skill": "ranged_mana_shield",
+      "file": "assets/effects/skills/v9898/ranged_mana_shield_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 184,
+      "generation_method": "AI image generation, frame-aligned transparent atlas",
+      "sha256": "b2c30cde2ff94b5bf33dc2a707bcf044f8a2276ab27c221f17e40780f5afb36c"
+    },
+    {
+      "skill": "ranged_mana_shield_sustain",
+      "file": "assets/effects/skills/v9898/ranged_mana_shield_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 166,
+      "generation_method": "AI image generation, frame-aligned transparent atlas",
+      "sha256": "b2c30cde2ff94b5bf33dc2a707bcf044f8a2276ab27c221f17e40780f5afb36c"
+    },
+    {
+      "skill": "balanced_form_to_melee",
+      "file": "assets/effects/skills/v9898/balanced_form_to_melee_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "ca7356ff1fe5eabd3ba0042a4f5d69c4532844c2242734eeed3a7a330e6172f1"
+    },
+    {
+      "skill": "balanced_form_to_ranged",
+      "file": "assets/effects/skills/v9898/balanced_form_to_ranged_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "e8e01d49d74465deb879be1e61993fe32dff2f7730a5945ba9ffaa2772feac22"
+    },
+    {
+      "skill": "mana_recovery_pulse",
+      "file": "assets/effects/skills/v9898/mana_recovery_pulse_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 126,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "feeb17d938cfb069c1ed4c5ee14ea0a2e40ac091cce9269b75e301e799f50d1f"
+    },
+    {
+      "skill": "ranged_staff_cast",
+      "file": "assets/effects/skills/v9898/ranged_staff_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 66,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "8f0a770e72dc5e2d05453da00b8486ce0e67a5b03a69b49668c0bfb788900533"
+    },
+    {
+      "skill": "ranged_focus",
+      "file": "assets/effects/skills/v9898/ranged_focus_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 102,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "a167be84da0ec7ca013fa071c61c45a8a03d386a354a89119c2bb0379ee8f191"
+    },
+    {
+      "skill": "ranged_arcane_power",
+      "file": "assets/effects/skills/v9898/ranged_arcane_power_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 104,
+      "generation_method": "legacy programmatic artwork, not visually accepted",
+      "sha256": "5d459f7251da1ddfabe5e130ec70e51cf7b5890d05d9f2c30d8aec23ed716f80"
+    }
+  ],
+  "spirit_sheets": [
+    {
+      "skill": "balanced_lifesteal",
+      "file": "assets/effects/skills/v9898/balanced_lifesteal_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 142,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "407a1d8a9a5eecbe402af306146336fb7c3d66b6ea486de9086057404943160e"
+    },
+    {
+      "skill": "balanced_haste",
+      "file": "assets/effects/skills/v9898/balanced_haste_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 150,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "044ae10d4da21c9a2a8af685acca34635d1a9668de4c23775737ca93983871a8"
+    },
+    {
+      "skill": "balanced_drive",
+      "file": "assets/effects/skills/v9898/balanced_drive_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 130,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "ba76467eaa33a230659c0b8c126b0e71d95c881415ed762870bf023f597fddf4"
+    },
+    {
+      "skill": "balanced_spirit_gain",
+      "file": "assets/effects/skills/v9898/balanced_spirit_gain_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 130,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "e22a2d2e3daf3514f85e741ae66eb4cb625d4c2a775d3c7fab705c885f79782e"
+    },
+    {
+      "skill": "balanced_spirit_spend",
+      "file": "assets/effects/skills/v9898/balanced_spirit_spend_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 142,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "b3f739ea261871bcf9de8b2751b3a5f72f309d918ce14cf35fc629e6e7317d8d"
+    },
+    {
+      "skill": "balanced_spirit_decay",
+      "file": "assets/effects/skills/v9898/balanced_spirit_decay_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "frames_per_direction": 6,
+      "world_size": 125,
+      "generation_method": "AI-generated transparent original skill animation",
+      "sha256": "2a553a607027cbbebe6360645cd0d224b95309c7f2b12e7b541e0a5cd1003066"
+    }
+  ],
+  "projectile": {
+    "file": "assets/effects/skills/v9898/magic_bolt_projectile_12.png",
+    "frame_size": [
+      80,
+      80
+    ],
+    "frames": 12
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "9.8.93",
+  "type": "transparent-effect-only",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "frames_per_direction": 12,
+  "cell_size": [
+    128,
+    128
+  ],
+  "skills": [
+    "assets/effects/skills/v9893/balanced_spirit_gain_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_spirit_spend_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_spirit_decay_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_lifesteal_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_haste_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_drive_4dir_12.png"
+  ],
+  "hud": [
+    "assets/ui/v9893/spirit_track.png",
+    "assets/ui/v9893/spirit_fill_12.png",
+    "assets/ui/v9893/spirit_tip_12.png"
+  ]
+}

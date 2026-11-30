@@ -1,0 +1,18 @@
+{
+  "version": "V9.8.78",
+  "baseline": "V9.8.77",
+  "face_source": "V9.8.75 pre-regeneration combat_ready_melee.png original sprite face pixel data",
+  "face_policy": "Head/hair/eyes/eyebrows/expression are transferred from original sprite; no recoloring or generative eye replacement",
+  "sprite_edit": "Balanced mage front facing combat actions, ready, walk, cast only",
+  "melee_slash": "Down/up effect atlas extracted from same slash_4dir_12_fx.png as left/right; native melee_mage actor unchanged",
+  "events_unchanged": {
+    "balanced_slash": 7,
+    "balanced_arrow": 9,
+    "melee_empowered_slash": 7
+  },
+  "combat_mechanics_unchanged": true,
+  "validation_pending": [
+    "Pygame 1280x720 runtime and full-project regression",
+    "User visual acceptance"
+  ]
+}

@@ -2,22 +2,6 @@
   "map_id": "academy_hall",
   "portals": [
     {
-      "id": "forest_portal",
-      "image": "assets/maps/portals/portal_forest.png",
-      "position": [
-        376,
-        1064
-      ],
-      "size": [
-        368,
-        552
-      ],
-      "target": "forest_outskirts",
-      "target_spawn": "default",
-      "unlock_condition": null,
-      "label": "外圍森林"
-    },
-    {
       "id": "quest_portal",
       "image": "assets/maps/portals/portal_quest.png",
       "position": [

@@ -1,0 +1,25 @@
+{
+  "version": "V9.8.80",
+  "integrated_asset": "assets/characters/sprites/balanced_mage/combat_action_melee.png",
+  "sheet_size": [
+    1920,
+    448
+  ],
+  "frame_layout": {
+    "cols": 12,
+    "rows": 4,
+    "cell_size": [
+      160,
+      112
+    ]
+  },
+  "source": "Balanced_Mage_Magic_Slash_Transparent_Frames_CLEAN_FINAL.zip",
+  "notes": [
+    "Integrated approved balanced mage slash animation into melee combat actor sheet.",
+    "Disabled duplicate balanced_slash overlay rendering because the slash crescent is baked into the actor action sheet.",
+    "Gameplay damage, timing, and hit logic unchanged."
+  ],
+  "pending": [
+    "Full in-game runtime visual verification in Pygame."
+  ]
+}

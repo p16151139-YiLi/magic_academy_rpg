@@ -1,0 +1,27 @@
+{
+  "version": "V9.8.68",
+  "class_id": "balanced_mage",
+  "skill": "balanced_form",
+  "weapon": "blue_energy_beam_blade",
+  "actor_not_baked": true,
+  "authoring_source": "artist-generated energy VFX (no actor)",
+  "frame_size": [
+    160,
+    108
+  ],
+  "summon_frames": 12,
+  "summon_duration_seconds": 0.42,
+  "idle_frames": 4,
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "render_size_px": [
+    96,
+    65
+  ],
+  "trigger": "visual only: form switching does not change combo, spirit, stats, damage or existing skill cooldowns",
+  "source_isolated_to_transparency": true
+}

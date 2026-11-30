@@ -6,6 +6,7 @@
   "tile_size": 32,
   "background": "assets/maps/backgrounds/academy_entrance.png",
   "spawn_points": {
+    "from_ruins": [835, 768],
     "default": [
       835,
       700
@@ -33,6 +34,15 @@
         186,
         170
       ]
+    },
+    {
+      "id": "ancient_ruins_path",
+      "rect": [719, 902, 236, 39],
+      "approach_rect": [733, 810, 208, 110],
+      "target": "runestone_meadow",
+      "target_spawn": "default",
+      "unlock_condition": "ancient_record_complete",
+      "locked_message": "請先完成艾德溫院長的古代魔法調查。"
     }
   ],
   "collision_rects": [
@@ -73,100 +83,10 @@
       156
     ],
     [
-      151,
-      249,
-      95,
-      22
-    ],
-    [
-      261,
-      248,
-      67,
-      22
-    ],
-    [
-      1362,
-      240,
-      17,
-      30
-    ],
-    [
-      1494,
-      240,
-      19,
-      30
-    ],
-    [
-      335,
-      237,
-      54,
-      42
-    ],
-    [
-      564,
-      234,
-      53,
-      41
-    ],
-    [
-      1015,
-      234,
-      58,
-      41
-    ],
-    [
-      1253,
-      237,
-      53,
-      41
-    ],
-    [
-      494,
-      587,
-      68,
-      52
-    ],
-    [
-      1086,
-      588,
-      73,
-      52
-    ],
-    [
-      148,
-      582,
-      244,
-      53
-    ],
-    [
-      1313,
-      585,
-      277,
-      51
-    ],
-    [
-      571,
-      588,
-      63,
-      43
-    ],
-    [
-      1000,
-      588,
-      64,
-      43
-    ],
-    [
-      54,
-      591,
-      63,
-      46
-    ],
-    [
-      1543,
-      591,
-      61,
-      46
+      735,
+      187,
+      198,
+      26
     ],
     [
       637,
@@ -181,10 +101,46 @@
       102
     ],
     [
-      735,
-      187,
-      198,
-      26
+      719,
+      0,
+      236,
+      187
+    ],
+    [
+      105,
+      136,
+      614,
+      53
+    ],
+    [
+      955,
+      136,
+      610,
+      53
+    ],
+    [
+      344,
+      189,
+      65,
+      70
+    ],
+    [
+      573,
+      189,
+      62,
+      70
+    ],
+    [
+      1040,
+      189,
+      62,
+      70
+    ],
+    [
+      1264,
+      189,
+      65,
+      70
     ]
   ],
   "objects": [],
@@ -194,8 +150,8 @@
       "name": "凱爾・羅斯",
       "role": "guard",
       "position": [
-        1188,
-        465
+        1255,
+        688
       ],
       "color": [
         99,
@@ -214,13 +170,30 @@
       "face_player": true,
       "interaction_radius": 110,
       "area": [
-        1070,
-        394,
-        1288,
-        555
+        1170,
+        610,
+        1320,
+        735
       ],
       "dialogue_profile": "guard",
-      "hair_style": "灰色短髮"
+      "hair_style": "灰色短髮",
+      "render_note": "入口右側空地，離開柱面與展櫃後守望，保留中央步道",
+      "sprite_scale": 1.0106383,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 95,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 95,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     }
   ],
   "enemies": [],
@@ -251,7 +224,7 @@
   "exploration_points": [],
   "collision_metadata": [
     {
-      "name": "upper left stone wall",
+      "name": "new structural boundary 1",
       "rect": [
         0,
         0,
@@ -261,7 +234,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "upper right stone wall",
+      "name": "new structural boundary 2",
       "rect": [
         955,
         0,
@@ -271,7 +244,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "left wall",
+      "name": "new structural boundary 3",
       "rect": [
         0,
         136,
@@ -281,7 +254,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "right wall",
+      "name": "new structural boundary 4",
       "rect": [
         1565,
         136,
@@ -291,7 +264,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "bottom left wall",
+      "name": "new structural boundary 5",
       "rect": [
         0,
         785,
@@ -301,7 +274,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "bottom right wall",
+      "name": "new structural boundary 6",
       "rect": [
         960,
         785,
@@ -311,171 +284,17 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "入口書架・左底座",
+      "name": "new structural boundary 7",
       "rect": [
-        151,
-        249,
-        95,
-        22
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "upper left bookshelf"
-    },
-    {
-      "name": "入口書架・右底座",
-      "rect": [
-        261,
-        248,
-        67,
-        22
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "upper left bookshelf"
-    },
-    {
-      "name": "入口公告板・兩腳左",
-      "rect": [
-        1362,
-        240,
-        17,
-        30
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "upper right notice board"
-    },
-    {
-      "name": "入口公告板・兩腳右",
-      "rect": [
-        1494,
-        240,
-        19,
-        30
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "upper right notice board"
-    },
-    {
-      "name": "top pillar 1",
-      "rect": [
-        335,
-        237,
-        54,
-        42
+        735,
+        187,
+        198,
+        26
       ],
       "type": "accurate_footprint"
     },
     {
-      "name": "top pillar 2",
-      "rect": [
-        564,
-        234,
-        53,
-        41
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "top pillar 3",
-      "rect": [
-        1015,
-        234,
-        58,
-        41
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "top pillar 4",
-      "rect": [
-        1253,
-        237,
-        53,
-        41
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "middle pillar left",
-      "rect": [
-        494,
-        587,
-        68,
-        52
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "middle pillar right",
-      "rect": [
-        1086,
-        588,
-        73,
-        52
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "left display counter",
-      "rect": [
-        148,
-        582,
-        244,
-        53
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "right display counter",
-      "rect": [
-        1313,
-        585,
-        277,
-        51
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "left center plant pot",
-      "rect": [
-        571,
-        588,
-        63,
-        43
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "right center plant pot",
-      "rect": [
-        1000,
-        588,
-        64,
-        43
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "bottom left wall plant",
-      "rect": [
-        54,
-        591,
-        63,
-        46
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "bottom right wall plant",
-      "rect": [
-        1543,
-        591,
-        61,
-        46
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "bottom left stair post",
+      "name": "new structural boundary 8",
       "rect": [
         637,
         777,
@@ -485,7 +304,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "bottom right stair post",
+      "name": "new structural boundary 9",
       "rect": [
         953,
         777,
@@ -495,83 +314,402 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "front door closed wood threshold",
+      "name": "V9833 architecture: closed_main_door_wall",
       "rect": [
-        735,
-        187,
-        198,
-        26
+        719,
+        0,
+        236,
+        187
       ],
-      "type": "accurate_footprint"
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: rear_wall_left",
+      "rect": [
+        105,
+        136,
+        614,
+        53
+      ],
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: rear_wall_right",
+      "rect": [
+        955,
+        136,
+        610,
+        53
+      ],
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: pillar_left_outer_foot",
+      "rect": [
+        344,
+        189,
+        65,
+        70
+      ],
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: pillar_left_inner_foot",
+      "rect": [
+        573,
+        189,
+        62,
+        70
+      ],
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: pillar_right_inner_foot",
+      "rect": [
+        1040,
+        189,
+        62,
+        70
+      ],
+      "type": "solid_structure"
+    },
+    {
+      "name": "V9833 architecture: pillar_right_outer_foot",
+      "rect": [
+        1264,
+        189,
+        65,
+        70
+      ],
+      "type": "solid_structure"
     }
   ],
   "collision_calibration_version": "v4_npc_door_footprint",
-  "occluders": [
+  "occluders": [],
+  "furniture": [
     {
-      "image": "assets/maps/foreground/academy_entrance_front_00.png",
-      "x": 713,
-      "y": 19,
-      "depth_y": 214
+      "id": "entrance_lantern_left",
+      "image": "assets/maps/furniture/academy_wall_lantern.png",
+      "x": 95,
+      "y": 300,
+      "width": 80,
+      "height": 121,
+      "depth_y": 421,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_01.png",
-      "x": 330,
-      "y": 78,
-      "depth_y": 281
+      "id": "entrance_lantern_right",
+      "image": "assets/maps/furniture/academy_wall_lantern.png",
+      "x": 1497,
+      "y": 300,
+      "width": 80,
+      "height": 121,
+      "depth_y": 421,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_02.png",
-      "x": 558,
-      "y": 57,
-      "depth_y": 280
+      "id": "entrance_flower_urn_left",
+      "image": "assets/maps/furniture/academy_flower_urn.png",
+      "x": 190,
+      "y": 610,
+      "width": 85,
+      "height": 116,
+      "depth_y": 721,
+      "collision_rects": [
+        [
+          22,
+          94,
+          42,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_03.png",
-      "x": 1006,
-      "y": 57,
-      "depth_y": 280
+      "id": "entrance_flower_urn_right",
+      "image": "assets/maps/furniture/academy_flower_urn.png",
+      "x": 1397,
+      "y": 610,
+      "width": 85,
+      "height": 116,
+      "depth_y": 721,
+      "collision_rects": [
+        [
+          22,
+          94,
+          42,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_04.png",
-      "x": 1249,
-      "y": 80,
-      "depth_y": 283
+      "id": "entrance_plant_left",
+      "image": "assets/maps/furniture/academy_plant_pot_alt.png",
+      "x": 310,
+      "y": 690,
+      "width": 76,
+      "height": 98,
+      "depth_y": 783,
+      "collision_rects": [
+        [
+          25,
+          76,
+          28,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_05.png",
-      "x": 490,
-      "y": 404,
-      "depth_y": 640
+      "id": "entrance_plant_right",
+      "image": "assets/maps/furniture/academy_plant_pot_alt.png",
+      "x": 1286,
+      "y": 690,
+      "width": 76,
+      "height": 98,
+      "depth_y": 783,
+      "collision_rects": [
+        [
+          25,
+          76,
+          28,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_06.png",
-      "x": 1081,
-      "y": 402,
-      "depth_y": 640
+      "id": "entrance_banner_stand_left",
+      "image": "assets/maps/furniture/academy_banner_stand.png",
+      "x": 270,
+      "y": 350,
+      "width": 90,
+      "height": 112,
+      "depth_y": 457,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_07.png",
-      "x": 144,
-      "y": 511,
-      "depth_y": 639
+      "id": "entrance_banner_stand_right",
+      "image": "assets/maps/furniture/academy_banner_stand.png",
+      "x": 1312,
+      "y": 350,
+      "width": 90,
+      "height": 112,
+      "depth_y": 457,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_front_08.png",
-      "x": 1306,
-      "y": 510,
-      "depth_y": 639
+      "id": "entrance_pillar_left",
+      "image": "assets/maps/extracted_architecture/entrance_freestanding_pillar_left.png",
+      "x": 494,
+      "y": 409,
+      "width": 85,
+      "height": 246,
+      "depth_y": 645,
+      "collision_rects": [
+        [
+          10,
+          206,
+          67,
+          31
+        ]
+      ],
+      "collision_type": "precise_footprint",
+      "group": "furniture",
+      "solid": true,
+      "render_over_baked_background": true,
+      "background_source": "extracted_same_map_pixels",
+      "independent_transparent_alpha": true,
+      "fade_when_overlapping": true,
+      "fade_alpha": 128,
+      "fade_category": "tall_solid_object"
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_bottomwall_left.png",
-      "x": 0,
-      "y": 738,
-      "depth_y": 875
+      "id": "entrance_pillar_right",
+      "image": "assets/maps/extracted_architecture/entrance_freestanding_pillar_right.png",
+      "x": 1097,
+      "y": 409,
+      "width": 84,
+      "height": 246,
+      "depth_y": 646,
+      "collision_rects": [
+        [
+          8,
+          206,
+          68,
+          31
+        ]
+      ],
+      "collision_type": "precise_footprint",
+      "group": "furniture",
+      "solid": true,
+      "render_over_baked_background": true,
+      "background_source": "extracted_same_map_pixels",
+      "independent_transparent_alpha": true,
+      "fade_when_overlapping": true,
+      "fade_alpha": 128,
+      "fade_category": "tall_solid_object"
     },
     {
-      "image": "assets/maps/foreground/academy_entrance_bottomwall_right.png",
-      "x": 960,
-      "y": 738,
-      "depth_y": 875
+      "id": "entrance_wall_bookshelf_pair",
+      "image": "assets/maps/extracted_architecture/entrance_wall_bookshelves.png",
+      "x": 142,
+      "y": 148,
+      "width": 201,
+      "height": 128,
+      "depth_y": 270,
+      "collision_rects": [
+        [
+          8,
+          105,
+          183,
+          18
+        ]
+      ],
+      "collision_type": "precise_footprint",
+      "group": "furniture",
+      "solid": true,
+      "render_over_baked_background": true,
+      "background_source": "extracted_same_map_pixels",
+      "independent_transparent_alpha": true,
+      "fade_when_overlapping": false,
+      "fade_alpha": 128,
+      "fade_category": "tall_solid_object"
     }
-  ]
+  ],
+  "background_baked_furniture": true,
+  "baked_collision_rects": [
+    [
+      166,
+      589,
+      228,
+      51
+    ],
+    [
+      1353,
+      589,
+      220,
+      51
+    ],
+    [
+      607,
+      585,
+      65,
+      45
+    ],
+    [
+      1037,
+      585,
+      65,
+      45
+    ]
+  ],
+  "collision_source": "painted_world_plus_structural_colliders_v986",
+  "visual_review_version": "V9.8.6",
+  "collision_art_contract": "V987_PHYSICAL_FOOTPRINT_WITH_INDEPENDENT_ALPHA_ARCHITECTURE",
+  "independent_upper_occlusion_v9821": true,
+  "collision_collision_art_scope": "independent_furniture_and_npcs; baked_background_visuals_cannot_fade_individually",
+  "precise_surface_footprints_v9822": false,
+  "architecture_boundary_audit": {
+    "version": "V9833_ARCHITECTURE_WALL_EXIT_BOUNDARY",
+    "scope": "all 7 maps reviewed; corrected rear structural walls and entrance columns where visibly grounded",
+    "new_wall_colliders": [
+      {
+        "id": "closed_main_door_wall",
+        "rect": [
+          719,
+          0,
+          236,
+          187
+        ]
+      },
+      {
+        "id": "rear_wall_left",
+        "rect": [
+          105,
+          136,
+          614,
+          53
+        ]
+      },
+      {
+        "id": "rear_wall_right",
+        "rect": [
+          955,
+          136,
+          610,
+          53
+        ]
+      },
+      {
+        "id": "pillar_left_outer_foot",
+        "rect": [
+          344,
+          189,
+          65,
+          70
+        ]
+      },
+      {
+        "id": "pillar_left_inner_foot",
+        "rect": [
+          573,
+          189,
+          62,
+          70
+        ]
+      },
+      {
+        "id": "pillar_right_inner_foot",
+        "rect": [
+          1040,
+          189,
+          62,
+          70
+        ]
+      },
+      {
+        "id": "pillar_right_outer_foot",
+        "rect": [
+          1264,
+          189,
+          65,
+          70
+        ]
+      }
+    ],
+    "notes": "Existing doors and approach regions preserved; forest naturally bounded by movement; no arbitrary border filler."
+  },
+  "central_tall_occlusion_policy_v9841": {
+    "version": "V9.8.41",
+    "center_tall": [
+      "entrance_pillar_left",
+      "entrance_pillar_right"
+    ],
+    "edge_tall_fade_disabled": [
+      "entrance_wall_bookshelf_pair"
+    ],
+    "rule": "pillars approached from multiple sides may fade their upper sprite; along-wall shelves remain opaque, but their grounded collider stays solid"
+  }
 }

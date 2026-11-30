@@ -1,0 +1,726 @@
+{
+  "project": "Magic Academy: The Lost Ancient Magic",
+  "document_version": "enemy_design_v1",
+  "design_status": "approved direction / proposals only; not integrated into gameplay",
+  "source_version": "V9.9.00 (player animation specs checked)",
+  "unit": "world pixel for movement, aggro, attack radius; seconds for move timing",
+  "facing_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "source_player_animation": {
+    "frame_width": 64,
+    "frame_height": 64,
+    "display_scale": 1,
+    "foot_collider": [
+      24,
+      18
+    ]
+  },
+  "visual_rules": {
+    "world_scale": "原有1280x720遊戲世界座標，不要用圖片原始像素直接決定敵人命中判定",
+    "transparent_sprite": true,
+    "integer_scale_only": true,
+    "no_crop_from_composite": true,
+    "independent_fx_layers": true,
+    "foot_anchor": "所有敵人的腳底／接地陰影對齊其碰撞框的底部；浮空敵人的投影仍落地",
+    "direction_rows": "down,left,right,up",
+    "animation_asset_policy": "一動作一張透明 sprite sheet；4行對應四方向；每行是逐格影格",
+    "elite_policy": "精英改造同家族外觀但保留識別，特殊攻擊不能只靠放大普通怪物達成"
+  },
+  "shared_ai": {
+    "states": [
+      "idle",
+      "patrol",
+      "alert",
+      "approach",
+      "reposition",
+      "telegraph",
+      "attack",
+      "recover",
+      "hurt",
+      "return",
+      "dead"
+    ],
+    "line_of_sight": "遠程法術需檢查牆壁遮擋；敵人碰撞不穿牆",
+    "leash": "離開初始點距離超過設定 leash 回到出生點，戰鬥狀態停止",
+    "damage_once": "每次傷害事件在對應 active 幀內只計算一次，不因FPS不同多次命中",
+    "death_once": "死亡與掉落事件只觸發一次，不重覆獲得經驗與武器",
+    "camera_and_occlusion": "敵人、投影、特效與碰撞各自處理，並套用現有相機偏移與場景遮擋"
+  },
+  "drop_system_placeholder": {
+    "weapon_drop_enabled_in_future": true,
+    "drop_base_chance": null,
+    "LUK_adjustment": null,
+    "weapon_pool": null,
+    "affix_pool": null,
+    "note": "尚未核定武器掉落、LUK公式、隨機詞條數值或機率；僅預留接口，Boss獨立"
+  },
+  "enemies": [
+    {
+      "id": "mana_slime",
+      "name": "魔力史萊姆",
+      "tier": "normal",
+      "level": [
+        1,
+        3
+      ],
+      "role": "新手／接觸近戰",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        22,
+        16
+      ],
+      "speed": 92,
+      "aggro": 165,
+      "leash": 330,
+      "preferred_range": [
+        15,
+        30
+      ],
+      "visual": "淡藍半透明膠質，內部只有一顆明亮青藍魔晶核心；外形偏矮寬，落地略有變形；四向以核心偏移、跳躍方向呈現，不添臉部裝飾。",
+      "palette": [
+        "#73D9F5",
+        "#1C80B9",
+        "#C6F4FF"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 6
+      },
+      "moves": [
+        {
+          "id": "slime_bump",
+          "name": "壓縮撞擊",
+          "range": 30,
+          "windup": 0.45,
+          "active": 0.18,
+          "recovery": 0.55,
+          "cooldown": 1.5,
+          "effect": "短距離躍起後撞擊，地面有小水波圈"
+        }
+      ],
+      "ai": "巡邏短距離→發現玩家→慢速靠近；壓縮身體是明顯攻擊預告；攻擊後停頓。",
+      "counterplay": "觀察史萊姆壓扁時向側面移動即可閃避。",
+      "drop_theme": "低階魔晶、魔力凝膠；低階武器表預留"
+    },
+    {
+      "id": "training_doll",
+      "name": "魔法訓練人偶",
+      "tier": "normal",
+      "level": [
+        2,
+        5
+      ],
+      "role": "慢速近戰／防守",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        24,
+        18
+      ],
+      "speed": 80,
+      "aggro": 175,
+      "leash": 350,
+      "preferred_range": [
+        24,
+        45
+      ],
+      "visual": "木頭軀幹、金屬球形關節、胸前藍色魔力核心；戴可辨認的練習護肩，不像真人；兩臂以獨立逐格動作完成揮擊。",
+      "palette": [
+        "#956F4C",
+        "#4A5664",
+        "#4BC4E8"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "doll_sweep",
+          "name": "橫向揮擊",
+          "range": 46,
+          "windup": 0.55,
+          "active": 0.2,
+          "recovery": 0.6,
+          "cooldown": 1.8,
+          "effect": "面前扇形短擊，攻擊範圍與手臂方向一致"
+        }
+      ],
+      "ai": "靠近玩家後停步揮擊；受擊時短暫僵直；不瞬間改變面向。",
+      "counterplay": "近身誘發揮擊後從側面反擊。",
+      "drop_theme": "練習木材、魔法關節；低階武器表預留"
+    },
+    {
+      "id": "runaway_grimoire",
+      "name": "失控魔導書",
+      "tier": "normal",
+      "level": [
+        4,
+        8
+      ],
+      "role": "遠程／維持距離",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        20,
+        14
+      ],
+      "speed": 125,
+      "aggro": 240,
+      "leash": 390,
+      "preferred_range": [
+        130,
+        195
+      ],
+      "visual": "懸浮深藍封面、紫色書頁光芒、封面金屬符文鎖；書脊與翻頁的動作分四方向，禁止用單張書旋轉假裝四向。",
+      "palette": [
+        "#38457C",
+        "#B57BEF",
+        "#E6E0CE"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "cast": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "book_arcane_bolt",
+          "name": "符文彈",
+          "range": 250,
+          "windup": 0.6,
+          "active": 0.1,
+          "recovery": 0.55,
+          "cooldown": 2.1,
+          "effect": "符文聚光→發射單顆直線魔法彈；碰牆停止"
+        }
+      ],
+      "ai": "在中距離徘徊，玩家靠近時往側後方退；確保視線可通過障礙物才施法。",
+      "counterplay": "抓住翻頁亮光的施法預告貼近或繞障礙物。",
+      "drop_theme": "舊書頁、符文紙；法系武器表預留"
+    },
+    {
+      "id": "rune_wisp",
+      "name": "符文魔靈",
+      "tier": "normal",
+      "level": [
+        7,
+        11
+      ],
+      "role": "高速突進／空檔反擊",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        18,
+        18
+      ],
+      "speed": 160,
+      "aggro": 210,
+      "leash": 400,
+      "preferred_range": [
+        75,
+        145
+      ],
+      "visual": "三顆不對稱浮空晶片包住小型符文核心，青色光環；移動時晶片有微幅錯位；視覺尺寸小於玩家。",
+      "palette": [
+        "#4BE3DA",
+        "#4372C4",
+        "#D1F9FF"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "wisp_dash",
+          "name": "符文直衝",
+          "range": 150,
+          "windup": 0.6,
+          "active": 0.28,
+          "recovery": 0.75,
+          "cooldown": 2.7,
+          "effect": "鎖定原位置後沿直線衝刺，留下短殘光"
+        }
+      ],
+      "ai": "不規則橫移→鎖定玩家位置→停住蓄力→直線衝刺→暫時失衡。",
+      "counterplay": "蓄力開始後側移；魔靈衝過頭後有反擊空檔。",
+      "drop_theme": "浮空魔晶、符文碎片；中階武器表預留"
+    },
+    {
+      "id": "stone_sentinel",
+      "name": "遺跡石像守衛",
+      "tier": "normal",
+      "level": [
+        10,
+        15
+      ],
+      "role": "高防禦／慢速範圍",
+      "frame": [
+        96,
+        96
+      ],
+      "hitbox": [
+        38,
+        26
+      ],
+      "speed": 75,
+      "aggro": 180,
+      "leash": 360,
+      "preferred_range": [
+        25,
+        65
+      ],
+      "visual": "厚重灰岩身軀與裂紋，胸前嵌青綠魔晶；前後左右有真實不同的肩甲輪廓；腳底明確接地。",
+      "palette": [
+        "#6C7276",
+        "#3C4349",
+        "#58CEC3"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "sentinel_hammer",
+          "name": "沉重砸擊",
+          "range": 70,
+          "windup": 0.85,
+          "active": 0.25,
+          "recovery": 1.0,
+          "cooldown": 3.0,
+          "effect": "面前短距離地面裂紋，先顯示位置再造成傷害"
+        },
+        {
+          "id": "sentinel_pulse",
+          "name": "魔晶震波",
+          "range": 85,
+          "windup": 1.0,
+          "active": 0.12,
+          "recovery": 1.0,
+          "cooldown": 5.2,
+          "effect": "以自身為中心的短距離震波圈，外圈逐步亮起"
+        }
+      ],
+      "ai": "追擊緩慢；近距離使用砸擊，受多人包圍才偶爾震波；不頻繁連技。",
+      "counterplay": "看清抬臂與地面警示後離開範圍；躲過後反擊。",
+      "drop_theme": "遺跡石材、魔晶碎塊；中階武器表預留"
+    },
+    {
+      "id": "shadow_arcanist",
+      "name": "幽影術士",
+      "tier": "normal",
+      "level": [
+        14,
+        20
+      ],
+      "role": "遠程控場／位移",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        22,
+        18
+      ],
+      "speed": 140,
+      "aggro": 255,
+      "leash": 420,
+      "preferred_range": [
+        150,
+        220
+      ],
+      "visual": "空心的暗紫法袍輪廓與懸浮手套，臉部只露出兩點冷色光；整體偏魔法殘影而非真實人類。",
+      "palette": [
+        "#3A3159",
+        "#8762CC",
+        "#6ED4EE"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "cast": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "shadow_orb",
+          "name": "幽影法球",
+          "range": 285,
+          "windup": 0.75,
+          "active": 0.1,
+          "recovery": 0.55,
+          "cooldown": 2.5,
+          "effect": "單顆可閃避的暗紫魔法球"
+        },
+        {
+          "id": "shadow_mark",
+          "name": "地面符文",
+          "range": 235,
+          "windup": 0.95,
+          "active": 0.15,
+          "recovery": 0.8,
+          "cooldown": 5.0,
+          "effect": "地面先浮出預警符文，延遲爆發"
+        },
+        {
+          "id": "shadow_blink",
+          "name": "短距離瞬移",
+          "range": 95,
+          "windup": 0.45,
+          "active": 0.1,
+          "recovery": 0.55,
+          "cooldown": 6.5,
+          "effect": "身體先虛化後再出現；不能直接穿越實心牆"
+        }
+      ],
+      "ai": "保持距離、交替施法；被玩家逼近才考慮瞬移，瞬移目的地必須通行。",
+      "counterplay": "地面標記提前出現，瞬移後有施法空檔。",
+      "drop_theme": "幽影絲線、殘留咒印；法系武器表預留"
+    },
+    {
+      "id": "crystal_hound",
+      "name": "魔晶獵犬",
+      "tier": "normal",
+      "level": [
+        18,
+        24
+      ],
+      "role": "高速近戰／包抄",
+      "frame": [
+        96,
+        96
+      ],
+      "hitbox": [
+        32,
+        20
+      ],
+      "speed": 200,
+      "aggro": 230,
+      "leash": 440,
+      "preferred_range": [
+        35,
+        85
+      ],
+      "visual": "深藍黑毛色、脊背斜生青紫色晶刺；四足動物比例，前後左右必須真的呈現不同視角，不能用人形比例替換。",
+      "palette": [
+        "#25354A",
+        "#6082C6",
+        "#AF7DDF"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 8
+      },
+      "moves": [
+        {
+          "id": "hound_bite",
+          "name": "近距離撲咬",
+          "range": 55,
+          "windup": 0.4,
+          "active": 0.17,
+          "recovery": 0.55,
+          "cooldown": 1.9,
+          "effect": "短距離咬擊，命中框只在嘴前"
+        },
+        {
+          "id": "hound_pounce",
+          "name": "鎖定撲擊",
+          "range": 175,
+          "windup": 0.65,
+          "active": 0.32,
+          "recovery": 0.85,
+          "cooldown": 4.2,
+          "effect": "先低伏後直線跳向鎖定點；落地有可見停頓"
+        }
+      ],
+      "ai": "繞行玩家側邊→追近→撲咬；遠距離偶爾撲擊，攻擊後不能立即再次追擊。",
+      "counterplay": "注意蹲伏預備，讓獵犬撲空後抓落地破綻。",
+      "drop_theme": "魔晶獸毛、晶刺；中高階武器表預留"
+    },
+    {
+      "id": "ancient_construct",
+      "name": "古代魔法構裝體",
+      "tier": "normal",
+      "level": [
+        23,
+        29
+      ],
+      "role": "遠近混合／機制敵人",
+      "frame": [
+        96,
+        96
+      ],
+      "hitbox": [
+        36,
+        24
+      ],
+      "speed": 105,
+      "aggro": 250,
+      "leash": 450,
+      "preferred_range": [
+        70,
+        165
+      ],
+      "visual": "浮空頭盔、幾何金屬裝甲與分離式手臂，符文能量在關節間連接；整體為低飽和鐵灰搭配亮青核心。",
+      "palette": [
+        "#53626E",
+        "#9AA9AF",
+        "#50D5D8"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 8,
+        "cast": 8
+      },
+      "moves": [
+        {
+          "id": "construct_beam",
+          "name": "定向魔晶光束",
+          "range": 310,
+          "windup": 1.1,
+          "active": 0.4,
+          "recovery": 1.05,
+          "cooldown": 5.5,
+          "effect": "地面先顯示細長警示線；光束期間固定方向，不追蹤玩家"
+        },
+        {
+          "id": "construct_pulse",
+          "name": "環狀震波",
+          "range": 90,
+          "windup": 0.85,
+          "active": 0.17,
+          "recovery": 0.9,
+          "cooldown": 4.5,
+          "effect": "近距離震波，外圈可見預警"
+        },
+        {
+          "id": "construct_barrier",
+          "name": "短暫魔晶防護",
+          "range": 0,
+          "windup": 0.6,
+          "active": 1.8,
+          "recovery": 0.65,
+          "cooldown": 8.0,
+          "effect": "獨立前後遮擋層包覆敵人，不新生成角色圖"
+        }
+      ],
+      "ai": "距離遠用光束，太近使用震波，低血量偶爾展開護盾；避免同時使用不能閃避的技能組合。",
+      "counterplay": "利用光束鎖方向機制側移；護盾期間改以走位避免硬打。",
+      "drop_theme": "構裝體核心、古代齒輪；高階武器表預留"
+    },
+    {
+      "id": "elite_training_doll",
+      "name": "強化訓練魔偶",
+      "tier": "elite",
+      "base": "training_doll",
+      "level": [
+        5,
+        7
+      ],
+      "role": "三段近戰連擊",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        26,
+        20
+      ],
+      "speed": 100,
+      "aggro": 200,
+      "leash": 390,
+      "preferred_range": [
+        28,
+        50
+      ],
+      "visual": "增加金屬護甲、額頭紅色警示紋；保留人偶木頭構造；動作與原型不同，有三段完整揮擊。",
+      "palette": [
+        "#B28B5A",
+        "#6A7380",
+        "#EC875F"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 10
+      },
+      "moves": [
+        {
+          "id": "elite_doll_combo",
+          "name": "警示三連擊",
+          "range": 52,
+          "windup": 0.7,
+          "active": 0.65,
+          "recovery": 1.0,
+          "cooldown": 4.0,
+          "effect": "每一下都有揮擊方向提示，最後一下可被側閃躲開"
+        }
+      ],
+      "ai": "有規律三連擊，完成後明顯硬直。",
+      "counterplay": "等第三下完成後反擊。",
+      "drop_theme": "強化關節；精英武器表預留"
+    },
+    {
+      "id": "elite_rune_guard",
+      "name": "暴走符文守衛",
+      "tier": "elite",
+      "base": "rune_wisp",
+      "level": [
+        13,
+        16
+      ],
+      "role": "連續衝刺／震波",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        24,
+        22
+      ],
+      "speed": 180,
+      "aggro": 250,
+      "leash": 420,
+      "preferred_range": [
+        95,
+        160
+      ],
+      "visual": "由較大的菱形中心晶石與四片高速旋轉符文甲片組成，核心橘紅色不穩定，與普通魔靈能清楚區分。",
+      "palette": [
+        "#4AC9DA",
+        "#CA6996",
+        "#F0A75D"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "attack": 10
+      },
+      "moves": [
+        {
+          "id": "elite_rune_double_dash",
+          "name": "雙段衝刺",
+          "range": 170,
+          "windup": 0.65,
+          "active": 0.65,
+          "recovery": 1.1,
+          "cooldown": 4.5,
+          "effect": "兩次衝刺間隔0.35秒；第二次結束後小範圍震波"
+        }
+      ],
+      "ai": "兩次鎖定後直線衝刺，間隔有反應時間。",
+      "counterplay": "第一段躲開後繼續觀察二段方向；最後硬直可以輸出。",
+      "drop_theme": "失控核心、強化符文；精英武器表預留"
+    },
+    {
+      "id": "elite_forbidden_arcanist",
+      "name": "禁忌魔導者",
+      "tier": "elite",
+      "base": "shadow_arcanist",
+      "level": [
+        22,
+        26
+      ],
+      "role": "扇形遠程／區域封鎖",
+      "frame": [
+        64,
+        64
+      ],
+      "hitbox": [
+        24,
+        20
+      ],
+      "speed": 150,
+      "aggro": 285,
+      "leash": 450,
+      "preferred_range": [
+        160,
+        245
+      ],
+      "visual": "法袍上有多層碎裂金色符環與一個漂浮紫黑法印；外形仍是幽影術士的精英進化，不是 Boss。",
+      "palette": [
+        "#26283F",
+        "#AA70C6",
+        "#D3B47C"
+      ],
+      "animations": {
+        "idle": 4,
+        "move": 6,
+        "hurt": 3,
+        "death": 8,
+        "cast": 10,
+        "attack": 10
+      },
+      "moves": [
+        {
+          "id": "elite_fan_bolts",
+          "name": "扇面三連法球",
+          "range": 290,
+          "windup": 0.9,
+          "active": 0.26,
+          "recovery": 0.9,
+          "cooldown": 4.2,
+          "effect": "三顆扇形魔法彈，保留中間可觀察路徑"
+        },
+        {
+          "id": "elite_forbidden_seal",
+          "name": "禁忌封印陣",
+          "range": 250,
+          "windup": 1.2,
+          "active": 0.2,
+          "recovery": 1.0,
+          "cooldown": 6.7,
+          "effect": "目標位置先亮出符文，延時造成範圍傷害"
+        }
+      ],
+      "ai": "中遠距離施法與後退；施法結束有硬直，不同危險招不疊放。",
+      "counterplay": "利用施法前警示移動，先避開封印陣。",
+      "drop_theme": "禁忌殘頁、精煉符文；精英武器表預留"
+    }
+  ],
+  "bosses": [],
+  "maps": [],
+  "implementation_status": "design only: no sprites or enemy code created"
+}

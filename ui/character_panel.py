@@ -1,4 +1,5 @@
 from ui.character_portrait import CharacterPortraitManager
+from ui.menu_art import draw_meter
 
 import json
 import pygame
@@ -40,22 +41,8 @@ class CharacterPanel:
             screen.blit(image, (int(px), int(py)))
 
         def bar(px, py, width, value, maximum, color):
-            pygame.draw.rect(
-                screen, (65, 60, 75),
-                (px, py, width, 18)
-            )
-
-            ratio = max(0, min(1, value / max(1, maximum)))
-
-            pygame.draw.rect(
-                screen, color,
-                (px, py, int(width * ratio), 18)
-            )
-
-            pygame.draw.rect(
-                screen, (190, 170, 135),
-                (px, py, width, 18), 2
-            )
+            draw_meter(screen, pygame.Rect(px, py, width, 18),
+                       value / max(1, maximum), color)
 
         text(data["name"], x + 30, y + 20, 26,
              (245, 210, 145))

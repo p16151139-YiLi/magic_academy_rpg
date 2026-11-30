@@ -1,28 +1,28 @@
 {
   "id": "item_shop",
   "name": "星露雜貨店",
-  "width": 1536,
-  "height": 1024,
+  "width": 1672,
+  "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/item_shop.png",
+  "background": "assets/maps/backgrounds/item_shop_independent_counter.png",
   "spawn_points": {
     "default": [
-      768,
-      817
+      824,
+      795
     ]
   },
   "exits": [
     {
       "id": "to_hall",
       "rect": [
-        703,
-        901,
-        130,
-        44
+        745,
+        902,
+        175,
+        34
       ],
       "target": "academy_hall",
       "target_spawn": "from_item_shop",
-      "interaction_padding": 66,
+      "interaction_padding": 26,
       "floor": "1F"
     }
   ],
@@ -30,386 +30,220 @@
     [
       0,
       0,
-      1536,
-      55
+      1672,
+      225
     ],
     [
       0,
-      50,
-      60,
-      895
+      225,
+      65,
+      607
     ],
     [
-      1470,
-      50,
-      66,
-      895
+      1608,
+      225,
+      64,
+      607
     ],
     [
-      0,
-      908,
-      685,
-      116
+      88,
+      222,
+      166,
+      270
     ],
     [
-      852,
-      908,
-      684,
-      116
+      1411,
+      222,
+      176,
+      272
     ],
     [
-      180,
-      264,
-      210,
-      26
-    ],
-    [
-      420,
-      262,
-      173,
-      28
-    ],
-    [
-      880,
-      261,
-      150,
-      27
-    ],
-    [
-      1050,
-      262,
-      116,
-      29
-    ],
-    [
-      1190,
-      261,
-      213,
-      29
-    ],
-    [
-      89,
+      203,
+      554,
       260,
-      115,
-      58
+      128
     ],
     [
-      102,
-      484,
-      252,
-      50
+      1199,
+      555,
+      253,
+      130
     ],
     [
-      1117,
-      488,
-      258,
-      51
+      19,
+      385,
+      62,
+      217
     ],
     [
-      450,
-      418,
-      632,
-      45
+      1587,
+      382,
+      66,
+      226
     ],
     [
-      630,
-      450,
-      85,
-      15
+      0,
+      825,
+      687,
+      116
     ],
     [
-      835,
-      451,
-      76,
-      15
-    ],
-    [
-      102,
-      735,
-      115,
-      46
-    ],
-    [
-      1315,
-      730,
-      112,
-      47
-    ],
-    [
-      650,
-      855,
-      36,
-      78
-    ],
-    [
-      854,
-      854,
-      36,
-      78
-    ],
-    [
-      126,
-      785,
-      56,
-      42
-    ],
-    [
-      1316,
-      785,
-      55,
-      43
-    ],
-    [
-      90,
-      710,
-      40,
-      34
-    ],
-    [
-      1391,
+      957,
+      825,
       715,
-      42,
-      34
+      116
+    ],
+    [
+      687,
+      868,
+      38,
+      73
+    ],
+    [
+      917,
+      868,
+      40,
+      73
     ]
   ],
   "collision_metadata": [
     {
-      "name": "上牆",
+      "name": "back wall",
       "rect": [
         0,
         0,
-        1536,
-        55
+        1672,
+        225
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "左牆",
+      "name": "west wall",
       "rect": [
         0,
-        50,
-        60,
-        895
+        225,
+        65,
+        607
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "右牆",
+      "name": "east wall",
       "rect": [
-        1470,
-        50,
-        66,
-        895
+        1608,
+        225,
+        64,
+        607
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "底牆左",
+      "name": "left stock shelf",
       "rect": [
-        0,
-        908,
-        685,
-        116
+        88,
+        222,
+        166,
+        270
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "底牆右",
+      "name": "right stock shelf",
       "rect": [
-        852,
-        908,
-        684,
-        116
+        1411,
+        222,
+        176,
+        272
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "左藥架底",
+      "name": "counter (full tabletop and facade)",
       "rect": [
-        180,
-        264,
-        210,
-        26
+        525,
+        306,
+        600,
+        131
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "左雜物架底",
+      "name": "left merchandise table",
       "rect": [
-        420,
-        262,
-        173,
-        28
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右瓶架底",
-      "rect": [
-        880,
-        261,
-        150,
-        27
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右捲軸架底",
-      "rect": [
-        1050,
-        262,
-        116,
-        29
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右貨架底",
-      "rect": [
-        1190,
-        261,
-        213,
-        29
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "左側水晶台底",
-      "rect": [
-        89,
+        203,
+        554,
         260,
-        115,
-        58
+        128
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "左展示貨架底",
+      "name": "right merchandise table",
       "rect": [
-        102,
-        484,
-        252,
-        50
+        1199,
+        555,
+        253,
+        130
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "右展示貨架底",
+      "name": "west lantern wall",
       "rect": [
-        1117,
-        488,
-        258,
-        51
+        19,
+        385,
+        62,
+        217
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "櫃檯主底座",
+      "name": "east lantern wall",
       "rect": [
-        450,
-        418,
-        632,
-        45
+        1587,
+        382,
+        66,
+        226
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "櫃檯左台腳",
+      "name": "southwest wall",
       "rect": [
-        630,
-        450,
-        85,
-        15
+        0,
+        825,
+        687,
+        116
       ],
       "type": "solid_footprint"
     },
     {
-      "name": "櫃檯右台腳",
+      "name": "southeast wall",
       "rect": [
-        835,
-        451,
-        76,
-        15
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "左底部箱子",
-      "rect": [
-        102,
-        735,
-        115,
-        46
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右底部桶",
-      "rect": [
-        1315,
-        730,
-        112,
-        47
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "門檻左柱",
-      "rect": [
-        650,
-        855,
-        36,
-        78
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "門檻右柱",
-      "rect": [
-        854,
-        854,
-        36,
-        78
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "左花盆底",
-      "rect": [
-        126,
-        785,
-        56,
-        42
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右花盆底",
-      "rect": [
-        1316,
-        785,
-        55,
-        43
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "左木箱底",
-      "rect": [
-        90,
-        710,
-        40,
-        34
-      ],
-      "type": "solid_footprint"
-    },
-    {
-      "name": "右木箱底",
-      "rect": [
-        1391,
+        957,
+        825,
         715,
-        42,
-        34
+        116
+      ],
+      "type": "solid_footprint"
+    },
+    {
+      "name": "entrance left post",
+      "rect": [
+        687,
+        868,
+        38,
+        73
+      ],
+      "type": "solid_footprint"
+    },
+    {
+      "name": "entrance right post",
+      "rect": [
+        917,
+        868,
+        40,
+        73
       ],
       "type": "solid_footprint"
     }
@@ -422,8 +256,8 @@
       "role": "merchant",
       "shop": "item_shop",
       "position": [
-        780,
-        340
+        824,
+        275
       ],
       "color": [
         195,
@@ -434,20 +268,149 @@
         "歡迎來到星露雜貨店！我是艾琳，需要補充冒險用品嗎？",
         "我正在櫃檯接待客人，藥水、卷軸和小型魔法材料都可以詢問。"
       ],
-      "interaction_radius": 265,
-      "sprite": "npc_erin_wavy",
+      "interaction_radius": 99,
+      "sprite": "npc_item_shop_witch_full_body",
       "behavior": "stationary",
       "pose": "stand",
       "facing": "down",
       "face_player": false,
-      "idle_animation": true,
-      "draw_depth": 340,
-      "render_note": "Shopkeeper feet behind counter collision; countertop occluder in front of sprite.",
-      "sprite_scale": 1.0,
+      "idle_animation": false,
+      "draw_depth": 275,
+      "render_note": "Independent counter covers merchant via the furniture depth pass.",
+      "sprite_visual_offset_y_px": 43,
+      "sprite_scale": 0.9574468085106383,
       "activity": "shopkeeping",
       "talk_animation": true,
       "dialogue_profile": "erin",
-      "hair_style": "波浪盤髮"
+      "hair_style": "波浪盤髮",
+      "counter_prompt_offset_y": 77,
+      "scale_check_v9846": {
+        "player_visible_height_px": 90,
+        "target_npc_visible_height_px": 108,
+        "status": "player_relative_static_visual_review",
+        "no_gameplay_hitbox_change": true
+      },
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 108,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "counter_upper_body",
+        "target_art_visible_height_px": 64,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      },
+      "scale_check_v9849": {
+        "artwork_form": "counter_upper_body",
+        "target_art_visible_height_px": 64,
+        "goal": "Keep smaller upper-body portrait with more shoulder visible above banner; maintain original counter clipping and interactions.",
+        "counter_clip_world_y": 330,
+        "real_sdl_review_pending": true
+      },
+      "scale_check_v9850": {
+        "artwork_form": "counter_upper_body",
+        "target_art_visible_height_px": 64,
+        "position_adjustment": "y 324 -> 314",
+        "goal": "Show only the upper body above the counter cloth, as if guarding at the desk.",
+        "counter_clip_world_y": 330,
+        "real_sdl_review_pending": true
+      },
+      "interaction_anchor": [
+        824,
+        456
+      ],
+      "scale_check_v9851": {
+        "artwork_form": "counter_upper_body",
+        "source_visible_art_px": 104,
+        "game_exposed_art_px": 74,
+        "sprite_top_y": 476,
+        "bottom_clip_world_y": 550,
+        "npc_not_baked_in_background": true,
+        "real_sdl_review_pending": true,
+        "visual_offset_y_px": 95,
+        "physical_world_anchor": [
+          836,
+          485
+        ],
+        "visual_world_anchor": [
+          836,
+          580
+        ]
+      },
+      "scale_check_v9852": {
+        "artwork_form": "counter_upper_body",
+        "sprite_height_px": 84,
+        "exposed_pixels_above_counter": 80,
+        "player_standing_reference_px": 90,
+        "physical_world_anchor": [
+          836,
+          485
+        ],
+        "sprite_visual_world_bottom_y": 556,
+        "sprite_top_y": 472,
+        "counter_back_edge_clip_world_y": 552,
+        "npc_remains_independent": true,
+        "real_game_visual_validation_pending": true
+      },
+      "scale_check_v9853": {
+        "direct_program_integration": true,
+        "background_asset": "assets/maps/backgrounds/item_shop_v9853_generated_counter_forward_no_npc.png",
+        "npc_remains_independent": true,
+        "needs_real_runtime_visual_check": true
+      },
+      "scale_check_v9854": {
+        "player_standing_reference_px": 90,
+        "artwork_type": "counter_upper_body",
+        "original_image_asset_unchanged": true,
+        "image_height_px": 72,
+        "actual_shown_height_px": 70,
+        "sprite_world_top_y": 307,
+        "counter_rear_lip_y": 377,
+        "collision_changed_for_new_shop_background": true,
+        "real_sdl_capture_pending": true
+      },
+      "scale_check_v9855": {
+        "player_full_body_visible_height_px": 90,
+        "npc_upper_body_art_height_px": 75,
+        "npc_visible_above_counter_px": 70,
+        "npc_to_player_visible_ratio": 0.7778,
+        "sprite_top_world_y": 261,
+        "sprite_bottom_world_y": 336,
+        "counter_rear_lip_world_y": 331,
+        "lower_edge_hidden_px": 5,
+        "npc_is_independent_transparent_png": true,
+        "interaction_anchor": [
+          836,
+          620
+        ],
+        "runtime_sdl_visual_review_required": true
+      },
+      "scale_check_v9856": {
+        "player_visible_standing_height_px": 90,
+        "npc_full_art_height_px": 56,
+        "npc_visible_height_px": 52,
+        "pose_form": "counter_upper_body",
+        "background_npc_free": true,
+        "runtime_sdl_review": "required",
+        "visible_world_top_y": 334,
+        "counter_clip_world_y": 386
+      },
+      "scale_check_v9857": {
+        "player_standing_height_px": 90,
+        "merchant_source_form": "upper_body_only",
+        "merchant_visible_artwork_height_px": 56,
+        "merchant_exposed_height_px": 52,
+        "world_sprite_top_y": 269,
+        "counter_rear_lip_y": 321,
+        "world_sprite_bottom_y": 325,
+        "npc_separate_original_alpha_png": true,
+        "actual_pygame_verification_required": true
+      }
     },
     {
       "id": "berk",
@@ -456,73 +419,336 @@
       "behavior": "utility",
       "sprite": "npc_berk",
       "position": [
-        820,
-        674
+        1324,
+        731
       ],
       "interaction_radius": 95,
       "dialogue": [
         "我是柏克，正在這家店看看冒險用品。",
-        "我還在考慮要不要多買一些藥水備用。"
+        "我在貨架附近挑選補給品，想找到合用的魔法材料。"
       ],
       "pose": "roam",
       "area": [
-        650,
-        570,
-        970,
+        1240,
+        707,
+        1450,
         780
       ],
       "speed": 35,
       "facing": "down",
-      "dialogue_profile": "berk"
+      "dialogue_profile": "berk",
+      "render_note": "V9.8.57: retained independent roaming NPC, placed in open southeast aisle rather than inside the right merchandise table.",
+      "sprite_scale": 0.9787234,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 92,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 92,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     }
   ],
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/item_shop.png"
+    "ground": "assets/maps/backgrounds/item_shop_independent_counter.png"
   },
-  "collision_calibration_version": "v8_exact_new_background",
-  "occluders": [
+  "collision_calibration_version": "V9.8.57_user_uploaded_background_pixel_geometries",
+  "occluders": [],
+  "floor": "1F",
+  "furniture": [
     {
-      "image": "assets/maps/foreground/item_shop_v8_cash_counter.png",
-      "x": 437,
-      "y": 397,
-      "depth_y": 473,
-      "fade_when_overlapping": false,
-      "role": "furniture_front_only"
-    },
-    {
-      "image": "assets/maps/foreground/item_shop_v8_left_display.png",
-      "x": 205,
-      "y": 485,
-      "depth_y": 614,
-      "fade_when_overlapping": true,
-      "role": "furniture_front_only"
-    },
-    {
-      "image": "assets/maps/foreground/item_shop_v8_right_display.png",
-      "x": 1094,
-      "y": 479,
-      "depth_y": 620,
-      "fade_when_overlapping": true,
-      "role": "furniture_front_only"
-    },
-    {
-      "image": "assets/maps/foreground/item_shop_v8_rear_left_shelf.png",
-      "x": 180,
-      "y": 112,
-      "depth_y": 301,
-      "fade_when_overlapping": false,
-      "role": "furniture_front_only"
-    },
-    {
-      "image": "assets/maps/foreground/item_shop_v8_rear_right_shelf.png",
-      "x": 872,
-      "y": 105,
-      "depth_y": 311,
-      "fade_when_overlapping": false,
-      "role": "furniture_front_only"
+      "id": "item_shop_service_counter",
+      "x": 531,
+      "y": 235,
+      "width": 610,
+      "height": 208,
+      "image": "assets/maps/furniture/item_shop_independent_counter.png",
+      "depth_y": 440,
+      "solid": true,
+      "render_over_baked_background": true,
+      "collision_rects": [
+        [
+          13,
+          69,
+          584,
+          109
+        ],
+        [
+          13,
+          178,
+          58,
+          27
+        ],
+        [
+          539,
+          178,
+          58,
+          27
+        ]
+      ]
     }
   ],
-  "floor": "1F"
+  "visual_review_version": "V9.8.39_SHOP_ALL_BAKED_CONTACTS_PRECISE",
+  "independent_upper_occlusion_v9821": true,
+  "collision_collision_art_scope": "independent_furniture_and_npcs; baked_background_visuals_cannot_fade_individually",
+  "precise_surface_footprints_v9822": true,
+  "architecture_boundary_audit": {
+    "version": "V9833_ARCHITECTURE_WALL_EXIT_BOUNDARY",
+    "scope": "all 7 maps reviewed; corrected rear structural walls and entrance columns where visibly grounded",
+    "new_wall_colliders": [
+      {
+        "id": "north_wall_under_windows_and_arch",
+        "rect": [
+          65,
+          51,
+          1542,
+          209
+        ]
+      }
+    ],
+    "notes": "Existing doors and approach regions preserved; forest naturally bounded by movement; no arbitrary border filler."
+  },
+  "npc_counter_rework_v9836": {
+    "merchant_id": "erin",
+    "sprite_asset": "assets/characters/npcs/independent/item_shop_chibi_merchant_front_v9836.png",
+    "npc_target_visible_height_world_px": 94,
+    "counter_occlusion_y_world": 310,
+    "book_removed": "counter center, original approved background only; local texture restoration",
+    "no_furniture_from_scene_cropped": true,
+    "npc_source_note": "new overpaint/re-design using independent existing NPC atlas proportions; not cropped from a rendered scene",
+    "test_state": "PIL project-data preview; Pygame runtime not verified"
+  },
+  "background_baked_furniture": true,
+  "baked_collision_rects": [],
+  "item_shop_counter_collision_v9837": {
+    "source": "existing approved shop background (no NPC baked in)",
+    "scope": "counter only; remaining background objects await their own pixel-footprint audit",
+    "rects": [
+      [
+        655,
+        285,
+        356,
+        11
+      ],
+      [
+        625,
+        296,
+        416,
+        17
+      ],
+      [
+        613,
+        313,
+        444,
+        25
+      ],
+      [
+        616,
+        338,
+        437,
+        19
+      ],
+      [
+        632,
+        357,
+        404,
+        22
+      ],
+      [
+        645,
+        379,
+        381,
+        28
+      ]
+    ],
+    "feet_box": [
+      24,
+      18
+    ],
+    "method": "small overlapping rectangles aligned to original counter occupied footprint",
+    "superseded_by": "item_shop_precise_collision_v9839"
+  },
+  "npc_counter_rework_v9837": {
+    "merchant_id": "erin",
+    "source_independent_png": "assets/characters/npcs/independent/item_shop_witch_standalone_source_v9837.png",
+    "runtime_png": "assets/characters/npcs/independent/item_shop_witch_front_v9837.png",
+    "sprite_target_visible_height": 145,
+    "merchant_foot_anchor": [
+      836,
+      349
+    ],
+    "counter_occlusion_world_y": 311,
+    "notes": "npc is rendered dynamically at runtime, single transparent image with fixed position and clipping, not embedded in map",
+    "shop_dialogue_and_buy_actions": "existing NPCShopSystem and dialogue_profiles; no functional replacement"
+  },
+  "npc_counter_rework_v9838": {
+    "merchant_id": "erin",
+    "sprite_name": "npc_item_shop_witch_counter_v9838",
+    "source": "standalone newly generated transparent PNG",
+    "sprite_asset": "assets/characters/npcs/independent/item_shop_witch_counter_v9838.png",
+    "render_visible_height_world_px": 127,
+    "npc_world_anchor": [
+      836,
+      334
+    ],
+    "counter_bottom_clip_world_y": 330,
+    "background_without_npc": "assets/maps/backgrounds/item_shop_v9836_no_book.png",
+    "uses_original_merchant_interaction": true,
+    "note": "Do not bake NPC into background, overlay additional counter art, or use sprites cut from a scene.",
+    "superseded_by": "item_shop_counter_forward_collision_v9851"
+  },
+  "item_shop_precise_collision_v9839": {
+    "version": "V9.8.39",
+    "reference_background": "assets/maps/backgrounds/item_shop_v9836_no_book.png",
+    "source": "approved painted shop PNG native 1672x941; individually surveyed contact polygons",
+    "coordinate_space": "world_pixels",
+    "max_rect_size": [
+      36,
+      12
+    ],
+    "group_count": 26,
+    "rect_count": 942,
+    "player_feet_size": [
+      24,
+      18
+    ],
+    "old_berk_position": [
+      1090,
+      650
+    ],
+    "new_berk_position": [
+      1460,
+      704
+    ],
+    "scope": "furniture, bookcases, pedestals, planters, barrels, boundary-foot edges",
+    "note": "Legacy V9.8.39 collisions superseded by V9.8.54 generated full-scene geometry.",
+    "superseded_by": "item_shop_counter_forward_collision_v9851",
+    "active": false
+  },
+  "central_tall_occlusion_policy_v9841": {
+    "version": "V9.8.41",
+    "rule": "keep physical colliders independent from upper art; baked edge tall structures stay opaque; do not fake alpha with full background overlay",
+    "note": "Baked-background central tall obstruction requires a genuinely separate transparent source layer before runtime fading can be guaranteed"
+  },
+  "npc_scale_pose_review_v9846": {
+    "reference_player_visible_standing_h": 90,
+    "range": "specific approved identity-matching sprites only",
+    "qa": "PIL project-source render, not Pygame live screenshot",
+    "classroom_purple_back_rejected": "not substituted for green-haired Cora; preserves character identity"
+  },
+  "item_shop_counter_forward_collision_v9851": {
+    "source_background": "assets/maps/backgrounds/item_shop_v9851_counter_forward_no_npc.png",
+    "player_feet": [
+      24,
+      18
+    ],
+    "counter_visible_outer_footprint": "x=212..1463, y=515..822; central banner reaches y=846",
+    "counter_back_edge_y": 550,
+    "method": "independent hand-defined feet contact rectangles for the new foreground counter; no old-image cutouts or overlaid fake counter sprites",
+    "old_942_rectangles": "retired; previous V9839 image geometry no longer applies",
+    "spawn_approach": "south rug, [605,876]",
+    "exit": "bottom of rug, x750..922 y912..938"
+  },
+  "item_shop_counter_90px_v9854": {
+    "version": "V9.8.54",
+    "background": "assets/maps/backgrounds/item_shop_v9854_player90_forward_counter_no_npc.png",
+    "intended_player_visible_standing_height_px": 90,
+    "counter_bbox_world": [
+      494,
+      376,
+      667,
+      174
+    ],
+    "counter_back_edge_y": 377,
+    "merchant_independent_asset": true,
+    "source_policy": "NPC is kept in an independent transparent PNG, never baked/cropped from the shop background",
+    "furniture_geometry": "all collision rects remeasured to regenerated world map",
+    "approval": "static scale, alignment, pathing audited; actual pygame screenshot needed for visual sign-off",
+    "npc_upperbody_art_height_px": 72,
+    "npc_exposed_height_px": 70
+  },
+  "item_shop_counter_90px_v9855": {
+    "version": "V9.8.55",
+    "background": "assets/maps/backgrounds/item_shop_v9855_purple_gold_magic_shop_no_npc.png",
+    "map_size": [
+      1672,
+      941
+    ],
+    "player_standing_visible_height_px": 90,
+    "counter_rear_lip_y": 331,
+    "counter_outer_bbox": [
+      340,
+      330,
+      930,
+      226
+    ],
+    "merchant_id": "erin",
+    "merchant_asset": "assets/characters/npcs/independent/item_shop_witch_counter_v9838.png",
+    "merchant_independent": true,
+    "merchant_art_height_px": 75,
+    "merchant_visible_height_px": 70,
+    "merchant_anchor": [
+      836,
+      336
+    ],
+    "interaction_anchor": [
+      836,
+      620
+    ],
+    "baked_npc_pixels": false,
+    "collision_source": "V9.8.55 background-specific world-space rectangles",
+    "runtime_sdl_visual_review": "pending_colab_execution"
+  },
+  "item_shop_counter_90px_v9856": {
+    "version": "V9.8.56",
+    "background": "assets/maps/backgrounds/item_shop_v9856_scaled_furniture_no_npc.png",
+    "counter_bbox": [
+      493,
+      374,
+      689,
+      179
+    ],
+    "player_visible_standing_height_px": 90,
+    "merchant_id": "erin",
+    "merchant_asset_independent": true,
+    "merchant_bust_art_height_px": 56,
+    "merchant_exposed_height_px": 52,
+    "merchant_counter_clip_world_y": 386,
+    "source_policy": "Use pre-generated complete NPC-free original image; never crop furniture or NPCs from a composite map",
+    "revision_reason": "Reduce oversized V9855 counter and align every furniture collision with corrected world artwork",
+    "actual_pygame_sdl_visual_verification": "pending",
+    "superseded_by": "item_shop_counter_90px_v9857"
+  },
+  "item_shop_counter_90px_v9857": {
+    "background": "assets/maps/backgrounds/item_shop_v9857_user_approved_clean_background.png",
+    "counter_bbox": [
+      525,
+      306,
+      600,
+      131
+    ],
+    "player_stand_height_px": 90,
+    "merchant_bust_height_px": 56,
+    "merchant_exposed_height_px": 52,
+    "merchant_clip_world_y": 321,
+    "merchant_world_pos": [
+      824,
+      275
+    ],
+    "customer_interaction_anchor": [
+      824,
+      456
+    ],
+    "background_contains_no_npc": true,
+    "real_pygame_visual_review": "pending"
+  }
 }

@@ -17,39 +17,18 @@ class MapRenderer:
         self.furniture = []
         self._image_cache = {}
 
-    def _load_image(self, relative_path, required=True):
+    def _load_image(self, relative_path):
         if not relative_path:
-            if required:
-                raise ValueError("缺少必要的地圖圖片路徑")
-            return None
-
+            raise ValueError("缺少必要的地圖圖片路徑")
         path = self.root / relative_path
-
         if not path.is_file():
-            if required:
-                raise FileNotFoundError(
-                    f"找不到地圖圖片：{path}"
-                )
-            return None
+            raise FileNotFoundError(f"找不到地圖圖片：{path}")
 
         # Reuse PNG surfaces: multiple matching desks must not decode per instance.
         key=str(path)
         if key not in self._image_cache:
             self._image_cache[key]=pygame.image.load(str(path)).convert_alpha()
         return self._image_cache[key]
-
-    def _fallback_ground(self, map_data):
-        """Draw a usable floor if an optional map background is unavailable."""
-        width, height = map_data["width"], map_data["height"]
-        ground = pygame.Surface((width, height)).convert()
-        ground.fill((43, 48, 69))
-        tile = 64
-        for yy in range(0, height, tile):
-            for xx in range(0, width, tile):
-                color = (53, 58, 79) if (xx // tile + yy // tile) % 2 else (43, 48, 69)
-                pygame.draw.rect(ground, color, (xx, yy, tile, tile))
-        pygame.draw.rect(ground, (156, 133, 92), ground.get_rect(), 12)
-        return ground
 
     def begin_load(self, map_data):
         """Schedule map assets for frame-by-frame loading in WebAssembly.
@@ -76,7 +55,6 @@ class MapRenderer:
         self._load_target = map_data
         self._load_parts = {"ground": None, "objects": None,
                             "foreground": None, "occluders": [], "decals": [], "furniture": []}
-        self.load_warnings = []
         self.loading = True
 
     @property
@@ -92,18 +70,13 @@ class MapRenderer:
         if self._load_pending:
             kind, relative, item = self._load_pending.pop(0)
             try:
-                image = self._load_image(relative, required=False)
+                image = self._load_image(relative) if relative or kind not in ("objects", "foreground") else None
                 if kind in ("ground", "objects", "foreground") and image is not None:
                     expected = (self._load_target["width"], self._load_target["height"])
                     if image.get_size() != expected:
                         raise ValueError(f"{kind} 尺寸錯誤：{image.get_size()} != {expected}")
             except (OSError, RuntimeError, ValueError, pygame.error) as exc:
-                image = None
-                if kind == 'furniture':
-                    raise RuntimeError(f'獨立家具載入失敗：{relative}: {exc}') from exc
-                msg = f"地圖素材略過 {relative}: {exc}"
-                self.load_warnings.append(msg)
-                print(msg)
+                raise RuntimeError(f"地圖圖片載入失敗：{kind} {relative}：{exc}") from exc
             if kind in ("ground", "objects", "foreground"):
                 self._load_parts[kind] = image
             elif image is not None and kind == "occluder":
@@ -125,8 +98,6 @@ class MapRenderer:
         if self._load_pending:
             return False
         parts = self._load_parts
-        if parts["ground"] is None:
-            parts["ground"] = self._fallback_ground(self._load_target)
         self.map_data = self._load_target
         self.ground = parts["ground"]
         self.objects = parts["objects"]

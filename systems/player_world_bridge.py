@@ -5,6 +5,7 @@ import pygame
 from systems.save_store import read_json
 
 from systems.player_entity import PlayerEntity
+from ui.menu_art import draw_etched_panel
 
 
 class PlayerWorldBridge:
@@ -100,10 +101,24 @@ class PlayerWorldBridge:
                 obstacles.append(pygame.Rect(*box))
         return obstacles
 
+    def get_extra_movement_obstacles(self):
+        """Future battle-map policies affect the PLAYER too, but keep their
+        projectile/LOS permissions independent of their movement blocking.
+        """
+        from systems.enemy_collision import terrain_from
+        result=[]
+        for policy in self.scene.map_data.get('terrain_policies',[]):
+            item=terrain_from(policy)
+            if item.blocks_move:
+                r=item.rect
+                result.append(pygame.Rect(round(r.x),round(r.y),
+                                          round(r.width),round(r.height)))
+        return result
+
     def _safe_spawn(self, x, y):
         """尋找附近可站立的出生點，避免傳送後陷在家具或牆壁。"""
         bounds = pygame.Rect(0, 0, self.scene.map_data["width"], self.scene.map_data["height"])
-        obstacles = self.get_obstacles()
+        obstacles = self.get_obstacles() + self.get_extra_movement_obstacles()
         base = pygame.Vector2(x, y)
         for radius in range(0, 385, 16):
             candidates = [(0, 0)] if radius == 0 else [
@@ -190,9 +205,18 @@ class PlayerWorldBridge:
 
     def is_exit_unlocked(self, exit_data):
 
+        side_quest = exit_data.get("side_quest_condition")
+        if side_quest:
+            player = self.scene.combat_skills.progress.reload()
+            if player["side_quests"].get(side_quest) != "complete":
+                return False
         condition = exit_data.get("unlock_condition")
 
         if not condition:
+            return True
+
+        npc_shop = getattr(self.scene, "npc_shop", None)
+        if npc_shop is not None and npc_shop.quests.get(condition) is True:
             return True
 
         # 預留任務系統接口
@@ -228,21 +252,64 @@ class PlayerWorldBridge:
 
         result = scene.map_manager.transition(exit_id)
 
+        if hasattr(scene, 'mirror_decoy'):
+            scene.mirror_decoy = None
+            scene.combat_skills.weapon_marks.clear()
+            scene.combat_skills.burns.clear()
+        if hasattr(scene, 'field_effects'):
+            for item_id in ('frost_vial', 'glimmer_powder'):
+                scene.field_effects.pop(item_id, None)
         scene.map_id = result["map_id"]
         scene.map_data = scene.map_manager.current_map
         scene.spawn = result["spawn"]
 
+        # Every successful portal transfer starts a fresh map/NPC load.
+        # A previous scene's loading or drawing diagnostic must not keep the
+        # new destination on the old frame or block its asset preload.
         scene.map_loaded = False
+        scene._loading_map_ref = None
+        scene._loading_npc_queue = []
+        scene._loading_npc_total = 0
+        scene._loading_npc_done = 0
+        scene._load_error = ""
+        scene._draw_error = ""
         if hasattr(scene,'npc_shop'):
-            scene.npc_shop._fade_cache.clear()
-            scene.npc_shop._occluder_masks.clear()
+            for cache_name in ('_fade_cache', '_occluder_masks'):
+                cache=getattr(scene.npc_shop,cache_name,None)
+                if cache is not None:
+                    cache.clear()
+            scene.npc_shop._player_occlusion_alpha=255.0
+            scene.npc_shop._player_overlay_pending=False
 
+        combat = getattr(scene,'combat_skills',None)
+        if combat is not None:
+            combat.pending.clear();combat.effects.clear()
+            combat.visual_actions[:] = [
+                action for action in combat.visual_actions
+                if action['sid'] == 'ranged_mana_shield_sustain'
+            ]
+            combat.combo=0;combat.spirit=0;combat.combo_remaining=0
+            combat.action_lock=0;combat.in_combat=0
+            combat.adversity_drain_clock = 0.0
+        # Transition clears old enemies, projectiles and one-shot warnings.
+        # The destination only receives its explicitly authored spawn list.
+        enemy_system=getattr(scene,'enemy_system',None)
+        if enemy_system is not None:
+            enemy_system.load_map(scene.map_data,self.get_obstacles())
+        if hasattr(scene, 'load_gatekeeper'):
+            scene.load_gatekeeper()
+        if hasattr(scene, 'load_trial_tower'):
+            scene.load_trial_tower()
         safe_spawn = self._safe_spawn(*scene.spawn)
         self.player.controller.teleport(*safe_spawn)
         scene.spawn = safe_spawn
+        if hasattr(scene, "load_lantern_wolf"):
+            scene.load_lantern_wolf()
 
         self.player.controller.direction = "down"
 
+        # A map transition cancels any one-shot combat pose.
+        self.player.animator.cancel_action()
         self.player.animator.set_animation(
             "idle", "down"
         )
@@ -285,7 +352,7 @@ class PlayerWorldBridge:
 
         if not self.is_exit_unlocked(exit_data):
             condition = exit_data.get("unlock_condition", "未知條件")
-            self.show_message(f"此傳送門尚未解鎖：{condition}")
+            self.show_message(exit_data.get("locked_message", f"此傳送門尚未解鎖：{condition}"))
             return True
 
         target = exit_data.get("target")
@@ -309,8 +376,15 @@ class PlayerWorldBridge:
         "library_portal": ("魔法圖書館（一樓）", "BOOK", "閱讀、探索隱藏書籍與劇情"),
         "classroom_portal": ("魔法教室（一樓）", "CLASS", "課程、調查魔法儀器與線索"),
         "to_entrance": ("學院入口", "OUT", "返回學院入口"),
+        "ancient_ruins_path": ("符石草甸", "FIELD", "穿越草甸前往古代遺跡"),
+        "to_ruins": ("古代遺跡外庭", "RUINS", "進入遺跡外庭"),
+        "to_meadow": ("符石草甸", "FIELD", "返回草甸"),
+        "gatekeeper_vault_path": ("守門人密室", "VAULT", "進入守門人密室"),
+        "to_ruins_courtyard": ("遺跡外庭", "OUT", "返回遺跡外庭"),
+        "to_star_tower": ("封存觀測塔", "OUT", "返回封存觀測塔"),
+        "to_trial_observatory": ("古代星象室", "STAR", "調查古代星圖"),
+        "trial_tower_stairs": ("封存觀測塔", "STAR", "前往封存觀測塔"),
         "to_hall": ("中央大廳", "HALL", "進入學院中央大廳"),
-        "forest_portal": ("森林", "FOR", "探索學院周邊森林"),
         "shop_portal": ("商店", "SHOP", "商店"),
         "item_shop_portal": ("星露雜貨店", "SHOP", "購買冒險用品"),
         "weapon_shop_portal": ("赤鐵武器鋪", "GEAR", "購買武器裝備"),
@@ -326,7 +400,10 @@ class PlayerWorldBridge:
             )
             cx, cy = self.scene.camera.world_to_screen(*rect.center)
             marker = pygame.Rect(0, 0, 128, 43)
-            marker.midbottom = (cx, cy - 28)
+            if exit_data.get("id") == "to_ruins":
+                marker.midtop = (cx, cy + 38)
+            else:
+                marker.midbottom = (cx, cy - 28)
             yield exit_data, marker, label, symbol, description
 
     def draw_world_doors(self, screen):
@@ -347,7 +424,7 @@ class PlayerWorldBridge:
     def draw_location_markers(self, screen):
         mouse = pygame.mouse.get_pos()
         for exit_data, rect, label, symbol, description in self._location_rects():
-            if exit_data.get("id") not in ("to_hall", "library_portal", "classroom_portal", "item_shop_portal", "weapon_shop_portal"):
+            if exit_data.get("id") not in ("to_hall", "library_portal", "classroom_portal", "item_shop_portal", "weapon_shop_portal", "ancient_ruins_path", "to_ruins", "to_meadow", "gatekeeper_vault_path", "trial_tower_stairs", "to_trial_observatory", "to_star_tower"):
                 continue
             if not rect.colliderect(screen.get_rect()):
                 continue
@@ -356,9 +433,7 @@ class PlayerWorldBridge:
             hovered = rect.collidepoint(mouse)
             if not near and not hovered:
                 continue
-            bg = (34, 37, 61)
-            pygame.draw.rect(screen, bg, rect, border_radius=6)
-            pygame.draw.rect(screen, (224, 184, 104), rect, 2, border_radius=6)
+            draw_etched_panel(screen, rect, selected=hovered or near, edge=9)
             font = self.scene.ctx.font_small
             name = font.render(label, True, (252, 230, 179))
             prompt = font.render("E / 點擊進入", True, (192, 218, 229))
@@ -466,31 +541,36 @@ class PlayerWorldBridge:
             return
 
         npc_system = getattr(scene, 'npc_shop', None)
-        obstacles = self.get_obstacles()
+        obstacles = self.get_obstacles() + self.get_extra_movement_obstacles()
         if npc_system is not None:
             obstacles += npc_system.npc_obstacles()
-        self.player.update(dt, obstacles=obstacles)
+        # Player feet collide with living enemies. Do not put enemies in
+        # get_obstacles(): they are damage targets, NOT solid terrain for spells.
+        enemy_system=getattr(scene,'enemy_system',None)
+        if enemy_system is not None:
+            for enemy in enemy_system.enemies:
+                if enemy.alive:
+                    r=enemy.rect
+                    obstacles.append(pygame.Rect(round(r.x),round(r.y),
+                                                 round(r.width),round(r.height)))
+        gatekeeper = getattr(scene, 'gatekeeper', None)
+        if gatekeeper and not gatekeeper.boss.dead:
+            obstacles.append(gatekeeper.rect)
+        # The controller now checks the foot rectangle against world bounds
+        # DURING each axis movement, not only after it has crossed the edge.
+        bounds = pygame.Rect(0, 0, scene.map_data["width"], scene.map_data["height"])
+        self.player.update(dt, obstacles=obstacles, bounds=bounds)
 
-        # 地圖邊界
+        # Defensive postcondition for abnormal teleports / old save states.
         rect = self.player.rect
-
-        bounds = pygame.Rect(
-            0, 0,
-            scene.map_data["width"],
-            scene.map_data["height"]
-        )
-
         rect.clamp_ip(bounds)
-
-        self.player.controller.position.update(
-            rect.centerx,
-            rect.centery
-        )
+        self.player.controller.position.update(rect.centerx, rect.centery)
 
         self.update_camera()
 
         # 更新附近出口
-        self.nearby_exit = self.find_nearby_exit()
+        self.nearby_exit = (None if gatekeeper and gatekeeper.boss.ultimate_started
+                            else self.find_nearby_exit())
 
     # --------------------------------------
     # 繪製
@@ -551,20 +631,7 @@ class PlayerWorldBridge:
             self._interaction_prompt_rect = panel.copy()
             hovering = panel.collidepoint(pygame.mouse.get_pos())
 
-            pygame.draw.rect(
-                screen,
-                (75, 54, 100) if hovering else (25, 20, 45),
-                panel,
-                border_radius=10
-            )
-
-            pygame.draw.rect(
-                screen,
-                (225, 185, 100),
-                panel,
-                2,
-                border_radius=10
-            )
+            draw_etched_panel(screen, panel, selected=hovering, edge=12)
 
             screen.blit(
                 text,
@@ -589,12 +656,7 @@ class PlayerWorldBridge:
                 )
             ).inflate(30, 18)
 
-            pygame.draw.rect(
-                screen,
-                (25, 20, 45),
-                panel,
-                border_radius=8
-            )
+            draw_etched_panel(screen, panel, edge=9)
 
             screen.blit(
                 text,

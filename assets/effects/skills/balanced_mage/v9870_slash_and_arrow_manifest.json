@@ -1,0 +1,35 @@
+{
+  "version": "V9.8.70",
+  "balanced_slash": {
+    "skill_type": "melee_physical",
+    "frames": 12,
+    "frame_size": [
+      128,
+      128
+    ],
+    "asset": "slash_swing_12_fx.png",
+    "source": "previously generated authored pixel-art magic slash",
+    "timeline_seconds": 0.7,
+    "impact_frame_zero_based": 7,
+    "impact_time_seconds": 0.40833333333333327,
+    "range_world_pixels": 90,
+    "arc_degrees": 90,
+    "no_projectile": true,
+    "directional_method": "oriented at runtime to player facing",
+    "effect_actor_separated": true
+  },
+  "balanced_arrow": {
+    "skill_type": "projectile",
+    "flight_frames": 8,
+    "flight_frame_size": [
+      96,
+      48
+    ],
+    "asset": "arrow_projectile_8.png",
+    "flight_fps": 16,
+    "release_seconds": 0.3,
+    "range_world_pixels": 550,
+    "speed_world_pixels_per_second": 650,
+    "uses_authored_arrow_projectile": true
+  }
+}

@@ -1,7 +1,7 @@
 {
   "project_name": "magic_academy_rpg",
   "game_title": "Magic Academy: The Lost Ancient Magic",
-  "version": "9.8.2",
+  "version": "9.9.00",
   "resolution": {
     "width": 1280,
     "height": 720
@@ -26,7 +26,12 @@
     "framework": "Pygame",
     "environment": "Google Colab",
     "web_converter": "Pygbag",
-    "deployment": "GitHub Pages"
+    "deployment": "GitHub Pages",
+    "last_revision": "V9.9.00 balanced original blade/bow/burst actor sheets preserved; form switch no-book continuity and status effect facing corrected; Pygame GameScene review pending"
   },
-  "phase8_revision": "V9_8_2_COLAB_AND_LEGACY_TEST_ALIGNMENT"
+  "phase8_revision": "V9_8_11_PLAYER_MENU_REDESIGN",
+  "classroom_revision": "V9.8.32: left/right real baked-bookcase wooden side edges added to collision footprint; desks retained (9 precise segments each); static tests passed, Pygame pending.",
+  "blacksmith_revision": "V9.8.34: baked background physical obstacles + rear masonry/threshold, fine subrectangles verified with player foot-size routes",
+  "map_collision_audit_revision": "V9.8.41 six maps; forest_outskirts deleted; stale hall collision-grid regenerated; central-only upper-fade policy",
+  "item_shop_redesign": "V9.8.56 smaller-furniture clean background, independent 56px bust (52px visible) vs 90px player, collision and SDL capture scripts; SDL verification pending"
 }

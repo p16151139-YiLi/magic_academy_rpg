@@ -1,0 +1,8 @@
+/mnt/data/work_v9890/tests/test_v9889_burst_muzzle_alignment.py:29: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(region.getdata())
+/mnt/data/work_v9890/tests/test_v9888_new_burst_actor_and_beam.py:85: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels=list(band.getdata())
+----------------------------------------------------------------------
+Ran 55 tests in 0.650s
+
+OK

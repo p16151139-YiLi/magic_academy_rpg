@@ -29,9 +29,7 @@ class PlayerClassManager:
             raise ValueError(f"未知職業：{class_id}")
 
         job = self.classes[class_id]
-        old_data = {}
-        if self.player_path.exists():
-            old_data = read(self.player_path, {})
+        old_data = read(self.player_path, {})
 
         player = dict(old_data)
         player.setdefault("name", "見習冒險者")
@@ -69,6 +67,27 @@ class PlayerClassManager:
             player["base_stats"] = defaults(class_id)
             player["unspent_points"] = 0
             player["allocated_points"] = 0
+
+        # V9.8.60: keep common skills; refund old class upgrades, not quest levels.
+        if old_data.get('class_id') != class_id:
+            from systems.skill_tree import all_skills, normalize as normalize_skills
+            old=ensure(old_data) if old_data else {'skill_levels':{},'skill_points':0}
+            old_levels=old.get('skill_levels',{})
+            skills=all_skills()
+            refund=0
+            for sid,lv in old_levels.items():
+                if skills.get(sid,{}).get('scope') not in ('all',None):
+                    if sid=='balanced_slash':continue  # tied to balanced_arrow
+                    refund+=sum(skills[sid]['costs'][:max(0,lv-1)])
+            player['skill_points']=old.get('skill_points',0)+refund
+            player['level_skill_point_supplement'] = old.get('level_skill_point_supplement', 0)
+            player['skill_schema_version']=2
+            player['skill_levels']={sid:lv for sid,lv in old_levels.items()
+                if skills.get(sid,{}).get('scope')=='all'}
+            player['unlocked_skills']=list(player['skill_levels'])
+            flags=dict(old.get('skill_quest_flags',{}))
+            flags['breakthrough']={}  # New profession must complete its own quest.
+            player['skill_quest_flags']=flags
 
         player = ensure(player)
         player = synchronize(player)

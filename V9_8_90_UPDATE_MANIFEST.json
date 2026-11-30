@@ -1,0 +1,75 @@
+{
+  "version": "V9.8.90",
+  "base": "V9.8.89",
+  "original_assets_preserved": {
+    "assets/characters/sprites/balanced_mage/combat_action_ranged.png": {
+      "unmodified": true,
+      "sha256": "0b9d5a8cb895ed037b05b6289df2fec6f970d7f3b18fa420096d86c31e0284e3"
+    },
+    "assets/characters/sprites/balanced_mage/combat_action_melee.png": {
+      "unmodified": true,
+      "sha256": "ab0f9fe6702ea1e30245a7697cb622f9703331ad6c64f8e5fe15ad5f5a4a3f8c"
+    },
+    "assets/characters/sprites/balanced_mage/burst_cast_actor_4dir_12.png": {
+      "unmodified": true,
+      "sha256": "fffcb57f245e3983cea63ed1134f62bd1d9d41719b08d11a9c0dbd3f431e9179"
+    },
+    "assets/effects/skills/balanced_mage/burst_plasma_new_6.png": {
+      "unmodified": true,
+      "sha256": "247ba7e31446c29f539fa8c327ee2df2f847ae38adb875ac31e6df43cbcddfa0"
+    },
+    "assets/effects/skills/balanced_mage/burst_beam_4dir_12.png": {
+      "unmodified": true,
+      "sha256": "ab6e70006f709d1e662c8dd83056dd7c490fb1e0b982cef9bd2583643da7d6f4"
+    },
+    "assets/effects/skills/balanced_mage/arrow_projectile_8.png": {
+      "unmodified": true,
+      "sha256": "322c27505ba226fca37e34243a268170ba4742b42245d05e68de9f7c44460533"
+    },
+    "data/skills/skill_tree.json": {
+      "unmodified": true,
+      "sha256": "07a6c19abdf659657ce7af45d4e7e56929e5537b90219adead9a6587a178f5c5"
+    },
+    "data/player/player_data.json": {
+      "unmodified": true,
+      "sha256": "18f4393c3211417478072cc8741367949e4cc307df1eaefe1c9b0a4036f54ec0"
+    }
+  },
+  "focus": "8 remaining active skills + 8 passive cues without false casting",
+  "pygame_real_scene_executed": false,
+  "targeted_tests_passed": 55,
+  "full_regression": "201 tests; 49 failures, 12 errors, 4 skipped; legacy incompatibilities",
+  "new_asset_dir": "assets/effects/skills/v9890",
+  "changes_only_file_count": 29,
+  "changes_only_files": [
+    "Magic_Academy_RPG_V9_8_90_Colab_Real_GameScene_Skills_Review.ipynb",
+    "README.md",
+    "V9_8_90_HEADLESS_TARGETED_TEST_RESULTS.txt",
+    "V9_8_90_REMAINING_SKILL_VFX_INTEGRATION_AND_QA.md",
+    "V9_8_90_UPDATE_MANIFEST.json",
+    "assets/effects/skills/v9890/balanced_form_to_melee_vfx_4dir_12.png",
+    "assets/effects/skills/v9890/balanced_form_to_ranged_vfx_4dir_12.png",
+    "assets/effects/skills/v9890/magic_bolt_cast_4dir_12.png",
+    "assets/effects/skills/v9890/magic_bolt_projectile_12.png",
+    "assets/effects/skills/v9890/mana_recovery_pulse_4dir_12.png",
+    "assets/effects/skills/v9890/melee_defense_conversion_4dir_12.png",
+    "assets/effects/skills/v9890/melee_empowered_slash_4dir_12.png",
+    "assets/effects/skills/v9890/melee_last_stand_4dir_12.png",
+    "assets/effects/skills/v9890/melee_mana_fortify_4dir_12.png",
+    "assets/effects/skills/v9890/ranged_meteor_impact_12.png",
+    "assets/effects/skills/v9890/v9890_asset_manifest.json",
+    "docs/v9890/V9890_Melee_Slash_Four_Directions_QA_NOT_GameScene.png",
+    "docs/v9890/V9890_Remaining_Skills_Asset_Composition_QA_NOT_GameScene.png",
+    "project_config.json",
+    "scenes/game_scene.py",
+    "systems/balanced_skill_art.py",
+    "systems/combat_skill_renderer.py",
+    "systems/combat_skills.py",
+    "systems/player_entity.py",
+    "systems/ranged_skill_art.py",
+    "systems/remaining_skill_art.py",
+    "systems/skill_animation_timeline.py",
+    "tests/test_v9890_remaining_skill_effects.py",
+    "tools/capture_v9890_remaining_skills_gamescene.py"
+  ]
+}

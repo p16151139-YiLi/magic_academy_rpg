@@ -1,0 +1,41 @@
+{
+  "version": "V9.8.82",
+  "baseline": "V9.8.81",
+  "scope": "melee mage original standalone skill VFX, all four active skills",
+  "new_sheets": [
+    "assets/effects/skills/melee_mage/melee_empowered_slash_v9882_fx.png",
+    "assets/effects/skills/melee_mage/melee_defense_conversion_v9882_fx.png",
+    "assets/effects/skills/melee_mage/melee_last_stand_v9882_fx.png",
+    "assets/effects/skills/melee_mage/melee_mana_fortify_v9882_fx.png"
+  ],
+  "sheet_layout": {
+    "width": 1920,
+    "height": 640,
+    "frames_per_direction": 12,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "cell": [
+      160,
+      160
+    ],
+    "true_alpha": true
+  },
+  "changed_game_code": [
+    "systems/player_skill_art.py",
+    "systems/player_entity.py"
+  ],
+  "base_integrity": {
+    "checked": 260,
+    "changed": 0
+  },
+  "unit_tests": {
+    "passed": 26,
+    "failed": 0
+  },
+  "pygame_visual_validation": "NOT RUN: missing pygame-ce and no network access",
+  "gameplay_timing_changed": false
+}

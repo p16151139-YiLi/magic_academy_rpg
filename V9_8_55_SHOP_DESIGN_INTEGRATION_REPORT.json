@@ -1,0 +1,106 @@
+{
+  "release": "V9.8.55",
+  "background": "assets/maps/backgrounds/item_shop_v9855_purple_gold_magic_shop_no_npc.png",
+  "background_size": [
+    1672,
+    941
+  ],
+  "npc_visible_height_px": 70,
+  "player_reference_height_px": 90,
+  "checks": {
+    "spawn_free": true,
+    "interaction_anchor_free": true,
+    "npc_behind_counter_blocked": true,
+    "berk_anchor_free": true,
+    "counter_solid": true,
+    "counter_front_walkable": true,
+    "spawn_to_erin_reachable": true,
+    "spawn_to_exit_reachable": true,
+    "berk_area_reachable": true
+  },
+  "reachable_cells": 1693,
+  "collision_rects": [
+    [
+      0,
+      0,
+      1672,
+      18
+    ],
+    [
+      0,
+      18,
+      38,
+      898
+    ],
+    [
+      1634,
+      18,
+      38,
+      898
+    ],
+    [
+      80,
+      0,
+      260,
+      350
+    ],
+    [
+      340,
+      0,
+      930,
+      330
+    ],
+    [
+      1275,
+      0,
+      270,
+      350
+    ],
+    [
+      340,
+      330,
+      930,
+      226
+    ],
+    [
+      20,
+      400,
+      280,
+      235
+    ],
+    [
+      1370,
+      405,
+      270,
+      235
+    ],
+    [
+      20,
+      680,
+      295,
+      220
+    ],
+    [
+      1285,
+      680,
+      320,
+      220
+    ],
+    [
+      0,
+      916,
+      728,
+      25
+    ],
+    [
+      944,
+      916,
+      728,
+      25
+    ]
+  ],
+  "runtime_sdl": "pending_colab_execution",
+  "npc_top_world_y": 261,
+  "counter_clip_world_y": 331,
+  "collision_metadata_matches_collision_rects": true
+}

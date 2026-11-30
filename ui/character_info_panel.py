@@ -4,6 +4,7 @@ from pathlib import Path
 from systems.save_store import read_json
 
 import pygame
+from ui.font_support import load_cjk_font
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,16 +36,9 @@ class CharacterInfoPanel:
             "exp": (120, 200, 150),
         }
 
-        font_path = ROOT / "assets/fonts/NotoSansTC-Regular.ttf"
-
-        if font_path.exists():
-            self.font = pygame.font.Font(str(font_path), 21)
-            self.small_font = pygame.font.Font(str(font_path), 17)
-            self.title_font = pygame.font.Font(str(font_path), 28)
-        else:
-            self.font = pygame.font.Font(None, 24)
-            self.small_font = pygame.font.Font(None, 20)
-            self.title_font = pygame.font.Font(None, 32)
+        self.font = load_cjk_font(21)
+        self.small_font = load_cjk_font(17)
+        self.title_font = load_cjk_font(28)
 
     def load_data(self):
         return read_json(self.data_path, {})

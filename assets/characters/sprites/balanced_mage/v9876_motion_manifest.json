@@ -1,0 +1,45 @@
+{
+  "version": "V9.8.76",
+  "baseline": "V9.8.75",
+  "front_back_art_source": "Original newly generated 4x6 pixel art pose sheet; checkerboard was programmatically removed",
+  "note": "Only front/back visual animation atlases, melee attack pose and slash FX changed; combat rules untouched",
+  "slash_frames": [
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+  ],
+  "bow_frames": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    5
+  ],
+  "events": {
+    "balanced_slash_hit_index": 7,
+    "balanced_arrow_release_index": 9,
+    "melee_empowered_slash_hit_index": 7
+  },
+  "back_occlusion": "Character is composited in front of melee arm/blade; generated ranged back frames conceal central bow under head and cloak",
+  "unverified": [
+    "Pygame runtime / 1280x720 GameScene screenshots",
+    "Full existing tests currently passing",
+    "Visual art acceptance"
+  ]
+}

@@ -5,13 +5,16 @@ from pathlib import Path
 import pygame
 from systems.inventory_manager import InventoryManager
 from systems.save_store import read_json, write_json
+from ui.font_support import load_cjk_font
+from ui.menu_art import draw_etched_panel
 
 ROOT=Path(__file__).resolve().parents[1]
 HOTBAR=ROOT/'data/player/hotbar.json'
 
 class Quickbar:
     KEYS=(pygame.K_1,pygame.K_2,pygame.K_3,pygame.K_4,pygame.K_5,pygame.K_6)
-    def __init__(self):
+    def __init__(self, use_field_item=None):
+        self.use_field_item = use_field_item
         self.slots=read_json(HOTBAR,{'slots':['hp_potion_small','mp_potion_small',None,None,None,None]}).get('slots',[])
         self.slots=(self.slots+[None]*6)[:6]
         self.inventory=InventoryManager()
@@ -48,7 +51,10 @@ class Quickbar:
         if not item_id:
             self.last_message='這個快捷欄尚未設定物品';self.notice_time=2.1;return False
         self.inventory.reload()
-        success=self.inventory.use_item(item_id)
+        if self.use_field_item and self.inventory.get_item_info(item_id).get('field_effect'):
+            success=self.use_field_item(item_id, self.inventory)
+        else:
+            success=self.inventory.use_item(item_id)
         self.last_message=self.inventory.last_message
         self.notice_time=2.2
         return success
@@ -66,7 +72,7 @@ class Quickbar:
 
     def font(self,size):
         if size not in self.font_cache:
-            self.font_cache[size]=pygame.font.Font(str(self.font_path) if self.font_path.exists() else None,size)
+            self.font_cache[size]=load_cjk_font(size)
         return self.font_cache[size]
 
     def update(self,dt):
@@ -84,14 +90,12 @@ class Quickbar:
         x=sw-width-14;y=sh-slot-14
         if y<0:return
         bg=pygame.Rect(x,y-13,width,slot+23)
-        pygame.draw.rect(screen,(25,23,47),bg,border_radius=10)
-        pygame.draw.rect(screen,(192,151,83),bg,2,border_radius=10)
+        draw_etched_panel(screen, bg)
         self.rects=[]
         for i,item_id in enumerate(self.slots):
             r=pygame.Rect(x+gap+i*(slot+gap),y,slot,slot)
             self.rects.append(r)
-            pygame.draw.rect(screen,(51,45,78),r,border_radius=5)
-            pygame.draw.rect(screen,(166,142,98),r,2,border_radius=5)
+            draw_etched_panel(screen, r, selected=bool(item_id))
             if item_id:
                 img=self.icon(item_id,slot-14)
                 if img:screen.blit(img,img.get_rect(center=r.center))
@@ -103,7 +107,7 @@ class Quickbar:
         if self.notice_time>0 and self.last_message:
             label=self.font(18).render(self.last_message,True,(255,232,186))
             bubble=label.get_rect(bottomright=(sw-17,y-19)).inflate(20,12)
-            pygame.draw.rect(screen,(31,27,49),bubble,border_radius=6)
+            draw_etched_panel(screen, bubble, edge=8)
             screen.blit(label,label.get_rect(center=bubble.center))
 
     def click(self,pos):

@@ -1,0 +1,138 @@
+{
+  "mana_slime": {
+    "cell": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "mana_slime_move_4dir_6.png",
+    "attack": "mana_slime_attack_4dir_6.png",
+    "source": "魔法史萊姆八向攻擊動畫圖集.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "training_doll": {
+    "cell": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "training_doll_move_4dir_6.png",
+    "attack": "training_doll_attack_4dir_6.png",
+    "source": "魔法訓練人偶動作精靈表.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "runaway_grimoire": {
+    "cell": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "runaway_grimoire_move_4dir_6.png",
+    "attack": "runaway_grimoire_attack_4dir_6.png",
+    "source": "失控魔法書八向攻擊精靈圖.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "rune_wisp": {
+    "cell": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "rune_wisp_move_4dir_6.png",
+    "attack": "rune_wisp_attack_4dir_6.png",
+    "source": "符文魔靈魔法攻擊精靈圖表.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "stone_sentinel": {
+    "cell": [
+      96,
+      96
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "stone_sentinel_move_4dir_6.png",
+    "attack": "stone_sentinel_attack_4dir_6.png",
+    "source": "遺跡石像守衛像素動畫圖集.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "shadow_arcanist": {
+    "cell": [
+      64,
+      64
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "shadow_arcanist_move_4dir_6.png",
+    "attack": "shadow_arcanist_attack_4dir_6.png",
+    "source": "幽影術士八向攻擊動畫精靈圖.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "crystal_hound": {
+    "cell": [
+      96,
+      96
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "crystal_hound_move_4dir_6.png",
+    "attack": "crystal_hound_attack_4dir_6.png",
+    "source": "魔晶獵犬八向攻擊動畫圖集.png",
+    "status": "prototype_visual_qa_pending"
+  },
+  "ancient_construct": {
+    "cell": [
+      96,
+      96
+    ],
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames": 6,
+    "move": "ancient_construct_move_4dir_6.png",
+    "attack": "ancient_construct_attack_4dir_6.png",
+    "source": "遠古奧術構裝體攻擊動畫圖集.png",
+    "status": "prototype_visual_qa_pending"
+  }
+}

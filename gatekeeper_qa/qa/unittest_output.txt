@@ -1,0 +1,32 @@
+test_all_seven_action_sheets_have_four_six (test_gatekeeper_assets.TestArt.test_all_seven_action_sheets_have_four_six) ... ok
+test_correct_binding_cast_art (test_gatekeeper_assets.TestArt.test_correct_binding_cast_art) ... ok
+test_direction_order (test_gatekeeper_assets.TestArt.test_direction_order) ... ok
+test_fx_atlas_alpha_and_counts (test_gatekeeper_assets.TestArt.test_fx_atlas_alpha_and_counts) ... ok
+test_no_empty_actor_frames (test_gatekeeper_assets.TestArt.test_no_empty_actor_frames) ... ok
+test_qa_does_not_claim_game_scene (test_gatekeeper_assets.TestArt.test_qa_does_not_claim_game_scene) ... ok
+test_true_transparency_and_safe_cell_margins (test_gatekeeper_assets.TestArt.test_true_transparency_and_safe_cell_margins) ... ok
+test_binding_is_ranged_projectile (test_gatekeeper_runtime.TestBoss.test_binding_is_ranged_projectile) ... ok
+test_boss_dead_cancels_ultimate (test_gatekeeper_runtime.TestBoss.test_boss_dead_cancels_ultimate) ... ok
+test_core_cannot_skip_phase2 (test_gatekeeper_runtime.TestBoss.test_core_cannot_skip_phase2) ... ok
+test_core_multiplier (test_gatekeeper_runtime.TestBoss.test_core_multiplier) ... ok
+test_core_repeated_and_at_most_once_window (test_gatekeeper_runtime.TestBoss.test_core_repeated_and_at_most_once_window) ... ok
+test_core_starts_at_15_and_expires (test_gatekeeper_runtime.TestBoss.test_core_starts_at_15_and_expires) ... ok
+test_equipment_break_100_percent_five_seconds (test_gatekeeper_runtime.TestBoss.test_equipment_break_100_percent_five_seconds) ... ok
+test_equipment_break_obstructed (test_gatekeeper_runtime.TestBoss.test_equipment_break_obstructed) ... ok
+test_fire_random_positions_and_at_most_three_hits (test_gatekeeper_runtime.TestBoss.test_fire_random_positions_and_at_most_three_hits) ... ok
+test_fire_skips_blocking_ground (test_gatekeeper_runtime.TestBoss.test_fire_skips_blocking_ground) ... ok
+test_first_phase_cycle (test_gatekeeper_runtime.TestBoss.test_first_phase_cycle) ... ok
+test_lightning_lands_if_still_there (test_gatekeeper_runtime.TestBoss.test_lightning_lands_if_still_there) ... ok
+test_lightning_locks_original_player_location (test_gatekeeper_runtime.TestBoss.test_lightning_locks_original_player_location) ... ok
+test_nothing_spawns_in_safe_scenes (test_gatekeeper_runtime.TestBoss.test_nothing_spawns_in_safe_scenes) ... ok
+test_phase2_adaptive_pairs (test_gatekeeper_runtime.TestBoss.test_phase2_adaptive_pairs) ... ok
+test_projectile_hits_player_if_clear (test_gatekeeper_runtime.TestBoss.test_projectile_hits_player_if_clear) ... ok
+test_projectile_wall_block (test_gatekeeper_runtime.TestBoss.test_projectile_wall_block) ... ok
+test_second_phase_transition_and_countdown (test_gatekeeper_runtime.TestBoss.test_second_phase_transition_and_countdown) ... ok
+test_ultimate_after_300_seconds_not_early (test_gatekeeper_runtime.TestBoss.test_ultimate_after_300_seconds_not_early) ... ok
+test_wall_swept_segment (test_gatekeeper_runtime.TestBoss.test_wall_swept_segment) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.116s
+
+OK

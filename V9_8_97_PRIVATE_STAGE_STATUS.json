@@ -1,0 +1,18 @@
+{
+  "status": "IN_PROGRESS_NOT_FINAL",
+  "branch_version": "V9.8.97",
+  "based_on": "V9.8.96 internal stage",
+  "changed": [
+    "melee_last_stand_ai_4dir_6.png",
+    "assets/effects/skills/v9896/manifest.json",
+    "systems/remaining_skill_art.py",
+    "tools/verify_v9897_sprite_quality.py"
+  ],
+  "gameplay_capture": "not available: pygame missing",
+  "goals_remaining": [
+    "all remaining programmatic active skill VFX",
+    "battle-will/passive visual AI replacements",
+    "game engine SDL screenshot validation",
+    "actor frame/occlusion precision review"
+  ]
+}

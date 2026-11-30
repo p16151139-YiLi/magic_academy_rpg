@@ -1,0 +1,317 @@
+{
+  "version": "V9.8.97-staging",
+  "type": "mixed-source-verified-ai-plus-legacy-nonapproved",
+  "notes": "INCOMPLETE. Four AI-authored active effect sheets; other legacy assets still require verified generation and SDL GameScene review.",
+  "sheets": [
+    {
+      "skill": "magic_bolt_cast",
+      "file": "assets/effects/skills/v9896/magic_bolt_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 118,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "melee_mana_fortify",
+      "file": "assets/effects/skills/v9896/melee_mana_fortify_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 161,
+      "generation_method": "AI image generation, native 4x6 transparent sprite sheet",
+      "source_sha256": "3ee380cf65ba3027b47c22d96de1e0f8e90599d2d1b37cbc50cf6a75c6b4000f"
+    },
+    {
+      "skill": "melee_defense_conversion",
+      "file": "assets/effects/skills/v9896/melee_defense_conversion_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 166,
+      "generation_method": "AI image generation, white background alpha remastered; image pixels not procedurally authored",
+      "source_sha256": "93f799e710e9580a0c9d2942974726d386538ab3ac809db18250b734171ee7cf"
+    },
+    {
+      "skill": "melee_empowered_slash",
+      "file": "assets/effects/skills/v9896/melee_empowered_slash_ai_authored_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 132,
+      "generation_method": "AI image generation, independent transparent effect-only sprite sheet",
+      "source_sha256": "72a3d3b709ddb1bbdcb0c6ae65b219946dde1b3991da2647f528c32517da0fc1"
+    },
+    {
+      "skill": "melee_last_stand",
+      "file": "assets/effects/skills/v9896/melee_last_stand_ai_4dir_6.png",
+      "frame_size": [
+        256,
+        256
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 6,
+      "anchor": "player",
+      "world_size": 188,
+      "generation_method": "AI image generation, black matte removed with alpha extraction, four directional 6-frame cells",
+      "source_sha256": "e87cab8d2d6f8341413369ee3e479cf5b5f6faef552e34f98b47b3bc62e9a3db"
+    },
+    {
+      "skill": "ranged_meteor",
+      "file": "assets/effects/skills/v9896/ranged_meteor_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "world",
+      "world_size": 277,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "ranged_mana_shield",
+      "file": "assets/effects/skills/v9896/ranged_mana_shield_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 184,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "ranged_mana_shield_sustain",
+      "file": "assets/effects/skills/v9896/ranged_mana_shield_sustain_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 166,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "balanced_form_to_melee",
+      "file": "assets/effects/skills/v9896/balanced_form_to_melee_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "balanced_form_to_ranged",
+      "file": "assets/effects/skills/v9896/balanced_form_to_ranged_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 130,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "balanced_arrow",
+      "file": "assets/effects/skills/v9896/balanced_arrow_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 126,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "balanced_burst",
+      "file": "assets/effects/skills/v9896/balanced_burst_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 133,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "balanced_slash",
+      "file": "assets/effects/skills/v9896/balanced_slash_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 155,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "mana_recovery_pulse",
+      "file": "assets/effects/skills/v9896/mana_recovery_pulse_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 126,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "ranged_staff_cast",
+      "file": "assets/effects/skills/v9896/ranged_staff_cast_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 66,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "ranged_focus",
+      "file": "assets/effects/skills/v9896/ranged_focus_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 102,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    },
+    {
+      "skill": "ranged_arcane_power",
+      "file": "assets/effects/skills/v9896/ranged_arcane_power_4dir_12.png",
+      "frame_size": [
+        192,
+        192
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "frames_per_direction": 12,
+      "anchor": "player",
+      "world_size": 104,
+      "generation_method": "legacy programmatic artwork, not visually accepted"
+    }
+  ]
+}

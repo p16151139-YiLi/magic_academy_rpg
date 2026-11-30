@@ -3,6 +3,7 @@ import pygame
 from pathlib import Path
 
 from scenes.scene_base import BaseScene
+from ui.menu_art import draw_academy_backdrop, draw_arcane_star, draw_etched_panel, draw_meter
 from systems.class_selection_bridge import ClassSelectionBridge
 
 
@@ -79,60 +80,12 @@ class ClassSelectionScene(BaseScene):
     def draw_background(self):
         screen = self.ctx.screen
 
-        screen.fill((15, 13, 35))
-
-        pygame.draw.circle(
-            screen,
-            (35, 30, 70),
-            (640, 360),
-            350
-        )
-
-        pygame.draw.circle(
-            screen,
-            (76, 61, 115),
-            (640, 360),
-            335,
-            2
-        )
-
-        pygame.draw.line(
-            screen,
-            self.gold,
-            (370, 138),
-            (910, 138),
-            2
-        )
+        draw_academy_backdrop(screen)
 
     def draw_button(self, rect, label, mouse):
         hovered = rect.collidepoint(mouse)
 
-        background = (
-            (100, 78, 40)
-            if hovered
-            else (43, 36, 77)
-        )
-
-        border = (
-            self.bright_gold
-            if hovered
-            else self.gold
-        )
-
-        pygame.draw.rect(
-            self.ctx.screen,
-            background,
-            rect,
-            border_radius=8
-        )
-
-        pygame.draw.rect(
-            self.ctx.screen,
-            border,
-            rect,
-            2,
-            border_radius=8
-        )
+        draw_etched_panel(self.ctx.screen, rect, selected=hovered)
 
         self.ctx.draw_text(
             label,
@@ -182,43 +135,7 @@ class ClassSelectionScene(BaseScene):
         selected = index == ctx.selected_class
         hovered = rect.collidepoint(mouse)
 
-        background = theme["background"]
-
-        if hovered:
-            background = tuple(
-                min(255, c + 15)
-                for c in background
-            )
-
-        # 卡片陰影
-        pygame.draw.rect(
-            screen,
-            (7, 7, 20),
-            rect.move(5, 6),
-            border_radius=10
-        )
-
-        # 卡片底色
-        pygame.draw.rect(
-            screen,
-            background,
-            rect,
-            border_radius=10
-        )
-
-        border = (
-            self.bright_gold if hovered
-            else self.gold if selected
-            else theme["accent"]
-        )
-
-        pygame.draw.rect(
-            screen,
-            border,
-            rect,
-            3 if hovered or selected else 2,
-            border_radius=10
-        )
+        draw_etched_panel(screen, rect, selected=hovered or selected)
 
         cx = rect.centerx
         top = rect.top
@@ -250,20 +167,7 @@ class ClassSelectionScene(BaseScene):
             158
         )
 
-        pygame.draw.rect(
-            screen,
-            (20, 23, 45),
-            portrait_box,
-            border_radius=6
-        )
-
-        pygame.draw.rect(
-            screen,
-            theme["accent"],
-            portrait_box,
-            1,
-            border_radius=6
-        )
+        draw_etched_panel(screen, portrait_box, selected=False, edge=12)
 
         portrait = self.portraits[index]
 
@@ -282,13 +186,8 @@ class ClassSelectionScene(BaseScene):
             )
 
         # 分隔線
-        pygame.draw.line(
-            screen,
-            theme["accent"],
-            (rect.left + 25, top + 251),
-            (rect.right - 25, top + 251),
-            1
-        )
+        draw_meter(screen, pygame.Rect(rect.left + 25, top + 251, rect.width - 50, 2),
+                   1.0, theme["accent"])
 
         # 職業介紹
         self.draw_wrapped_text(
@@ -313,13 +212,8 @@ class ClassSelectionScene(BaseScene):
         # 能力值區域
         stats = info.get("stats", {})
 
-        pygame.draw.line(
-            screen,
-            theme["accent"],
-            (rect.left + 25, top + 353),
-            (rect.right - 25, top + 353),
-            1
-        )
+        draw_meter(screen, pygame.Rect(rect.left + 25, top + 353, rect.width - 50, 2),
+                   1.0, theme["accent"])
 
         ctx.draw_text(
             f"HP {stats.get('hp', 0)}"
@@ -340,19 +234,7 @@ class ClassSelectionScene(BaseScene):
         )
 
         if selected:
-            pygame.draw.circle(
-                screen,
-                self.bright_gold,
-                (rect.right - 23, rect.top + 23),
-                10
-            )
-
-            pygame.draw.circle(
-                screen,
-                (45, 35, 70),
-                (rect.right - 23, rect.top + 23),
-                4
-            )
+            draw_arcane_star(screen, (rect.right - 23, rect.top + 23), 23)
 
     def draw(self):
         ctx = self.ctx

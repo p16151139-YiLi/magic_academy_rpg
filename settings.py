@@ -1,4 +1,5 @@
 from pathlib import Path
+from systems.save_store import desktop_data_dir
 
 BASE_DIR = Path(__file__).resolve().parent
 
@@ -33,4 +34,4 @@ FONT_PATH = ASSET_DIR / "fonts" / "NotoSansTC-Regular.ttf"
 
 CLASS_DATA_PATH = BASE_DIR / "data" / "class_data.json"
 
-USER_SETTINGS_PATH = BASE_DIR / "data" / "user_settings.json"
+USER_SETTINGS_PATH = (desktop_data_dir() or BASE_DIR / "data") / "user_settings.json"

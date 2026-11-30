@@ -1,0 +1,42 @@
+{
+  "version": "V9.8.73",
+  "baseline": "V9.8.72",
+  "source": "existing independent transparent character sprite sheets only",
+  "facing_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "combat_action": {
+    "cell": [
+      160,
+      112
+    ],
+    "frames_per_direction": 12,
+    "up_down": "keyframed jointed torso poses; feet anchored",
+    "left_right": "preserved existing authored animation"
+  },
+  "combat_cast": {
+    "cell": [
+      160,
+      112
+    ],
+    "frames_per_direction": 8,
+    "note": "non-attack skills get separate focus motion"
+  },
+  "keyframes": {
+    "balanced_slash": {
+      "index": 7,
+      "event_time": 0.40833333333333327
+    },
+    "balanced_arrow": {
+      "index": 9,
+      "event_time": 0.3
+    }
+  },
+  "limitations": [
+    "Up/down poses are synthesized from the original character sprite; they are not hand-redrawn from scratch.",
+    "SDL gameplay regression must run in a pygame-ce environment."
+  ]
+}

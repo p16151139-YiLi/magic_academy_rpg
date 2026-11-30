@@ -1,0 +1,114 @@
+{
+  "id": "runestone_meadow",
+  "name": "符石草甸",
+  "width": 1672,
+  "height": 941,
+  "tile_size": 32,
+  "background": "assets/maps/backgrounds/runestone_meadow.png",
+  "chapter": "第二章：古代遺跡・魔物 Lv.2",
+  "spawn_points": {
+    "default": [
+      836,
+      780
+    ],
+    "from_ruins": [
+      836,
+      180
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_entrance",
+      "rect": [
+        732,
+        900,
+        208,
+        41
+      ],
+      "approach_rect": [
+        732,
+        814,
+        208,
+        118
+      ],
+      "target": "academy_entrance",
+      "target_spawn": "from_ruins"
+    },
+    {
+      "id": "to_ruins",
+      "rect": [
+        732,
+        0,
+        208,
+        65
+      ],
+      "approach_rect": [
+        732,
+        60,
+        208,
+        102
+      ],
+      "target": "ancient_ruins",
+      "target_spawn": "default"
+    }
+  ],
+  "collision_rects": [
+    [
+      0,
+      0,
+      768,
+      115
+    ],
+    [
+      904,
+      0,
+      768,
+      115
+    ],
+    [
+      0,
+      115,
+      135,
+      710
+    ],
+    [
+      1537,
+      115,
+      135,
+      710
+    ],
+    [
+      0,
+      825,
+      768,
+      116
+    ],
+    [
+      904,
+      825,
+      768,
+      116
+    ]
+  ],
+  "objects": [],
+  "npcs": [],
+  "enemies": [
+    {
+      "type": "mana_slime",
+      "position": [
+        555,
+        570
+      ],
+      "level": 2
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        1260,
+        380
+      ],
+      "level": 2
+    }
+  ],
+  "defeat_exit": "to_entrance"
+}

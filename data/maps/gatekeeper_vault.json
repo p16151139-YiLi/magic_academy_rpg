@@ -1,0 +1,79 @@
+{
+  "id": "gatekeeper_vault",
+  "name": "古代遺跡・守門人密室",
+  "width": 1672,
+  "height": 941,
+  "tile_size": 32,
+  "background": "assets/maps/backgrounds/gatekeeper_vault.png",
+  "chapter": "第三章：失落的魔法",
+  "spawn_points": {
+    "default": [
+      835,
+      770
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_ruins_courtyard",
+      "rect": [
+        733,
+        884,
+        206,
+        57
+      ],
+      "approach_rect": [
+        726,
+        808,
+        220,
+        112
+      ],
+      "target": "ancient_ruins",
+      "target_spawn": "from_vault"
+    }
+  ],
+  "collision_rects": [
+    [
+      0,
+      0,
+      1672,
+      121
+    ],
+    [
+      0,
+      121,
+      67,
+      736
+    ],
+    [
+      1605,
+      121,
+      67,
+      736
+    ],
+    [
+      0,
+      857,
+      725,
+      84
+    ],
+    [
+      947,
+      857,
+      725,
+      84
+    ]
+  ],
+  "objects": [],
+  "npcs": [],
+  "enemies": [],
+  "gatekeeper_position": [
+    835,
+    443
+  ],
+  "gatekeeper_balance": {
+    "health_scale": 0.1,
+    "core_health_scale": 0.19,
+    "attack_scale": 0.25
+  },
+  "defeat_exit": "to_ruins_courtyard"
+}

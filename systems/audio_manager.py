@@ -8,6 +8,7 @@ class AudioManager:
         self.music_volume = float(music_volume)
         self.sfx_volume = float(sfx_volume)
         self.sounds = {}
+        self.music_path = None
 
         self.apply_music_volume()
 
@@ -38,9 +39,12 @@ class AudioManager:
             if not pygame.mixer.get_init():
                 pygame.mixer.init()
 
+            if self.music_path == path and pygame.mixer.music.get_busy():
+                return True
             pygame.mixer.music.load(str(path))
             pygame.mixer.music.set_volume(self.music_volume)
             pygame.mixer.music.play(loops)
+            self.music_path = path
 
             return True
 

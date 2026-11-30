@@ -6,6 +6,10 @@
   "tile_size": 32,
   "background": "assets/maps/backgrounds/academy_hall.png",
   "spawn_points": {
+    "from_trial": [
+      1405,
+      439
+    ],
     "default": [
       835,
       755
@@ -21,10 +25,6 @@
     "from_classroom": [
       1407,
       706
-    ],
-    "from_forest": [
-      835,
-      755
     ],
     "from_item_shop": [
       625,
@@ -98,6 +98,23 @@
       "target_spawn": "default",
       "interaction_padding": 70,
       "floor": "1F"
+    },
+    {
+      "id": "trial_tower_stairs",
+      "rect": [
+        1350,
+        303,
+        108,
+        89
+      ],
+      "approach_rect": [
+        1355,
+        320,
+        99,
+        108
+      ],
+      "target": "trial_tower",
+      "target_spawn": "default"
     }
   ],
   "collision_rects": [
@@ -156,138 +173,6 @@
       234
     ],
     [
-      209,
-      143,
-      116,
-      20
-    ],
-    [
-      1347,
-      143,
-      117,
-      20
-    ],
-    [
-      539,
-      236,
-      113,
-      22
-    ],
-    [
-      1016,
-      236,
-      105,
-      22
-    ],
-    [
-      665,
-      320,
-      337,
-      56
-    ],
-    [
-      944,
-      299,
-      42,
-      34
-    ],
-    [
-      565,
-      313,
-      55,
-      39
-    ],
-    [
-      1052,
-      313,
-      54,
-      39
-    ],
-    [
-      478,
-      271,
-      60,
-      34
-    ],
-    [
-      1137,
-      271,
-      60,
-      34
-    ],
-    [
-      433,
-      578,
-      125,
-      35
-    ],
-    [
-      1106,
-      578,
-      125,
-      35
-    ],
-    [
-      433,
-      713,
-      125,
-      35
-    ],
-    [
-      1105,
-      713,
-      125,
-      35
-    ],
-    [
-      365,
-      584,
-      48,
-      32
-    ],
-    [
-      1247,
-      584,
-      49,
-      32
-    ],
-    [
-      365,
-      718,
-      48,
-      32
-    ],
-    [
-      1247,
-      718,
-      49,
-      32
-    ],
-    [
-      243,
-      624,
-      64,
-      50
-    ],
-    [
-      1352,
-      624,
-      62,
-      50
-    ],
-    [
-      83,
-      523,
-      45,
-      19
-    ],
-    [
-      1532,
-      523,
-      42,
-      19
-    ],
-    [
       747,
       870,
       175,
@@ -304,42 +189,6 @@
       154,
       107,
       18
-    ],
-    [
-      576,
-      812,
-      99,
-      17
-    ],
-    [
-      996,
-      812,
-      99,
-      17
-    ],
-    [
-      240,
-      807,
-      52,
-      32
-    ],
-    [
-      598,
-      807,
-      52,
-      32
-    ],
-    [
-      1018,
-      807,
-      52,
-      32
-    ],
-    [
-      1381,
-      807,
-      52,
-      32
     ]
   ],
   "objects": [],
@@ -368,7 +217,23 @@
       "face_player": true,
       "interaction_radius": 115,
       "activity": "administration",
-      "dialogue_profile": "edwin"
+      "dialogue_profile": "edwin",
+      "sprite_scale": 1.0212766,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 96,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 96,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "lia",
@@ -394,21 +259,37 @@
       "face_player": true,
       "interaction_radius": 110,
       "activity": "reception",
-      "dialogue_profile": "lia"
+      "dialogue_profile": "lia",
+      "sprite_scale": 1.0,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 94,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 94,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "rain",
       "name": "雷恩・艾許",
       "role": "student",
       "position": [
-        838,
-        676
+        868,
+        605
       ],
       "area": [
-        766,
-        570,
-        982,
-        748
+        760,
+        480,
+        988,
+        665
       ],
       "color": [
         98,
@@ -417,7 +298,7 @@
       ],
       "dialogue": [
         "嗨，我是雷恩，今天還有幾個課題沒弄懂。",
-        "我暫時沒事，正在想下一堂課要準備什麼。"
+        "我正穿過大廳，準備找個地方繼續複習魔法課。"
       ],
       "sprite": "npc_rain_tousled",
       "behavior": "utility",
@@ -425,7 +306,23 @@
       "pose": "roam",
       "facing": "down",
       "dialogue_profile": "rain",
-      "hair_style": "凌亂短髮"
+      "hair_style": "凌亂短髮",
+      "sprite_scale": 0.9787234,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 92,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 92,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "noah",
@@ -448,22 +345,38 @@
       ],
       "dialogue": [
         "我是諾亞，最近對古代咒文很感興趣。",
-        "我還在想那本咒文書可能收在哪個書架。"
+        "我正在找往圖書館的路，想去查一本古老的咒文書。"
       ],
       "sprite": "npc_noah",
       "behavior": "utility",
       "speed": 38.0,
       "pose": "roam",
       "facing": "down",
-      "dialogue_profile": "noah"
+      "dialogue_profile": "noah",
+      "sprite_scale": 0.9787234,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 92,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 92,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
       "id": "mira",
       "name": "米菈・諾爾",
       "role": "student",
       "position": [
-        580,
-        602
+        647,
+        676
       ],
       "pose": "stand",
       "behavior": "stationary",
@@ -475,34 +388,132 @@
         "你好，我是米菈。",
         "我站在大廳這裡複習今天的魔法課，順便讓眼睛休息一下。"
       ],
-      "draw_depth": 623,
-      "render_note": "站在長椅旁，而不是站在椅面上",
+      "render_note": "大廳左側閱讀告示區，避開長椅與主要通道",
       "activity": "review",
       "dialogue_profile": "mira",
-      "hair_style": "湖藍長捲髮"
+      "hair_style": "湖藍長捲髮",
+      "sprite_scale": 0.9787234,
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 92,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "standing_full_body",
+        "target_art_visible_height_px": 92,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      }
     },
     {
-      "id": "sophie",
-      "name": "蘇菲・葛雷",
-      "role": "student",
+      "id": "visitor_faye",
+      "name": "菲雅・洛斯",
+      "role": "visitor",
       "position": [
-        1260,
-        685
+        495,
+        585
       ],
-      "pose": "stand",
-      "behavior": "stationary",
-      "sprite": "npc_sophie_v8",
+      "pose": "sit",
       "facing": "down",
       "face_player": false,
-      "interaction_radius": 110,
+      "behavior": "stationary",
+      "sprite": "npc_visitor_faye",
+      "interaction_radius": 116,
+      "seat_id": "hall_bench_seat_01",
+      "activity": "resting_on_bench",
+      "dialogue_profile": "visitor_faye",
+      "seated_visual_height_px": 70,
       "dialogue": [
-        "我是蘇菲，正在等朋友一起去上課。",
-        "我站在大廳這裡等同學，等人到齊就往教室走。"
+        "你好，我是菲雅，今天來學院參觀。",
+        "我坐在長椅上等朋友從圖書館回來。"
       ],
-      "draw_depth": 757,
-      "render_note": "V8 獨立見習法師（短髮、深藍披風）精靈，不再使用與玩家相似的紫髮法師造型",
-      "activity": "waiting",
-      "dialogue_profile": "sophie"
+      "sprite_scale": 0.74468085,
+      "scale_check_v9846": {
+        "player_visible_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "status": "player_relative_static_visual_review",
+        "no_gameplay_hitbox_change": true
+      },
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -20,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      },
+      "scale_check_v9849": {
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "goal": "Keep head near bench back top, feet toward seat/floor, visibly shorter than 90px standing player. Existing seat and collision remain fixed.",
+        "real_sdl_review_pending": true
+      },
+      "draw_depth": 619
+    },
+    {
+      "id": "visitor_arden",
+      "name": "亞登・莫雷",
+      "role": "visitor",
+      "position": [
+        1162,
+        585
+      ],
+      "pose": "sit",
+      "facing": "down",
+      "face_player": false,
+      "behavior": "stationary",
+      "sprite": "npc_visitor_arden",
+      "interaction_radius": 116,
+      "seat_id": "hall_bench_seat_02",
+      "activity": "resting_on_bench",
+      "dialogue_profile": "visitor_arden",
+      "seated_visual_height_px": 70,
+      "dialogue": [
+        "你好，我是亞登，今天來學院參觀。",
+        "剛才參觀了學院，先坐在長椅休息一會兒。"
+      ],
+      "sprite_scale": 0.74468085,
+      "scale_check_v9846": {
+        "player_visible_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "status": "player_relative_static_visual_review",
+        "no_gameplay_hitbox_change": true
+      },
+      "scale_check_v9847": {
+        "player_real_alpha_height_px": 90,
+        "target_npc_visible_height_px": 84,
+        "reference_npc_visible_height_px": 94,
+        "calibration": "same-world-pixel-height; seated actors remain aligned to authoritative seat anchors",
+        "runtime_sdl_visual_review_required": true,
+        "preserve_original_art_and_identity": true
+      },
+      "sprite_pose_adjust_y_px": -20,
+      "scale_check_v9848": {
+        "player_standing_visible_height_px": 90,
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "notes": "Compare like-for-like body regions; cropped upper bodies are not standing figures.",
+        "not_yet_verified_in_real_game_sdl": true
+      },
+      "scale_check_v9849": {
+        "artwork_form": "seated_full_body",
+        "target_art_visible_height_px": 70,
+        "goal": "Keep head near bench back top, feet toward seat/floor, visibly shorter than 90px standing player. Existing seat and collision remain fixed.",
+        "real_sdl_review_pending": true
+      },
+      "draw_depth": 619
     }
   ],
   "enemies": [],
@@ -551,7 +562,7 @@
   "exploration_points": [],
   "collision_metadata": [
     {
-      "name": "top boundary",
+      "name": "new structural boundary 1",
       "rect": [
         0,
         0,
@@ -561,7 +572,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "left wall",
+      "name": "new structural boundary 2",
       "rect": [
         0,
         120,
@@ -571,7 +582,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "right wall",
+      "name": "new structural boundary 3",
       "rect": [
         1588,
         120,
@@ -581,7 +592,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "bottom left wall",
+      "name": "new structural boundary 4",
       "rect": [
         0,
         851,
@@ -591,7 +602,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "bottom right wall",
+      "name": "new structural boundary 5",
       "rect": [
         950,
         851,
@@ -601,7 +612,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "left stairs outer railing",
+      "name": "new structural boundary 6",
       "rect": [
         181,
         158,
@@ -611,7 +622,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "left stairs inner railing",
+      "name": "new structural boundary 7",
       "rect": [
         324,
         158,
@@ -621,7 +632,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "right stairs inner railing",
+      "name": "new structural boundary 8",
       "rect": [
         1320,
         158,
@@ -631,7 +642,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "right stairs outer railing",
+      "name": "new structural boundary 9",
       "rect": [
         1464,
         158,
@@ -641,231 +652,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "left stair landing wall",
-      "rect": [
-        209,
-        143,
-        116,
-        20
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "right stair landing wall",
-      "rect": [
-        1347,
-        143,
-        117,
-        20
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "大廳後方左書櫃・底座",
-      "rect": [
-        539,
-        236,
-        113,
-        22
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "back left shelf base"
-    },
-    {
-      "name": "大廳後方右書櫃・底座",
-      "rect": [
-        1016,
-        236,
-        105,
-        22
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "back right shelf base"
-    },
-    {
-      "name": "reception counter base",
-      "rect": [
-        665,
-        320,
-        337,
-        56
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "desk planter",
-      "rect": [
-        944,
-        299,
-        42,
-        34
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "left reception crystal plinth",
-      "rect": [
-        565,
-        313,
-        55,
-        39
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "right reception crystal plinth",
-      "rect": [
-        1052,
-        313,
-        54,
-        39
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "rear left plant pot",
-      "rect": [
-        478,
-        271,
-        60,
-        34
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "rear right plant pot",
-      "rect": [
-        1137,
-        271,
-        60,
-        34
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "upper left bench",
-      "rect": [
-        433,
-        578,
-        125,
-        35
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "upper right bench",
-      "rect": [
-        1106,
-        578,
-        125,
-        35
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "lower left bench",
-      "rect": [
-        433,
-        713,
-        125,
-        35
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "lower right bench",
-      "rect": [
-        1105,
-        713,
-        125,
-        35
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "upper left pot",
-      "rect": [
-        365,
-        584,
-        48,
-        32
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "upper right pot",
-      "rect": [
-        1247,
-        584,
-        49,
-        32
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "lower left pot",
-      "rect": [
-        365,
-        718,
-        48,
-        32
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "lower right pot",
-      "rect": [
-        1247,
-        718,
-        49,
-        32
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "left crystal pedestal",
-      "rect": [
-        243,
-        624,
-        64,
-        50
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "right crystal pedestal",
-      "rect": [
-        1352,
-        624,
-        62,
-        50
-      ],
-      "type": "accurate_footprint"
-    },
-    {
-      "name": "大廳左側書櫃・底座",
-      "rect": [
-        83,
-        523,
-        45,
-        19
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "side left shelf"
-    },
-    {
-      "name": "大廳右側書櫃・底座",
-      "rect": [
-        1532,
-        523,
-        42,
-        19
-      ],
-      "type": "segmented_feet_footprint",
-      "source_object": "side right shelf"
-    },
-    {
-      "name": "exit bottom door sill",
+      "name": "new structural boundary 10",
       "rect": [
         747,
         870,
@@ -875,7 +662,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "library stair threshold",
+      "name": "new structural boundary 11",
       "rect": [
         214,
         154,
@@ -885,7 +672,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "classroom stair threshold",
+      "name": "new structural boundary 12",
       "rect": [
         1351,
         154,
@@ -895,7 +682,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "item shop door threshold",
+      "name": "new structural boundary 13",
       "rect": [
         576,
         812,
@@ -905,7 +692,7 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "weapon shop door threshold",
+      "name": "new structural boundary 14",
       "rect": [
         996,
         812,
@@ -915,103 +702,48 @@
       "type": "accurate_footprint"
     },
     {
-      "name": "ground floor flat entrance threshold 1",
+      "name": "new structural boundary 15",
       "rect": [
         240,
         807,
         52,
         32
       ],
-      "type": "door_feet_footprint"
+      "type": "accurate_footprint"
     },
     {
-      "name": "ground floor flat entrance threshold 2",
+      "name": "new structural boundary 16",
       "rect": [
         598,
         807,
         52,
         32
       ],
-      "type": "door_feet_footprint"
+      "type": "accurate_footprint"
     },
     {
-      "name": "ground floor flat entrance threshold 3",
+      "name": "new structural boundary 17",
       "rect": [
         1018,
         807,
         52,
         32
       ],
-      "type": "door_feet_footprint"
+      "type": "accurate_footprint"
     },
     {
-      "name": "ground floor flat entrance threshold 4",
+      "name": "new structural boundary 18",
       "rect": [
         1381,
         807,
         52,
         32
       ],
-      "type": "door_feet_footprint"
+      "type": "accurate_footprint"
     }
   ],
   "collision_calibration_version": "v7_ground_floor_flat_doors",
-  "occluders": [
-    {
-      "image": "assets/maps/foreground/academy_hall_front_00.png",
-      "x": 523,
-      "y": 85,
-      "depth_y": 263
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_01.png",
-      "x": 1004,
-      "y": 85,
-      "depth_y": 263
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_02.png",
-      "x": 656,
-      "y": 220,
-      "depth_y": 379
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_03.png",
-      "x": 429,
-      "y": 518,
-      "depth_y": 618
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_04.png",
-      "x": 1098,
-      "y": 518,
-      "depth_y": 618
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_05.png",
-      "x": 427,
-      "y": 651,
-      "depth_y": 751
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_06.png",
-      "x": 1098,
-      "y": 650,
-      "depth_y": 752
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_07.png",
-      "x": 76,
-      "y": 373,
-      "depth_y": 547
-    },
-    {
-      "image": "assets/maps/foreground/academy_hall_front_08.png",
-      "x": 1515,
-      "y": 373,
-      "depth_y": 547
-    }
-  ],
+  "occluders": [],
   "decals": [
     {
       "image": "assets/maps/foreground/doors/flat_2d_academy_door.png",
@@ -1038,5 +770,575 @@
       "comment": "classroom_portal 一樓 2D 平面門"
     }
   ],
-  "floorplan_note": "圖書館、教室、兩間商店都由中央大廳一樓入口進入；樓梯僅為原場景裝飾。"
+  "floorplan_note": "圖書館、教室、兩間商店都由中央大廳一樓入口進入；樓梯僅為原場景裝飾。",
+  "furniture": [
+    {
+      "id": "hall_reception_counter",
+      "image": "assets/maps/furniture/academy_reception_counter.png",
+      "x": 709,
+      "y": 255,
+      "width": 254,
+      "height": 148,
+      "depth_y": 403,
+      "collision_rects": [
+        [
+          12,
+          114,
+          28,
+          30
+        ],
+        [
+          214,
+          114,
+          28,
+          30
+        ],
+        [
+          109,
+          120,
+          36,
+          24
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_waiting_bench_left",
+      "image": "assets/maps/furniture/academy_bench_variant.png",
+      "x": 190,
+      "y": 510,
+      "width": 219,
+      "height": 111,
+      "depth_y": 616,
+      "collision_rects": [
+        [
+          18,
+          80,
+          32,
+          25
+        ],
+        [
+          169,
+          80,
+          32,
+          25
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_waiting_bench_right",
+      "image": "assets/maps/furniture/academy_bench_variant.png",
+      "x": 1263,
+      "y": 510,
+      "width": 219,
+      "height": 111,
+      "depth_y": 616,
+      "collision_rects": [
+        [
+          18,
+          80,
+          32,
+          25
+        ],
+        [
+          169,
+          80,
+          32,
+          25
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_center_rug",
+      "image": "assets/maps/furniture/academy_rug_rect.png",
+      "x": 738,
+      "y": 545,
+      "width": 195,
+      "height": 129,
+      "depth_y": 674,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
+    },
+    {
+      "id": "hall_plant_left",
+      "image": "assets/maps/furniture/academy_potted_plant.png",
+      "x": 100,
+      "y": 640,
+      "width": 75,
+      "height": 93,
+      "depth_y": 728,
+      "collision_rects": [
+        [
+          24,
+          70,
+          26,
+          15
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_plant_right",
+      "image": "assets/maps/furniture/academy_potted_plant.png",
+      "x": 1497,
+      "y": 640,
+      "width": 75,
+      "height": 93,
+      "depth_y": 728,
+      "collision_rects": [
+        [
+          24,
+          70,
+          26,
+          15
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_display_table_left",
+      "image": "assets/maps/furniture/academy_side_table.png",
+      "x": 420,
+      "y": 650,
+      "width": 103,
+      "height": 90,
+      "depth_y": 735,
+      "collision_rects": [
+        [
+          10,
+          70,
+          18,
+          18
+        ],
+        [
+          75,
+          70,
+          18,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_display_table_right",
+      "image": "assets/maps/furniture/academy_side_table.png",
+      "x": 1149,
+      "y": 650,
+      "width": 103,
+      "height": 90,
+      "depth_y": 735,
+      "collision_rects": [
+        [
+          10,
+          70,
+          18,
+          18
+        ],
+        [
+          75,
+          70,
+          18,
+          18
+        ]
+      ],
+      "group": "furniture",
+      "collision_type": "segmented_footprint",
+      "solid": true
+    },
+    {
+      "id": "hall_book_display_left",
+      "image": "assets/maps/furniture/library_book_stand.png",
+      "x": 435,
+      "y": 610,
+      "width": 88,
+      "height": 82,
+      "depth_y": 692,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
+    },
+    {
+      "id": "hall_book_display_right",
+      "image": "assets/maps/furniture/library_book_stand.png",
+      "x": 1160,
+      "y": 610,
+      "width": 88,
+      "height": 82,
+      "depth_y": 692,
+      "collision_rects": [],
+      "group": "furniture",
+      "collision_type": "decor",
+      "solid": false
+    },
+    {
+      "id": "hall_wall_bookshelf_left",
+      "image": "assets/maps/furniture/hall_wall_bookshelf.png",
+      "x": 526,
+      "y": 66,
+      "width": 148,
+      "height": 157,
+      "depth_y": 217,
+      "collision_rects": [
+        [
+          8,
+          132,
+          129,
+          19
+        ]
+      ],
+      "collision_type": "precise_footprint",
+      "group": "furniture",
+      "solid": true,
+      "render_over_baked_background": true,
+      "art_source": "generated_standalone",
+      "independent_transparent_alpha": true,
+      "fade_when_overlapping": false,
+      "fade_alpha": 128,
+      "fade_category": "tall_solid_object"
+    },
+    {
+      "id": "hall_wall_bookshelf_right",
+      "image": "assets/maps/furniture/hall_wall_bookshelf.png",
+      "x": 1015,
+      "y": 66,
+      "width": 151,
+      "height": 158,
+      "depth_y": 218,
+      "collision_rects": [
+        [
+          8,
+          133,
+          132,
+          19
+        ]
+      ],
+      "collision_type": "precise_footprint",
+      "group": "furniture",
+      "solid": true,
+      "render_over_baked_background": true,
+      "art_source": "generated_standalone",
+      "independent_transparent_alpha": true,
+      "fade_when_overlapping": false,
+      "fade_alpha": 128,
+      "fade_category": "tall_solid_object"
+    },
+    {
+      "id": "hall_placed_bench_1",
+      "x": 432,
+      "y": 522,
+      "width": 140,
+      "height": 96,
+      "image": "assets/maps/furniture/observatory_bench.png",
+      "depth_y": 618,
+      "solid": true,
+      "render_over_baked_background": true,
+      "collision_rects": [
+        [
+          3,
+          62,
+          134,
+          22
+        ],
+        [
+          3,
+          84,
+          11,
+          11
+        ],
+        [
+          126,
+          84,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "hall_placed_bench_2",
+      "x": 432,
+      "y": 662,
+      "width": 140,
+      "height": 96,
+      "image": "assets/maps/furniture/observatory_bench.png",
+      "depth_y": 758,
+      "solid": true,
+      "render_over_baked_background": true,
+      "collision_rects": [
+        [
+          3,
+          62,
+          134,
+          22
+        ],
+        [
+          3,
+          84,
+          11,
+          11
+        ],
+        [
+          126,
+          84,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "hall_placed_bench_3",
+      "x": 1112,
+      "y": 522,
+      "width": 140,
+      "height": 96,
+      "image": "assets/maps/furniture/observatory_bench.png",
+      "depth_y": 618,
+      "solid": true,
+      "render_over_baked_background": true,
+      "collision_rects": [
+        [
+          3,
+          62,
+          134,
+          22
+        ],
+        [
+          3,
+          84,
+          11,
+          11
+        ],
+        [
+          126,
+          84,
+          11,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "hall_placed_bench_4",
+      "x": 1112,
+      "y": 662,
+      "width": 140,
+      "height": 96,
+      "image": "assets/maps/furniture/observatory_bench.png",
+      "depth_y": 758,
+      "solid": true,
+      "render_over_baked_background": true,
+      "collision_rects": [
+        [
+          3,
+          62,
+          134,
+          22
+        ],
+        [
+          3,
+          84,
+          11,
+          11
+        ],
+        [
+          126,
+          84,
+          11,
+          11
+        ]
+      ]
+    }
+  ],
+  "background_baked_furniture": true,
+  "chairs": [
+    {
+      "id": "hall_bench_seat_01",
+      "image": "assets/maps/furniture/academy_bench_variant.png",
+      "x": 455,
+      "y": 515,
+      "width": 80,
+      "height": 90,
+      "facing": "down",
+      "seat_anchor": [
+        495,
+        585
+      ],
+      "occupied_by": "visitor_faye",
+      "virtual_seat": true,
+      "collision_rects": [],
+      "seat_block_rect": [
+        479,
+        585,
+        32,
+        12
+      ],
+      "seated_foot_offset_y": 35,
+      "chair_art_version": "generated_hall_bench"
+    },
+    {
+      "id": "hall_bench_seat_02",
+      "image": "assets/maps/furniture/academy_bench_variant.png",
+      "x": 1122,
+      "y": 515,
+      "width": 80,
+      "height": 90,
+      "facing": "down",
+      "seat_anchor": [
+        1162,
+        585
+      ],
+      "occupied_by": "visitor_arden",
+      "virtual_seat": true,
+      "collision_rects": [],
+      "seat_block_rect": [
+        1146,
+        585,
+        32,
+        12
+      ],
+      "seated_foot_offset_y": 35,
+      "chair_art_version": "generated_hall_bench"
+    }
+  ],
+  "npc_rework_version": "9.8.5",
+  "baked_collision_rects": [
+    [
+      632,
+      306,
+      408,
+      70
+    ],
+    [
+      574,
+      310,
+      55,
+      47
+    ],
+    [
+      1068,
+      310,
+      54,
+      47
+    ],
+    [
+      245,
+      624,
+      60,
+      61
+    ],
+    [
+      1372,
+      624,
+      58,
+      61
+    ],
+    [
+      497,
+      273,
+      34,
+      31
+    ],
+    [
+      1169,
+      273,
+      34,
+      31
+    ],
+    [
+      375,
+      580,
+      34,
+      30
+    ],
+    [
+      1272,
+      580,
+      34,
+      30
+    ],
+    [
+      375,
+      719,
+      34,
+      30
+    ],
+    [
+      1272,
+      719,
+      34,
+      30
+    ],
+    [
+      76,
+      515,
+      55,
+      36
+    ],
+    [
+      1544,
+      515,
+      44,
+      36
+    ]
+  ],
+  "collision_source": "painted_world_plus_structural_colliders_v986",
+  "visual_review_version": "V9.8.6",
+  "collision_art_contract": "V987_PHYSICAL_FOOTPRINT_WITH_INDEPENDENT_ALPHA_ARCHITECTURE",
+  "independent_upper_occlusion_v9821": true,
+  "collision_collision_art_scope": "independent_furniture_and_npcs; baked_background_visuals_cannot_fade_individually",
+  "precise_surface_footprints_v9822": false,
+  "architecture_boundary_audit": {
+    "version": "V9833_ARCHITECTURE_WALL_EXIT_BOUNDARY",
+    "scope": "all 7 maps reviewed; corrected rear structural walls and entrance columns where visibly grounded",
+    "new_wall_colliders": [],
+    "notes": "Existing doors and approach regions preserved; forest naturally bounded by movement; no arbitrary border filler."
+  },
+  "hall_seated_bench_alignment_v9840": {
+    "bench_reference": "Original academy_hall.png baked bench (not cut into asset)",
+    "seat_anchors": {
+      "visitor_faye": [
+        495,
+        585
+      ],
+      "visitor_arden": [
+        1162,
+        585
+      ]
+    },
+    "seated_sprite_height_world_pixels": 94,
+    "baseline_foot_world_y": 595,
+    "corrected_foot_world_y": 620,
+    "calibration": "Bench seat around y560-595; sprite feet should reach below front edge. NPC sprite independent of bench and remains interactable.",
+    "unchanged": "All NPC anchors, collision rectangles, furniture positions, exit data and other six maps"
+  },
+  "central_tall_occlusion_policy_v9841": {
+    "version": "V9.8.41",
+    "rule": "central tall furniture uses separate base collisions + upper fade; wall-adjacent tall fixtures use exact base collisions only",
+    "edge_tall_fade_disabled": [
+      "hall_wall_bookshelf_left",
+      "hall_wall_bookshelf_right"
+    ],
+    "collision_unchanged": true
+  },
+  "npc_scale_pose_review_v9846": {
+    "reference_player_visible_standing_h": 90,
+    "range": "specific approved identity-matching sprites only",
+    "qa": "PIL project-source render, not Pygame live screenshot",
+    "classroom_purple_back_rejected": "not substituted for green-haired Cora; preserves character identity"
+  }
 }

@@ -1,0 +1,178 @@
+{
+  "mana_slime": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "mana_slime_move_4dir_6.png",
+    "attack": "mana_slime_attack_4dir_6.png",
+    "original_source": "original_source/魔法史萊姆八向攻擊動畫圖集.png",
+    "foot_anchor": [
+      48,
+      69
+    ],
+    "walk_stride_px": 10,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "training_doll": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "training_doll_move_4dir_6.png",
+    "attack": "training_doll_attack_4dir_6.png",
+    "original_source": "original_source/魔法訓練人偶動作精靈表.png",
+    "foot_anchor": [
+      48,
+      69
+    ],
+    "walk_stride_px": 10,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "runaway_grimoire": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "runaway_grimoire_move_4dir_6.png",
+    "attack": "runaway_grimoire_attack_4dir_6.png",
+    "original_source": "original_source/失控魔法書八向攻擊精靈圖.png",
+    "foot_anchor": [
+      48,
+      69
+    ],
+    "walk_stride_px": 10,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "rune_wisp": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "rune_wisp_move_4dir_6.png",
+    "attack": "rune_wisp_attack_4dir_6.png",
+    "original_source": "original_source/符文魔靈魔法攻擊精靈圖表.png",
+    "foot_anchor": [
+      48,
+      69
+    ],
+    "walk_stride_px": 10,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "stone_sentinel": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "stone_sentinel_move_4dir_6.png",
+    "attack": "stone_sentinel_attack_4dir_6.png",
+    "original_source": "original_source/遺跡石像守衛像素動畫圖集.png",
+    "foot_anchor": [
+      64,
+      92
+    ],
+    "walk_stride_px": 15,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "shadow_arcanist": {
+    "cell": [
+      96,
+      96
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "shadow_arcanist_move_4dir_6.png",
+    "attack": "shadow_arcanist_attack_4dir_6.png",
+    "original_source": "original_source/幽影術士八向攻擊動畫精靈圖.png",
+    "foot_anchor": [
+      48,
+      69
+    ],
+    "walk_stride_px": 10,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "crystal_hound": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "crystal_hound_move_4dir_6.png",
+    "attack": "crystal_hound_attack_4dir_6.png",
+    "original_source": "original_source/魔晶獵犬八向攻擊動畫圖集.png",
+    "foot_anchor": [
+      64,
+      92
+    ],
+    "walk_stride_px": 15,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  },
+  "ancient_construct": {
+    "cell": [
+      128,
+      128
+    ],
+    "frames": 6,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "move": "ancient_construct_move_4dir_6.png",
+    "attack": "ancient_construct_attack_4dir_6.png",
+    "original_source": "original_source/遠古奧術構裝體攻擊動畫圖集.png",
+    "foot_anchor": [
+      64,
+      92
+    ],
+    "walk_stride_px": 15,
+    "status": "repacked_from_original_8row_art_technical_QA_pending_game_scene"
+  }
+}

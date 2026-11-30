@@ -1,0 +1,31 @@
+{
+  "release": "V9.8.58",
+  "feature": "functional passive skill tree, class-specific branches + persisted skill points",
+  "preserved_maps": "all six maps and existing collision grids byte-identical to V9.8.57",
+  "preserved_npcs": "all NPC images and original Erin sprite byte-identical to V9.8.57",
+  "tests": {
+    "new_skill_tree_unittest": 8,
+    "shop_regression_unittest": 5,
+    "original_menu_static": 1,
+    "shop_dialogue_and_transaction_headless": 1
+  },
+  "real_sdl_capture": "NOT RUN -- Pygame unavailable in this environment",
+  "real_sdl_capture_script": "tools/capture_v9858_skill_tree_real_sdl.py",
+  "colab": "Magic_Academy_RPG_V9_8_58_Colab_Real_Game_Skill_Tree_Review.ipynb",
+  "modified_files": [
+    "data/skills/skill_tree.json",
+    "systems/skill_tree.py",
+    "systems/character_progression.py",
+    "systems/player_class_manager.py",
+    "ui/skill_tree_panel.py",
+    "ui/player_menu.py",
+    "scenes/game_scene.py",
+    "data/release_manifest.json",
+    "project_config.json",
+    "tests/test_v9858_skill_tree.py",
+    "tools/capture_v9858_skill_tree_real_sdl.py",
+    "V9_8_58_SKILL_TREE_STAGE.md",
+    "README.md",
+    "Magic_Academy_RPG_V9_8_58_Colab_Real_Game_Skill_Tree_Review.ipynb"
+  ]
+}

@@ -14,7 +14,9 @@
       "hp": 30
     },
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 30,
+    "sell_price": 10
   },
   "mp_potion_small": {
     "name": "初級魔力藥水",
@@ -31,12 +33,15 @@
       "mp": 30
     },
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 40,
+    "sell_price": 15
   },
   "apprentice_staff": {
     "name": "見習法杖",
     "type": "weapon",
     "slot": "weapon",
+    "required_level": 1,
     "description": "魔法學院見習生使用的基礎法杖。",
     "bonuses": {
       "attack": 3,
@@ -47,12 +52,15 @@
     "icon": "assets/items/weapons/apprentice_staff.png",
     "max_stack": 1,
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 120,
+    "sell_price": 50
   },
   "magic_blade": {
     "name": "初級魔法劍",
     "type": "weapon",
     "slot": "weapon",
+    "required_level": 1,
     "description": "能將魔力附著於劍刃的武器。",
     "bonuses": {
       "attack": 6
@@ -62,12 +70,15 @@
     "icon": "assets/items/weapons/magic_blade.png",
     "max_stack": 1,
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 180,
+    "sell_price": 75
   },
   "apprentice_robe": {
     "name": "見習法袍",
     "type": "armor",
     "slot": "armor",
+    "required_level": 1,
     "description": "魔法學院的基本制服。",
     "bonuses": {
       "defense": 3
@@ -77,7 +88,9 @@
     "icon": "assets/items/armor/apprentice_robe.png",
     "max_stack": 1,
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 100,
+    "sell_price": 40
   },
   "mana_crystal": {
     "name": "魔力結晶",
@@ -88,12 +101,32 @@
     "price": 15,
     "icon": "assets/items/materials/mana_crystal.png",
     "advanced_bonuses": {},
-    "hidden_bonuses": {}
+    "hidden_bonuses": {},
+    "buy_price": 35,
+    "sell_price": 8
+  },
+  "lanternkeeper_boots": {
+    "name": "守燈旅靴",
+    "type": "equipment",
+    "slot": "shoes",
+    "required_level": 1,
+    "description": "移速 +8%、魔防 +8。循燈：戰鬥期間技能施放速度 +22%。",
+    "bonuses": {
+      "movement_bonus_pct": 8,
+      "magic_defense": 8,
+      "lantern_stride": 1
+    },
+    "price": 0,
+    "icon": "assets/items/equipment/lanternkeeper_boots.png",
+    "stackable": false,
+    "max_stack": 1,
+    "sell_price": 0
   },
   "academy_boots": {
     "name": "學院旅行靴",
     "type": "equipment",
     "slot": "shoes",
+    "required_level": 1,
     "description": "輕便的魔法旅行靴。",
     "bonuses": {
       "defense": 2,
@@ -102,12 +135,15 @@
     "price": 85,
     "icon": "assets/items/equipment/academy_boots.png",
     "stackable": false,
-    "max_stack": 1
+    "max_stack": 1,
+    "buy_price": 85,
+    "sell_price": 42
   },
   "mana_ring": {
     "name": "魔力戒指",
     "type": "equipment",
     "slot": "ring",
+    "required_level": 3,
     "description": "提高施法能力的戒指。",
     "bonuses": {
       "magic": 4,
@@ -116,20 +152,168 @@
     "price": 125,
     "icon": "assets/items/equipment/mana_ring.png",
     "stackable": false,
-    "max_stack": 1
+    "max_stack": 1,
+    "buy_price": 125,
+    "sell_price": 62
   },
-  "academy_medal": {
-    "name": "學院勳章",
+  "lantern_seeker_medal": {
+    "name": "尋燈人勳章",
     "type": "equipment",
     "slot": "medal",
-    "description": "魔法學院頒發的勳章。",
+    "required_level": 1,
+    "description": "完成《最後一盞燈》後獲得。魔防 +6、最大 MP +15。",
+    "bonuses": {
+      "magic_defense": 6,
+      "max_mp": 15
+    },
+    "price": 0,
+    "icon": "assets/enemies/lantern_wolf/lantern.png",
+    "stackable": false,
+    "max_stack": 1,
+    "sell_price": 0
+  },
+  "hunter_medal": {
+    "name": "獵人勳章",
+    "type": "equipment",
+    "slot": "medal",
+    "required_level": 1,
+    "description": "累計擊敗 99 隻一般或菁英怪物。裝備後物攻與魔攻各 +3。",
+    "bonuses": {
+      "physical_attack": 3,
+      "magic_attack": 3
+    },
+    "price": 0,
+    "icon": "assets/items/equipment/academy_medal.png",
+    "stackable": false,
+    "max_stack": 1,
+    "sell_price": 0
+  },
+  "challenger_medal": {
+    "name": "挑戰者勳章",
+    "type": "equipment",
+    "slot": "medal",
+    "required_level": 1,
+    "description": "累計擊敗三隻比自己高至少 10 級的菁英怪物。",
+    "bonuses": {
+      "physical_defense": 4,
+      "magic_defense": 4,
+      "max_hp": 25
+    },
+    "price": 0,
+    "icon": "assets/items/equipment/academy_medal.png",
+    "stackable": false,
+    "max_stack": 1,
+    "sell_price": 0
+  },
+  "academy_medal": {
+    "name": "初級勳章",
+    "type": "equipment",
+    "slot": "medal",
+    "required_level": 1,
+    "description": "完成新手任務後由魔法學院頒發。",
     "bonuses": {
       "defense": 2,
       "max_hp": 15
     },
-    "price": 145,
+    "price": 0,
     "icon": "assets/items/equipment/academy_medal.png",
     "stackable": false,
-    "max_stack": 1
+    "max_stack": 1,
+    "sell_price": 0
+  },
+  "dusk_charm": {
+    "name": "薄暮護符",
+    "type": "consumable",
+    "description": "獲得最大 HP 12% 的護盾，持續 4 秒。",
+    "price": 40,
+    "stackable": true,
+    "max_stack": 99,
+    "icon": "assets/items/consumables/dusk_charm.png",
+    "field_effect": true,
+    "buy_price": 40,
+    "sell_price": 20
+  },
+  "frost_vial": {
+    "name": "霜縛瓶",
+    "type": "consumable",
+    "description": "朝游標投擲，範圍內普通及精英敵人減速 35%，持續 3 秒。",
+    "price": 45,
+    "stackable": true,
+    "max_stack": 99,
+    "icon": "assets/items/consumables/frost_vial.png",
+    "field_effect": true,
+    "buy_price": 45,
+    "sell_price": 22
+  },
+  "mana_sand": {
+    "name": "回魔晶砂",
+    "type": "consumable",
+    "description": "每秒回復 5 MP，持續 3 秒。",
+    "price": 25,
+    "stackable": true,
+    "max_stack": 99,
+    "icon": "assets/items/consumables/mana_sand.png",
+    "field_effect": true,
+    "buy_price": 25,
+    "sell_price": 12
+  },
+  "glimmer_powder": {
+    "name": "微光粉",
+    "type": "consumable",
+    "description": "讓附近可調查的線索發光 20 秒。",
+    "price": 15,
+    "stackable": true,
+    "max_stack": 99,
+    "icon": "assets/items/consumables/glimmer_powder.png",
+    "field_effect": true,
+    "buy_price": 15,
+    "sell_price": 7
+  },
+  "arc_dual_weapon": {
+    "name": "弧光雙形武器",
+    "type": "weapon",
+    "slot": "weapon",
+    "required_level": 5,
+    "description": "均衡法師使用的雙形武器。",
+    "bonuses": {
+      "attack": 4,
+      "magic": 4
+    },
+    "stackable": false,
+    "price": 150,
+    "max_stack": 1,
+    "icon": "assets/items/weapons/arc_dual_weapon.png",
+    "allowed_classes": [
+      "balanced_mage"
+    ],
+    "sell_price": 75
+  },
+  "guardian_armor": {
+    "name": "守門人鎧甲",
+    "type": "armor",
+    "slot": "armor",
+    "required_level": 5,
+    "description": "遺跡守門人的鎧甲，提升雙防與最大生命。",
+    "bonuses": {
+      "physical_defense": 8,
+      "magic_defense": 8,
+      "max_hp": 20
+    },
+    "stackable": false,
+    "max_stack": 1,
+    "price": 0,
+    "icon": "assets/items/armor/guardian_armor.png",
+    "sell_price": 0
+  },
+  "guardian_skill_book": {
+    "name": "守門人技能書",
+    "type": "consumable",
+    "description": "30 級可使用，學習目前職業的守門人技能（G）。",
+    "skill_book": true,
+    "stackable": false,
+    "max_stack": 1,
+    "price": 0,
+    "icon": "assets/items/consumables/guardian_skill_book.png",
+    "sell_price": 0
   }
 }

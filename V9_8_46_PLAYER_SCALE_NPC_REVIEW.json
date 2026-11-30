@@ -1,0 +1,34 @@
+{
+  "stage": "V9.8.46 ratio / position review (not final art signoff)",
+  "player_reference": {
+    "world_draw_canvas": [
+      96,
+      96
+    ],
+    "visible_standing_height_approx": 90,
+    "feet_hitbox": [
+      24,
+      18
+    ]
+  },
+  "accepted_for_review": {
+    "library_selena_reading": 84,
+    "library_nina_reading": 85,
+    "hall_visitor_faye_bench": 84,
+    "hall_visitor_arden_bench": 84,
+    "shop_erin_counter_including_hat": 108
+  },
+  "not_installed": {
+    "academy_classroom_purple_back": "Mismatch with seated green-haired Cora; do not use for her. Original classroom seating remains."
+  },
+  "limitations": [
+    "Python+Pillow asset composition only; not a Pygame runtime screenshot",
+    "Rebuilt furniture scale, old cropped assets and Chinese fonts still require separate validation",
+    "No item descriptions / dialogue JSON changed"
+  ],
+  "untouched_maps": [
+    "academy_entrance",
+    "academy_classroom",
+    "weapon_shop"
+  ]
+}

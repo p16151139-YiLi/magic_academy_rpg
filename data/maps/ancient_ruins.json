@@ -1,0 +1,134 @@
+{
+  "id": "ancient_ruins",
+  "name": "古代遺跡外庭",
+  "width": 1672,
+  "height": 941,
+  "tile_size": 32,
+  "background": "assets/maps/backgrounds/ancient_ruins.png",
+  "chapter": "第二章：古代遺跡・魔物 Lv.2",
+  "spawn_points": {
+    "default": [
+      835,
+      805
+    ],
+    "from_vault": [
+      836,
+      795
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_meadow",
+      "rect": [
+        730,
+        890,
+        216,
+        51
+      ],
+      "approach_rect": [
+        727,
+        825,
+        222,
+        105
+      ],
+      "target": "runestone_meadow",
+      "target_spawn": "from_ruins"
+    },
+    {
+      "id": "gatekeeper_vault_path",
+      "rect": [
+        751,
+        35,
+        174,
+        80
+      ],
+      "approach_rect": [
+        730,
+        114,
+        212,
+        104
+      ],
+      "target": "gatekeeper_vault",
+      "target_spawn": "default",
+      "unlock_condition": "ancient_ruins_cleared",
+      "locked_message": "先清理外庭的魔力史萊姆和訓練傀儡。"
+    }
+  ],
+  "collision_rects": [
+    [
+      0,
+      0,
+      1672,
+      113
+    ],
+    [
+      0,
+      113,
+      64,
+      742
+    ],
+    [
+      1608,
+      113,
+      64,
+      742
+    ],
+    [
+      0,
+      855,
+      726,
+      86
+    ],
+    [
+      950,
+      855,
+      722,
+      86
+    ]
+  ],
+  "objects": [],
+  "npcs": [],
+  "enemies": [
+    {
+      "type": "mana_slime",
+      "position": [
+        610,
+        630
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        1100,
+        620
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        405,
+        360
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        1300,
+        344
+      ],
+      "level": 2
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        835,
+        245
+      ],
+      "level": 2
+    }
+  ],
+  "defeat_exit": "to_meadow"
+}

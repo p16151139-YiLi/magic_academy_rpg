@@ -1,6 +1,13 @@
 import pygame
 import json
 import asyncio
+import sys
+
+launch_check = None
+if getattr(sys, 'frozen', False) and sys.argv[1:2] == ['--verify-launch']:
+    from systems.launch_verification import LaunchVerification
+
+    launch_check = LaunchVerification(sys.argv[2] if len(sys.argv) > 2 else None)
 
 from settings import *
 
@@ -10,8 +17,11 @@ from scenes.settings_scene import SettingsScene
 from scenes.class_selection_scene import ClassSelectionScene
 from scenes.credits_scene import CreditsScene
 from scenes.game_scene import GameScene
+from scenes.save_slot_scene import SaveSlotScene
 
 from systems.audio_manager import AudioManager
+from systems.world_checkpoint import read_checkpoint
+from ui.font_support import load_cjk_font
 
 
 # =========================================
@@ -36,8 +46,7 @@ clock = pygame.time.Clock()
 # =========================================
 
 def load_font(size):
-    font_path = FONT_PATH if FONT_PATH.is_file() else None
-    return pygame.font.Font(str(font_path) if font_path else None, size)
+    return load_cjk_font(size)
 
 
 font_small = load_font(20)
@@ -232,6 +241,7 @@ ctx.sfx_volume = sfx_volume
 ctx.fullscreen = fullscreen
 
 ctx.audio = audio
+audio.play_music(BASE_DIR / "assets/audio/bgm/academy_loop.wav")
 
 
 # =========================================
@@ -293,10 +303,10 @@ ctx.fullscreen = False
 scene_manager = SceneManager()
 
 scene_manager.register("title", TitleScene(ctx))
+scene_manager.register("save_slots", SaveSlotScene(ctx))
 scene_manager.register("settings", SettingsScene(ctx))
 scene_manager.register("class_selection", ClassSelectionScene(ctx))
 scene_manager.register("credits", CreditsScene(ctx))
-scene_manager.register("game", GameScene(ctx))
 
 scene_manager.switch("title")
 
@@ -306,8 +316,8 @@ scene_manager.switch("title")
 # =========================================
 
 async def main():
-
     running = True
+    location_elapsed = 0.0
 
     while running:
 
@@ -329,21 +339,31 @@ async def main():
 
             elif result is not None:
 
-                if result == "game":
+                if result in ("new_slots", "load_slots"):
+                    scene_manager.scenes["save_slots"].show(creating=result == "new_slots")
+                    result = "save_slots"
+                if result in ("game", "continue"):
+                    checkpoint = read_checkpoint() if result == "continue" else None
+                    if result == "continue":
+                        from systems.character_progression import CharacterProgression
 
-                    # 職業確認後重新建立遊戲場景
-                    # 讓 PlayerWorldBridge 讀取最新職業
-                    new_game_scene = GameScene(ctx)
-
-                    scene_manager.register(
-                        "game",
-                        new_game_scene
-                    )
-
-                    print(
-                        "遊戲場景重新建立完成：",
-                        ctx.selected_class_id
-                    )
+                        player = CharacterProgression().data
+                        class_id = player['class_id']
+                        index = next((i for i, info in enumerate(ctx.classes)
+                                      if info['id'] == class_id), None)
+                        if index is None:
+                            continue
+                        ctx.selected_class_id = class_id
+                        ctx.selected_class = index
+                        ctx.selected_character_class = ctx.classes[index]
+                        if checkpoint and checkpoint['class_id'] != class_id:
+                            checkpoint = None
+                    scene_manager.register("game", GameScene(ctx, checkpoint=checkpoint))
+                    result = "game"
+                    location_elapsed = 0.0
+                elif scene_manager.current_scene_name == "game" and result == "title":
+                    scene_manager.current_scene.save_location()
+                    audio.play_music(BASE_DIR / "assets/audio/bgm/academy_loop.wav")
 
                 scene_manager.switch(result)
 
@@ -351,6 +371,11 @@ async def main():
             break
 
         scene_manager.update(dt)
+        if scene_manager.current_scene_name == "game":
+            location_elapsed += dt
+            if location_elapsed >= 10.0:
+                scene_manager.current_scene.save_location()
+                location_elapsed = 0.0
 
         # 確保場景使用最新的畫面物件
         ctx.screen = screen
@@ -358,11 +383,17 @@ async def main():
         scene_manager.draw()
 
         pygame.display.flip()
+        if launch_check:
+            launch_check.after_frame(scene_manager, screen)
 
         # 讓出瀏覽器執行權
         await asyncio.sleep(1.0 / FPS)
 
+    if scene_manager.current_scene_name == "game":
+        scene_manager.current_scene.save_location()
     save_settings()
+    if launch_check:
+        launch_check.finish()
     pygame.quit()
 
 

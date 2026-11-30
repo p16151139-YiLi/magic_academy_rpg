@@ -1,0 +1,27 @@
+{
+  "release": "V9.8.56",
+  "source_release": "V9.8.55",
+  "modified_files": [
+    "assets/maps/backgrounds/item_shop_v9856_scaled_furniture_no_npc.png",
+    "data/maps/item_shop.json",
+    "data/collision_grids/item_shop.json",
+    "data/release_manifest.json",
+    "project_config.json",
+    "tests/test_v9856_shop_scale_independent.py",
+    "tests/test_shopkeeper_v9838_contract.py",
+    "tools/capture_v9856_shop_real_sdl.py",
+    "V9_8_56_SHOP_SCALE_AND_INTERACTION_FIX.md",
+    "V9_8_56_RUNTIME_SCREENSHOT_INSTRUCTIONS.md",
+    "Magic_Academy_RPG_V9_8_56_Real_Game_SDL_Capture_Colab.ipynb"
+  ],
+  "unchanged_five_map_json_sha256": {
+    "academy_entrance": "68f85f822baacbd6a76676f8ba50516054e9227e8cba4d498f0766dcbdedf3d3",
+    "academy_hall": "6e8c28a96908c06e9a10f3c767c628970b13d955fe20a04335daf795872563cc",
+    "academy_library": "01bc22fa86e533d018e1ebe3a0fb7de9df71fc0d83d4117d1fc5f0223278d10a",
+    "academy_classroom": "14967eb3f1eaa0dc73a791746b49437ebc009039cceb4469ba2a7f62e199a36b",
+    "weapon_shop": "72f718a8fcd9a85e3d8b6825139f7d47f1adf3898cea12024ce17f3701a7f608"
+  },
+  "visual_check_method": "actual Pygame GameScene.draw() required; NOT performed in current environment",
+  "static_tests": "5 unittest and headless NPCShopSystem interaction passed",
+  "background_source": "pre-generated complete NPC-free image; no NPC or furniture cropped from composed map"
+}

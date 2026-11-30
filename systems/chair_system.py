@@ -59,13 +59,14 @@ class ChairSystem:
             # the lower body.  Coordinates are measured on the 82x88 PNG.
             # This preserves the head, shoulders, arms and book-facing torso
             # while naturally hiding the knees/boots behind the chair.
-            regions = (
-                pygame.Rect(13, 48, 57, 10),   # lower front rail of backrest
-                pygame.Rect(13, 58, 14, 30),   # left front leg
-                pygame.Rect(55, 58, 15, 30),   # right front leg
-            )
-            for region in regions:
-                occlusion.blit(picture, region.topleft, region)
+            sx=picture.get_width()/82.0
+            sy=picture.get_height()/88.0
+            regions = ((13, 48, 57, 10), (13, 58, 14, 30), (55, 58, 15, 30))
+            for xx,yy,ww,hh in regions:
+                region=pygame.Rect(round(xx*sx),round(yy*sy),max(1,round(ww*sx)),max(1,round(hh*sy)))
+                region=region.clip(picture.get_rect())
+                if region.w and region.h:
+                    occlusion.blit(picture,region.topleft,region)
             self.backrest_cache[key] = occlusion
         return self.backrest_cache[key]
 

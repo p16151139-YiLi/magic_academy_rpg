@@ -1,0 +1,13 @@
+{
+  "normalised_actor_sheets": 7,
+  "actor_frames": 168,
+  "independent_effects": 8,
+  "effect_frames": 64,
+  "origin_frame_edge_risk_flags": 37,
+  "runtime_and_asset_unittests": 27,
+  "passing": 27,
+  "game_scene_visual_validation": false,
+  "phase2_transformed_actor_visual_complete": false,
+  "core_open_mechanical_animation_visual_complete": false,
+  "qa_result": "Technical animation & independent-effect groundwork only; NOT full final visual QA."
+}

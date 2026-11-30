@@ -1,0 +1,120 @@
+{
+  "id": "trial_tower",
+  "name": "封存觀測塔",
+  "width": 1672,
+  "height": 941,
+  "tile_size": 32,
+  "background": "assets/maps/backgrounds/trial_tower.png",
+  "chapter": "學院探索・失落的星圖・魔物 Lv.5",
+  "spawn_points": {
+    "default": [
+      836,
+      764
+    ],
+    "from_observatory": [
+      836,
+      350
+    ]
+  },
+  "exits": [
+    {
+      "id": "to_hall",
+      "rect": [
+        650,
+        882,
+        372,
+        59
+      ],
+      "approach_rect": [
+        690,
+        822,
+        292,
+        105
+      ],
+      "target": "academy_hall",
+      "target_spawn": "from_trial"
+    },
+    {
+      "id": "to_trial_observatory",
+      "rect": [
+        773,
+        190,
+        126,
+        92
+      ],
+      "target": "trial_observatory",
+      "target_spawn": "default"
+    }
+  ],
+  "collision_rects": [
+    [
+      0,
+      0,
+      1672,
+      123
+    ],
+    [
+      0,
+      123,
+      59,
+      716
+    ],
+    [
+      1613,
+      123,
+      59,
+      716
+    ],
+    [
+      0,
+      839,
+      644,
+      102
+    ],
+    [
+      1028,
+      839,
+      644,
+      102
+    ]
+  ],
+  "objects": [],
+  "npcs": [],
+  "enemies": [
+    {
+      "type": "training_doll",
+      "position": [
+        420,
+        395
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1235,
+        390
+      ],
+      "level": 5
+    }
+  ],
+  "decals": [
+    {
+      "image": "assets/maps/portals/observatory_gate.png",
+      "x": 781,
+      "y": 152
+    }
+  ],
+  "story_points": [
+    {
+      "position": [
+        836,
+        520
+      ],
+      "label": "觀測筆記",
+      "text": "筆記寫著：古代法師用星圖校準守門人。塔北的傳送門通往原本的觀測室。",
+      "flag": "star_tower_record"
+    }
+  ],
+  "defeat_exit": "to_hall"
+}

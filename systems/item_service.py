@@ -1,5 +1,5 @@
 
-import json
+import copy
 from pathlib import Path
 
 from systems.inventory_manager import InventoryManager
@@ -76,34 +76,72 @@ class ItemService:
             write_json(self.player_path, player)
         return int(player.get('gold', 0))
 
-    def buy_item(self, item_id, price):
+    def buy_price(self, item_id):
+        price = self.inventory.database.get(item_id, {}).get('buy_price')
+        return price if type(price) is int and price > 0 else None
+
+    def buy_item(self, item_id, price=None, *, amount=1):
         """All-or-nothing purchase; respects inventory capacity and real wallet."""
-        price = int(price)
+        listed_price = self.buy_price(item_id)
+        if listed_price is None or (price is not None and price != listed_price):
+            return {'success': False, 'message': '此物品未上架或價格已變更'}
+        price = listed_price
+        if type(amount) is not int or not 1 <= amount <= 99:
+            return {'success': False, 'message': '交易數量不正確'}
         self.inventory.reload()
         player = self.get_player()
         gold = int(player.get('gold', 0))
-        if item_id not in self.inventory.database or price < 0:
-            return {'success': False, 'message': '商品資料錯誤'}
-        if gold < price:
+        total = price * amount
+        if gold < total:
             return {'success': False, 'message': '金幣不足'}
-        if not self.inventory.can_add_item(item_id, 1):
-            return {'success': False, 'message': '背包已滿'}
-        import copy
         before = copy.deepcopy(self.inventory.data)
         after = copy.deepcopy(before)
-        if not self.inventory._add_to(after, item_id, 1):
+        if not self.inventory._add_to(after, item_id, amount):
             return {'success': False, 'message': '背包已滿'}
         updated = copy.deepcopy(player)
-        updated['gold'] = gold - price
+        updated['gold'] = gold - total
+        if not self._save_trade(before, after, updated):
+            return {'success': False, 'message': '儲存失敗，未完成購買'}
+        return {'success': True, 'message': f'已購買 {self.inventory.database[item_id]["name"]} ×{amount}，花費 {total} 金幣',
+                'gold': updated['gold'], 'count': self.inventory.get_item_count(item_id)}
+
+    def sell_price(self, item_id):
+        info = self.inventory.get_item_info(item_id)
+        price = info.get('sell_price', 0)
+        return price if type(price) is int and price > 0 else 0
+
+    def sell_item(self, item_id, *, amount=1):
+        if type(amount) is not int or not 1 <= amount <= 99:
+            return {'success': False, 'message': '交易數量不正確'}
+        self.inventory.reload()
+        price = self.sell_price(item_id)
+        if not price:
+            return {'success': False, 'message': '這項物品無法出售'}
+        name = self.inventory.get_item_info(item_id)['name']
+        before = self.inventory.data
+        after = copy.deepcopy(before)
+        if not self.inventory._remove_from(after, item_id, amount):
+            return {'success': False, 'message': '背包中沒有此物品'}
+        if (not any(entry['item_id'] == item_id for entry in after['items'])
+                and item_id not in after['equipment'].values()):
+            after.get('weapon_rolls', {}).pop(item_id, None)
+        total = price * amount
+        updated = self.get_player()
+        updated['gold'] = int(updated.get('gold', 0)) + total
+        if not self._save_trade(before, after, updated):
+            return {'success': False, 'message': '儲存失敗，未完成出售'}
+        return {'success': True, 'message': f'已出售 {name} ×{amount}，獲得 {total} 金幣',
+                'gold': updated['gold'], 'count': self.inventory.get_item_count(item_id)}
+
+    def _save_trade(self, before, after, player):
         try:
             self.inventory._write_json(self.inventory.save_path, after)
             try:
-                write_json(self.player_path, updated)
+                write_json(self.player_path, player)
             except Exception:
                 self.inventory._write_json(self.inventory.save_path, before)
                 raise
-        except Exception as exc:
-            return {'success': False, 'message': '儲存失敗，未完成購買'}
+        except Exception:
+            return False
         self.inventory.data = after
-        return {'success': True, 'message': '購買成功：' + self.inventory.database[item_id]['name'],
-                'gold': updated['gold'], 'count': self.inventory.get_item_count(item_id)}
+        return True

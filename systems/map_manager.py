@@ -35,6 +35,14 @@ class MapManager:
 
         self.validate_map(data, map_id)
 
+        # V9.8.49: persistent removal of the standing NPC at the hall's
+        # lower-right bench. If an older map JSON is merged into this build,
+        # do not revive a removed actor or preload/draw its sprite.
+        retired = {"academy_hall": frozenset({"sophie"})}
+        if map_id in retired:
+            data["npcs"] = [npc for npc in data["npcs"]
+                            if npc.get("id") not in retired[map_id]]
+
         self.current_map = data
         self.current_map_id = map_id
 
@@ -107,7 +115,29 @@ class MapManager:
         if self.current_map is None:
             return []
         from systems.furniture_geometry import map_furniture_world_rects
-        return list(self.current_map["collision_rects"]) + map_furniture_world_rects(self.current_map)
+        # Painted original maps and modular maps have different collision sources.
+        # Furniture from a modular map supplies its own segmented footprint.
+        # Painted backgrounds already contain furniture; reusing the old modular
+        # furniture metadata caused invisible walls at unrelated coordinates.
+        if self.current_map.get('background_baked_furniture', False):
+            from systems.collision_grid import validated_baked_colliders
+            from systems.furniture_geometry import baked_standalone_world_rects
+            furniture = validated_baked_colliders(self.current_map) + baked_standalone_world_rects(self.current_map)
+        else:
+            furniture = map_furniture_world_rects(self.current_map)
+        return list(self.current_map["collision_rects"]) + furniture
+
+    def get_collision_grid(self):
+        """Movement-footprint audit grid, aligned with exact gameplay rectangles.
+
+        Movement continues to use sub-tile rectangles, so a grid cell can never
+        introduce a larger invisible wall around a chair leg or shelf.
+        """
+        if self.current_map is None:
+            raise RuntimeError("尚未載入地圖")
+        from systems.collision_grid import load_grid
+        path=self.root/'data/collision_grids'/f'{self.current_map_id}.json'
+        return load_grid(self.current_map,path)
 
     def get_objects(self):
         if self.current_map is None:

@@ -1,0 +1,27 @@
+{
+  "source_version": "V9.8.86",
+  "new_version": "V9.8.87",
+  "baseline_files_preserved": 734,
+  "changed_or_new": [
+    "Magic_Academy_RPG_V9_8_87_Colab_Real_GameScene_Burst_Review.ipynb",
+    "V9_8_87_BURST_INTEGRATION_AND_QA.md",
+    "assets/effects/skills/balanced_mage/burst_charge_4dir_12.png",
+    "docs/burst_v9887/V9_8_87_Burst_4Dir_650px_Asset_Composition_QA.png",
+    "systems/balanced_skill_art.py",
+    "systems/combat_skills.py",
+    "systems/player_entity.py",
+    "tests/test_v9887_burst_range_and_directions.py",
+    "tools/capture_v9887_burst_gamescene.py"
+  ],
+  "baseline_removed": [],
+  "visual_preview_is_real_game_screenshot": false,
+  "pygame_GameScene_execution": "not executed: pygame unavailable locally",
+  "passed_tests": {
+    "V9887_burst": 7,
+    "V9867_balanced": 6,
+    "V9860_skills": 14,
+    "V9864_timeline": 7,
+    "V9865_ranged": 6
+  },
+  "preexisting_failure": "V9873 actor atlas adjacent-frame differentiation check (7 < 8); original V9886 actor art unchanged"
+}

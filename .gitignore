@@ -1,0 +1,4 @@
+/data/player/slots/
+
+__pycache__/
+*.pyc

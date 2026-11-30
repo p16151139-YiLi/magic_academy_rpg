@@ -1,10 +1,13 @@
+from systems.weapon_loot import GEAR_PASSIVES, WEAPON_PASSIVES
 """Actual clickable inventory UI: five independent equipment slots + hotbar binding.
 The old background template had a nonmatching return button and only two equipment boxes.
 This panel uses the *same hit rectangles* for drawing and mouse input.
 """
 from pathlib import Path
 import pygame
+from ui.menu_art import draw_etched_panel
 from systems.inventory_manager import InventoryManager
+from ui.font_support import load_cjk_font
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -35,14 +38,13 @@ class InventoryPanel:
 
     def font(self,size):
         if size not in self.font_cache:
-            p=ROOT/'assets/fonts/NotoSansTC-Regular.ttf'
-            self.font_cache[size]=pygame.font.Font(str(p) if p.is_file() else None,size)
+            self.font_cache[size]=load_cjk_font(size)
         return self.font_cache[size]
 
     def items(self):
         result=[]
         for item in self.manager.data.get('items',[]):
-            info=self.manager.database.get(item.get('item_id'),{})
+            info=self.manager.get_item_info(item.get('item_id'))
             if self.category=='all' or (self.category=='equipment' and info.get('slot') in self.SLOTS) or info.get('type')==self.category:
                 result.append(item)
         return result
@@ -78,13 +80,9 @@ class InventoryPanel:
                 self._text_cache[cache_key]=glyph
             surf.blit(glyph,(int(x),int(y)))
 
-    def _box(self,surf,r,fill=(48,42,72),edge=(151,126,98),selected=False):
-        pygame.draw.rect(surf,fill,r,border_radius=7)
-        pygame.draw.rect(surf,(244,196,105) if selected else edge,r,3 if selected else 2,border_radius=7)
-
     def _button(self,surf,name,rect):
         hovered=self.hover==('button',name)
-        self._box(surf,rect,(98,69,106) if hovered else (65,54,87),selected=hovered)
+        draw_etched_panel(surf,rect,selected=hovered)
         font=self.font(21)
         cache_key=(name,21,(250,227,190))
         label=self._text_cache.get(cache_key)
@@ -98,26 +96,28 @@ class InventoryPanel:
         if self._canvas is None:
             self._canvas=pygame.Surface((self.BASE_W,self.BASE_H),pygame.SRCALPHA)
         surf=self._canvas
-        surf.fill((27,28,49,248))
-        pygame.draw.rect(surf,(222,175,98),(4,4,self.BASE_W-8,self.BASE_H-8),3,border_radius=12)
+        surf.fill((0,0,0,0))
+        draw_etched_panel(surf,surf.get_rect())
+        draw_etched_panel(surf,pygame.Rect(17,81,717,442),selected=False)
+        draw_etched_panel(surf,pygame.Rect(739,82,346,442),selected=False)
         self.areas={}
-        self._text(surf,'魔法學院冒險背包',191,36,29,(255,223,151))
+        self._text(surf,'魔法學院  /  冒險背包',191,29,29,(255,223,151))
         back=pygame.Rect(28,24,142,47)
-        self._box(surf,back,(70,53,92));self._text(surf,'〈返回選單',39,34,20)
+        draw_etched_panel(surf,back);self._text(surf,'〈返回選單',39,34,20)
         self.areas[('back',None)]=back
         close=pygame.Rect(968,24,102,47)
-        self._box(surf,close,(93,51,75));self._text(surf,'關閉 ×',976,33,20)
+        draw_etched_panel(surf,close);self._text(surf,'關閉 ×',976,33,20)
         self.areas[('close',None)]=close
         for i,(title,cat) in enumerate(self.CATEGORIES):
             r=pygame.Rect(32+i*137,96,126,42)
-            self._box(surf,r,(80,65,105) if self.category==cat else (53,49,75),selected=self.category==cat)
+            draw_etched_panel(surf,r,selected=self.category==cat)
             self._text(surf,title,r.x+17,r.y+8,19)
             self.areas[('category',cat)]=r
         self._text(surf,f'容量：{len(self.manager.data["items"])} / {self.manager.data.get("capacity",20)}',563,101,19,(181,207,214))
         entries=self.items()
         for idx in range(20):
             r=pygame.Rect(33+(idx%5)*106,157+(idx//5)*91,92,82)
-            self._box(surf,r,selected=self.selected==idx)
+            draw_etched_panel(surf,r,selected=self.selected==idx)
             self.areas[('slot',idx)]=r
             if idx>=len(entries):continue
             entry=entries[idx];item_id=entry['item_id']
@@ -128,11 +128,14 @@ class InventoryPanel:
         selected_info=None
         if self.selected is not None and self.selected<len(entries):
             entry=entries[self.selected];selected_info=self.manager.get_item_info(entry['item_id'])
-            self._box(surf,pygame.Rect(565,157,164,353),(35,34,57))
+            draw_etched_panel(surf,pygame.Rect(565,157,164,353),selected=False)
             img=self.icon(entry['item_id'],96)
             if img:surf.blit(img,(596,174))
             self._text(surf,selected_info.get('name','物品'),579,286,20,max_w=139)
             self._text(surf,'持有 '+str(entry.get('amount',1)),580,324,17)
+            if selected_info.get('slot'):
+                level = selected_info.get('required_level', 1)
+                self._text(surf, f'需求等級 Lv.{level}', 580, 345, 14, (243, 211, 152))
             desc=selected_info.get('description','')
             # Chinese multi-line by characters, not long text truncation to one line.
             lines=['']
@@ -141,15 +144,18 @@ class InventoryPanel:
                 lines[-1]+=ch
             for i,line in enumerate(lines[:4]):self._text(surf,line,577,365+i*24,16,(220,217,202))
             bonuses=selected_info.get('bonuses',{})
-            for i,(stat,val) in enumerate(list(bonuses.items())[:3]):
-                self._text(surf,f'{stat}: +{val}',580,444+i*20,15,(229,202,128))
+            numeric_bonuses = [(stat, val) for stat, val in bonuses.items()
+                               if stat not in WEAPON_PASSIVES
+                               and stat not in {key for key, _ in GEAR_PASSIVES.values()}]
+            for i,(stat,val) in enumerate(numeric_bonuses[:3]):
+                self._text(surf,f'{stat}: +{val}',580,463+i*15,15,(229,202,128))
         else:
-            self._box(surf,pygame.Rect(565,157,164,353),(35,34,57))
+            draw_etched_panel(surf,pygame.Rect(565,157,164,353),selected=False)
             self._text(surf,'選擇物品',582,290,20)
-        self._text(surf,'裝 備 欄',781,99,22,(249,219,151))
+        self._text(surf,'穿戴裝備',781,99,22,(249,219,151))
         for i,slot in enumerate(self.SLOTS):
             box=pygame.Rect(747,145+i*75,324,66)
-            self._box(surf,box,(59,50,77),selected=self.selected_equipment==slot)
+            draw_etched_panel(surf,box,selected=self.selected_equipment==slot)
             self.areas[('equipment',slot)]=box
             item_id=self.manager.get_equipped_item(slot)
             name=self.manager.get_item_info(item_id).get('name','未裝備') if item_id else '未裝備'

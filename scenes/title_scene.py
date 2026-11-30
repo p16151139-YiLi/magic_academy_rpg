@@ -1,4 +1,5 @@
 import pygame
+from ui.menu_art import draw_etched_panel
 from scenes.scene_base import BaseScene
 
 
@@ -13,6 +14,7 @@ class TitleScene(BaseScene):
             "settings": pygame.Rect(170, 424, 254, 54),
             "credits": pygame.Rect(170, 487, 254, 54),
             "quit": pygame.Rect(170, 550, 254, 54),
+            "continue": pygame.Rect(170, 615, 254, 48),
         }
 
         self.labels = {
@@ -20,6 +22,7 @@ class TitleScene(BaseScene):
             "settings": "設定",
             "credits": "製作團隊",
             "quit": "離開遊戲",
+            "continue": "繼續遊戲",
         }
 
         self.keyboard_index = 0
@@ -49,19 +52,9 @@ class TitleScene(BaseScene):
 
             hovered = rect.collidepoint(mouse_pos) or name == tuple(self.buttons)[self.keyboard_index]
 
-            if hovered:
-                # 半透明金黃色懸停效果
-                overlay = pygame.Surface(
-                    rect.size,
-                    pygame.SRCALPHA
-                )
-
-                overlay.fill((255, 210, 70, 35))
-                screen.blit(overlay, rect.topleft)
-
-                color = self.hover_color
-            else:
-                color = self.normal_color
+            if name == "continue":
+                draw_etched_panel(screen, rect, selected=hovered)
+            color = self.hover_color if hovered else self.normal_color
 
             # 文字置中於圖片按鈕外框
             ctx.draw_text(
@@ -83,8 +76,10 @@ class TitleScene(BaseScene):
                 return None
             if event.key in (pygame.K_RETURN, pygame.K_SPACE):
                 selected = keys[self.keyboard_index]
+                if selected == "continue":
+                    return "load_slots"
                 return "quit" if selected == "quit" else {
-                    "start": "class_selection", "settings": "settings",
+                    "start": "new_slots", "settings": "settings",
                     "credits": "credits",
                 }[selected]
             if event.key == pygame.K_ESCAPE:
@@ -102,9 +97,11 @@ class TitleScene(BaseScene):
 
                 if name == "quit":
                     return "quit"
+                if name == "continue":
+                    return "load_slots"
 
                 return {
-                    "start": "class_selection",
+                    "start": "new_slots",
                     "settings": "settings",
                     "credits": "credits",
                 }[name]

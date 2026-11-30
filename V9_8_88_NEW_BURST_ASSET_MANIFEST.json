@@ -1,0 +1,12 @@
+{
+  "assets/characters/sprites/balanced_mage/burst_cast_actor_4dir_12.png": "fffcb57f245e3983cea63ed1134f62bd1d9d41719b08d11a9c0dbd3f431e9179",
+  "assets/effects/skills/balanced_mage/burst_beam_4dir_12.png": "ab6e70006f709d1e662c8dd83056dd7c490fb1e0b982cef9bd2583643da7d6f4",
+  "assets/effects/skills/balanced_mage/burst_plasma_new_6.png": "247ba7e31446c29f539fa8c327ee2df2f847ae38adb875ac31e6df43cbcddfa0",
+  "systems/balanced_skill_art.py": "07c59ac934042846736b86d84e542bdb1ef56142dba47a65997687a990dbaa95",
+  "systems/skill_animation_timeline.py": "f6498610fdf945233cbc6761d843aa7f811050b6b8263ff2f2e23cfb7c7e2d67",
+  "V9_8_88_NEW_BURST_CAST_BEAM_INTEGRATION.md": "287c1383e01d57efe8b88f672e8daa0cad2fb23a150929f3a17652eea67d0509",
+  "Magic_Academy_RPG_V9_8_88_Colab_Real_GameScene_Burst_Review.ipynb": "ef500f966c82318275a44ca46d696e440b71b15d4d6596e390d128cf302df082",
+  "tools/capture_v9888_burst_gamescene.py": "f67f7b8ccf53736a43bff04ab266ccc290f2e98d4d0d297377fe6b6e8330c70d",
+  "tests/test_v9888_new_burst_actor_and_beam.py": "f91983371330b194ecde21f4fd6f31970ac21eb0767d742021b0f933f8e78daa",
+  "docs/burst_v9888/V9_8_88_NEW_Actor_Beam_650px_Visual_QA_NOT_GameScene.png": "b42d458aeb5e17b34dde36442fff7b3f65d0d4728c87358445f38ed16da32835"
+}

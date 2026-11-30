@@ -1,0 +1,7 @@
+{
+  "version": "V9.8.94",
+  "runtime_renderer_used": true,
+  "blits_of_original_effect_atlases": 283,
+  "renderer_loading_and_camera_position_test": "pass",
+  "real_sdl_gameplay_visual_test": "NOT_EXECUTED"
+}

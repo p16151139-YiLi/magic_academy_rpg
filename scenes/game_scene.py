@@ -1,5 +1,6 @@
 # PLAYER_MENU_INTEGRATION_V1
 from ui.player_menu import PlayerMenu
+from ui.menu_art import draw_etched_panel
 
 from pathlib import Path
 
@@ -9,11 +10,14 @@ from scenes.scene_base import BaseScene
 from systems.map_manager import MapManager
 from systems.map_renderer import MapRenderer
 from systems.camera import Camera
+from systems.world_checkpoint import write_checkpoint
+from systems.weapon_loot import roll_equipment
+from systems.mirror_step import MirrorDecoy
 
 
 class GameScene(BaseScene):
 
-    def __init__(self, ctx):
+    def __init__(self, ctx, checkpoint=None):
         super().__init__(ctx)
 
         self.root = Path(__file__).resolve().parents[1]
@@ -33,9 +37,14 @@ class GameScene(BaseScene):
         self.map_id = "academy_entrance"
 
         # 讀取地圖 JSON
-        self.map_data = self.map_manager.load_map(
-            self.map_id
-        )
+        if checkpoint:
+            try:
+                self.map_data = self.map_manager.load_map(checkpoint['map_id'])
+                self.map_id = self.map_data['id']
+            except (OSError, ValueError, TypeError):
+                checkpoint = None
+        if not checkpoint:
+            self.map_data = self.map_manager.load_map(self.map_id)
 
         # 取得角色預定出生位置
         self.spawn = self.map_manager.get_spawn()
@@ -68,9 +77,12 @@ class GameScene(BaseScene):
             18, 80, 280, 84
         )
         # 初始化玩家介面
-        self.player_menu = PlayerMenu(self.ctx.screen)
+        self.player_menu = PlayerMenu(self.ctx.screen, world=self)
         from systems.quickbar import Quickbar
-        self.quickbar = Quickbar()
+        self.quickbar = Quickbar(self._use_field_item)
+        self.field_effects = {}
+        self.mirror_decoy = None
+        self.field_images = {}
         self.player_menu.inventory_panel.quickbar = self.quickbar
         # The browser may lose KEYDOWN when focus changes. Poll only rising
         # edges, never repeat an action already delivered by KEYDOWN.
@@ -85,6 +97,185 @@ class GameScene(BaseScene):
         self.player = self.player_world.player
         from systems.npc_shop_system import NPCShopSystem
         self.npc_shop = NPCShopSystem(self)
+        if checkpoint:
+            x, y = checkpoint['position']
+            if 0 <= x < self.map_data['width'] and 0 <= y < self.map_data['height']:
+                point = self.player_world._safe_spawn(x, y)
+                footbox = self.player.rect.copy()
+                footbox.center = point
+                obstacles = (self.player_world.get_obstacles()
+                             + self.player_world.get_extra_movement_obstacles())
+                bounds = pygame.Rect(0, 0, self.map_data['width'], self.map_data['height'])
+                if bounds.contains(footbox) and footbox.collidelist(obstacles) < 0:
+                    self.player.controller.teleport(*point)
+                    self.player_world.update_camera()
+        from systems.combat_skills import CombatSkills
+        self.combat_skills = CombatSkills()
+        from systems.combat_skill_renderer import CombatSkillRenderer
+        self.combat_render = CombatSkillRenderer()
+        # V9.9.01: game-world enemy engine; academy maps have no enemy spawns.
+        from systems.enemy_system import EnemySystem
+        from systems.enemy_renderer import EnemyRenderer
+        self.enemy_system = EnemySystem(on_player_hit=self._enemy_hit_player,
+                                       on_death=self._enemy_defeated)
+        self.enemies = self.enemy_system.enemies  # Existing CombatSkills target API.
+        self.enemy_renderer = EnemyRenderer()
+        self.enemy_system.load_map(self.map_data, self.player_world.get_obstacles())
+        self.load_gatekeeper()
+        self.load_trial_tower()
+        self.load_lantern_wolf()
+
+    def load_lantern_wolf(self):
+        from systems.lantern_wolf import LanternWolf
+
+        self.lantern_wolf = LanternWolf.roll(self)
+        self.wolf_fear = 0.0
+        inventory = self.get_item_service().inventory
+        inventory.reload()
+        if inventory.data.get('lantern_wolf_story_read') and inventory.finish_lantern_wolf_story():
+            self.player_menu.inventory_panel.manager.reload()
+            self.player_world.show_message('獲得尋燈人勳章', 4.0)
+        self.wolf_story_page = (0 if inventory.data.get('lantern_wolf_defeated')
+                               and not inventory.data.get('lantern_wolf_story_read') else None)
+
+    def _resolve_lantern_wolf(self):
+        wolf = self.lantern_wolf
+        if wolf and wolf.hp <= 0:
+            inventory = self.get_item_service().inventory
+            if inventory.grant_lantern_wolf_victory(not wolf.hit_player):
+                self.wolf_story_page = 0
+                self.player_menu.inventory_panel.manager.reload()
+                self.combat_skills.refresh()
+            self.lantern_wolf = None
+            self.wolf_fear = 0.0
+
+    def _draw_lantern_story(self, screen):
+        from systems.lantern_wolf import ART, STORY
+
+        page = self.wolf_story_page
+        box = pygame.Rect(0, 0, min(850, screen.get_width() - 32), 184)
+        box.center = screen.get_rect().center
+        draw_etched_panel(screen, box)
+        ctx = self.ctx
+        if not hasattr(self, '_lantern_story_icon'):
+            source = pygame.image.load(str(ART / 'lantern.png')).convert_alpha()
+            scale = 38 / max(source.get_size())
+            self._lantern_story_icon = pygame.transform.smoothscale(
+                source, tuple(round(side * scale) for side in source.get_size()))
+        icon = self._lantern_story_icon
+        screen.blit(icon, icon.get_rect(center=(box.centerx - 112, box.y + 29)))
+        ctx.draw_text('最後一盞燈', ctx.font_medium, (255, 218, 146), box.centerx, box.y + 29)
+        font = ctx.font_small
+        line = ''
+        rows = []
+        for char in STORY[page]:
+            if font.size(line + char)[0] > box.width - 56:
+                rows.append(line)
+                line = ''
+            line += char
+        rows.append(line)
+        for index, row in enumerate(rows):
+            ctx.draw_text(row, font, (243, 230, 211), box.centerx, box.y + 66 + index * 24)
+        curse = self.combat_skills.snapshot.get('lantern_wolf_curse')
+        note = '獲得守燈旅靴・永久詛咒：造成及受到的傷害各 +20%' if curse else '獲得守燈旅靴'
+        ctx.draw_text(note, font, (255, 205, 146), box.centerx, box.bottom - 45)
+        action = 'E 繼續' if page < len(STORY) - 1 else 'E 回到探索'
+        ctx.draw_text(f'{page + 1}/{len(STORY)}　{action}', font, (209, 224, 232), box.centerx, box.bottom - 20)
+
+    def load_gatekeeper(self):
+        from systems.gatekeeper_encounter import GatekeeperEncounter
+
+        self.gatekeeper = None
+        self.combat_skills.equipment_suppressed = False
+        self.player.controller.enabled = True
+        position = self.map_data.get('gatekeeper_position')
+        if position and not self.npc_shop.quests.get('gatekeeper_defeated'):
+            arena = (0, 0, self.map_data['width'], self.map_data['height'])
+            self.gatekeeper = GatekeeperEncounter(
+                position, arena, self.player_world.get_obstacles(), self.map_data.get('gatekeeper_balance'))
+            from systems.gatekeeper_art import GatekeeperArt
+
+            self.gatekeeper_art = GatekeeperArt()
+
+    def load_trial_tower(self):
+        from systems.trial_tower import TrialTower
+
+        waves = self.map_data.get('trial_waves')
+        self.trial_tower = (TrialTower(waves, self.map_id, **self.map_data.get('trial_reward', {}))
+                            if waves else None)
+
+    def combat_targets(self):
+        encounters = (getattr(self, 'gatekeeper', None), getattr(self, 'lantern_wolf', None))
+        return [*self.enemies, *(target for target in encounters if target is not None)]
+
+
+    def save_location(self):
+        if self.map_loaded and not self._load_error:
+            try:
+                write_checkpoint(self.map_id, self.player.rect.center, self.player.class_id)
+            except OSError as error:
+                self.player_world.show_message('無法儲存目前位置')
+                print('位置存檔失敗:', error)
+
+    def _play_game_sound(self, name):
+        audio = getattr(self.ctx, 'audio', None)
+        if audio is not None:
+            audio.play_sfx(self.root / 'assets/audio/sfx' / name)
+
+    def _enemy_hit_player(self, raw_damage, damage_type, enemy_uid):
+        """Apply incoming damage through the same defense and shield path as a boss."""
+        combat = self.combat_skills
+        if combat.progress.reload().get('hp', 0) <= 0:
+            return
+        if damage_type == 'physical':
+            hit = combat.receive_hit(raw_physical=raw_damage, whole_damage=True)
+        else:
+            hit = combat.receive_hit(raw_magic=raw_damage, whole_damage=True)
+        if hit['hp_damage'] > 0:
+            self.player.play_hurt_animation()
+            self._play_game_sound("player_hit.wav")
+        if combat.progress.data['hp'] == 0:
+            self.player_world.show_message('HP 歸零：角色失去戰鬥能力')
+
+
+    def _enemy_defeated(self, enemy):
+        """Award experience and roll loot once per enemy defeat."""
+        reward=int(enemy.exp_reward)
+        if reward <= 0:
+            return
+        self._play_game_sound("enemy_defeat.wav")
+        player_level = self.combat_skills.progress.reload()["level"]
+        levels=self.combat_skills.progress.gain_exp(reward)
+        self.combat_skills.refresh()
+        message = (f'擊敗 {enemy.config["name"]}，獲得 {reward} 經驗值'
+                   + (f'！提升 {levels} 級' if levels else ''))
+        combat = self.combat_skills
+        inventory = self.get_item_service().inventory
+        if inventory.record_hunter_kill():
+            self.player_menu.inventory_panel.manager.reload()
+            message += '，獲得獵人勳章'
+        if enemy.config.get('tier') == 'elite':
+            count = inventory.record_elite_challenge(player_level, enemy.level)
+            if count == 3:
+                self.player_menu.inventory_panel.manager.reload()
+                message += '，獲得挑戰者勳章'
+            elif count:
+                message += f'，挑戰者勳章進度 {count}/3'
+        roll = roll_equipment(combat.snapshot['player']['class_id'],
+                           combat.stats()['loot_bonus'], combat.rng,
+                           elite=enemy.config.get('tier') == 'elite', enemy_level=enemy.level)
+        if roll:
+            item_id = inventory.add_rolled_equipment(roll)
+            if item_id:
+                self.player_menu.inventory_panel.manager.reload()
+                message += f'，獲得 {inventory.get_item_info(item_id)["name"]}'
+            else:
+                message += '，背包已滿，未拾取裝備'
+        if (self.map_id == 'ancient_ruins' and all(not foe.alive for foe in self.enemies)
+                and not self.npc_shop.quests.get('ancient_ruins_cleared')):
+            self.npc_shop.save_quest_flag('ancient_ruins_cleared')
+            message += '。外庭已清理，請向院長回報。'
+        self.player_world.show_message(message, 4.0)
 
     def _build_npc_preload_queue(self):
         """Build unique pose-aware preload tasks for the current map.
@@ -140,6 +331,12 @@ class GameScene(BaseScene):
                 self._loading_npc_done += 1
                 return False
             self.map_loaded = True
+            audio = getattr(self.ctx, 'audio', None)
+            if audio is not None:
+                region = {'runestone_meadow': 'meadow', 'ancient_ruins': 'ruins',
+                          'gatekeeper_vault': 'ruins', 'trial_tower': 'observatory',
+                          'trial_observatory': 'observatory'}.get(self.map_id, 'academy')
+                audio.play_music(self.root / 'assets/audio/bgm' / f'{region}_loop.wav')
             self._loading_map_ref = None
             self._load_error = ""
             return True
@@ -224,17 +421,59 @@ class GameScene(BaseScene):
         # 前景遮擋層
         # 玩家繪製於物件與前景之間
         # 角色依腳部座標排序：走到 NPC 前方時會自然遮住對方。
+        # V9.8.99: the caster is rendered ONCE, between shield/aura back-layer
+        # and the forward-facing slash/projectile layer. Both passes consume the
+        # exact same original actor action state, camera and combat events.
+        actor_visual=self.player.actor_visual_state()
+        self._draw_stage = "enemy ground warnings"
+        self.enemy_renderer.draw_telegraphs(screen,self.camera,self.enemy_system)
+        self._draw_stage = "character skill back-layer"
+        self.combat_render.draw_underlay(screen,self.camera,
+            self.combat_skills.visual_actions,self.player.rect.center,
+            self.combat_skills.buffs,self.player.controller.direction,actor_visual)
         self._draw_stage = "NPC/chair/actor occlusion"
         self.npc_shop.draw_npcs(screen, include_player=True)
-        self._draw_stage = "player interaction overlay"
-        self.player_world.draw(screen, include_player=False)
-
+        # Entity sprites and telegraphs use world coordinates + the same camera.
+        self._draw_stage = 'enemy entities and warning cues'
+        if self.gatekeeper:
+            self.gatekeeper_art.draw(screen, self.camera, self.gatekeeper)
+            self.gatekeeper.draw_status(screen, self.ctx.font_small)
+        self.enemy_renderer.draw(screen,self.camera,self.enemy_system)
+        if self.lantern_wolf:
+            self.lantern_wolf.draw(screen, self.camera, ctx.draw_text, ctx.font_small, self.enemy_system)
+        self._draw_stage = "character skill front-layer"
+        self.combat_render.draw_effects(screen, self.camera, self.combat_skills.effects,
+            self.combat_skills.visual_actions, self.player.rect.center,
+            self.combat_skills.buffs, self.player.controller.direction,actor_visual)
         self._draw_stage = "map foreground"
         self.map_renderer.draw_foreground(
             screen, self.camera
         )
-
-
+        self._draw_stage = "player transparency overlay"
+        self.npc_shop.draw_player_transparency_overlay(screen)
+        # Keep interaction markers / collision debug on top of world actors.
+        for point in self.map_data.get('story_points', ()):
+            x, y = self.camera.world_to_screen(*point['position'])
+            read = self.npc_shop.quests.get(point['flag'])
+            label = f"{point['label']}・已查閱" if read else f"E　{point['label']}"
+            ctx.draw_text(label, ctx.font_small, (251, 226, 166), round(x), round(y)-16)
+        if self.mirror_decoy and self.mirror_decoy.active:
+            decoy = self.mirror_decoy
+            if decoy.appearance is None:
+                self.combat_render.draw_generated_effect(screen, self.camera, 'mirror_step',
+                                                         decoy.position, 96, feet=True)
+            else:
+                position = self.camera.world_to_screen(*decoy.position)
+                screen.blit(decoy.appearance, decoy.appearance.get_rect(center=position))
+        from systems.combat_skills import target_position
+        for mark in self.combat_skills.weapon_marks.values():
+            position = target_position(mark['target'])
+            if position is not None:
+                self.combat_render.draw_generated_effect(
+                    screen, self.camera, mark['type'], (position[0], position[1]-40), 23)
+        self._draw_field_effects(screen)
+        self._draw_stage = "player interaction overlay"
+        self.player_world.draw(screen, include_player=False)
 
         # ----------------------------------
         # 返回主選單按鈕
@@ -243,20 +482,7 @@ class GameScene(BaseScene):
         mouse = pygame.mouse.get_pos()
         hovered = self.back_button.collidepoint(mouse)
 
-        pygame.draw.rect(
-            screen,
-            (65, 55, 95) if hovered else (30, 28, 55),
-            self.back_button,
-            border_radius=8
-        )
-
-        pygame.draw.rect(
-            screen,
-            (235, 190, 95),
-            self.back_button,
-            2,
-            border_radius=8
-        )
+        draw_etched_panel(screen, self.back_button, selected=hovered, edge=12)
 
         ctx.draw_text(
             "返回主選單",
@@ -270,20 +496,7 @@ class GameScene(BaseScene):
         # 地圖資訊
         # ----------------------------------
 
-        pygame.draw.rect(
-            screen,
-            (28, 30, 48),
-            self.info_panel,
-            border_radius=8
-        )
-
-        pygame.draw.rect(
-            screen,
-            (150, 135, 90),
-            self.info_panel,
-            2,
-            border_radius=8
-        )
+        draw_etched_panel(screen, self.info_panel, edge=14)
 
         ctx.draw_text(
             self.map_data["name"],
@@ -294,13 +507,14 @@ class GameScene(BaseScene):
         )
 
         ctx.draw_text(
-            "第一章：魔法學院",
+            self._chapter_label(),
             ctx.font_small,
             (210, 215, 235),
             self.info_panel.centerx,
             140
         )
         self.draw_shortcut_hint(screen)
+        self.combat_render.draw_hud(screen, self.combat_skills, self.ctx.font_small)
         if not self.player_menu.opened and not self.npc_shop.shop and not self.npc_shop.dialogue:
             self.quickbar.draw(screen)
         # 地圖與場景繪製完成後，顯示玩家介面
@@ -308,10 +522,21 @@ class GameScene(BaseScene):
         self.player_menu.draw()
         self._draw_stage = "NPC dialogue/shop panel"
         self.npc_shop.draw_overlay(screen)
+        if self.wolf_story_page is not None:
+            self._draw_lantern_story(screen)
         # Visible build number makes a stale GitHub Pages cache easy to spot.
         self._draw_stage = "build tag"
-        build_tag = ctx.font_small.render("V9.8.2 FULL PROJECT AUDIT", True, (243, 210, 123))
+        build_tag = ctx.font_small.render("V9.9.01 ENEMY COLLISION", True, (243, 210, 123))
         screen.blit(build_tag, (screen.get_width() // 2 - build_tag.get_width() // 2, 7))
+
+    def _chapter_label(self):
+        if self.trial_tower:
+            trial = self.trial_tower
+            if trial.complete:
+                return '試煉完成'
+            if trial.wave:
+                return f'第 {trial.wave} / {len(trial.waves)} 波'
+        return self.map_data.get("chapter", "第一章：魔法學院")
 
     def shortcut_button_rect(self):
         return pygame.Rect(self.ctx.screen.get_width() - 160, 12, 146, 34)
@@ -322,28 +547,102 @@ class GameScene(BaseScene):
             return
         font = self.ctx.font_small
         btn = self.shortcut_button_rect()
-        pygame.draw.rect(screen, (30, 29, 54), btn, border_radius=7)
-        pygame.draw.rect(screen, (210, 180, 112), btn, 2, border_radius=7)
+        draw_etched_panel(screen, btn, selected=self.shortcut_hint_open, edge=10)
         label = font.render("操作提示  -" if self.shortcut_hint_open else "操作提示  +", True, (255, 234, 191))
         screen.blit(label, label.get_rect(center=btn.center))
         if not self.shortcut_hint_open:
             return
-        rows = ["WASD / 方向鍵  移動", "E  互動    I  背包", "C  角色    K  技能", "M  地圖    Tab  選單", "1～6 使用右下快捷道具", "Esc  返回"]
+        rows = ["WASD / 方向鍵  移動", "E  互動    I  背包", "C  角色    K  技能", "Q 通用魔法彈   Z/X/V/B 職業技能", "M 地圖    Tab 選單", "1～6 使用右下快捷道具", "Esc 返回"]
         rendered = [font.render(row, True, (238, 235, 223)) for row in rows]
         width = max(item.get_width() for item in rendered) + 26
         panel = pygame.Rect(screen.get_width() - width - 14, 52, width, 12 + len(rows) * 28)
-        pygame.draw.rect(screen, (25, 29, 48), panel, border_radius=9)
-        pygame.draw.rect(screen, (159, 144, 109), panel, 2, border_radius=9)
+        draw_etched_panel(screen, panel, edge=10)
         for i, item in enumerate(rendered):
             screen.blit(item, (panel.x + 13, panel.y + 7 + i * 28))
 
     def _game_key(self, key):
         """One keyboard route for physical KEYDOWN and browser state polling."""
+        if self.wolf_story_page is not None:
+            if key in (pygame.K_e, pygame.K_RETURN):
+                from systems.lantern_wolf import STORY
+
+                self.wolf_story_page += 1
+                if self.wolf_story_page >= len(STORY):
+                    if self.get_item_service().inventory.finish_lantern_wolf_story():
+                        self.player_menu.inventory_panel.manager.reload()
+                        self.player_world.show_message('完成《最後一盞燈》，獲得尋燈人勳章', 4.0)
+                    self.wolf_story_page = None
+            return True
         if self.npc_shop.shop or self.npc_shop.dialogue:
             self.npc_shop.handle_key(key)
             return True
         if self.player_menu.opened:
             return bool(self.player_menu.handle_key(key))
+        if self.gatekeeper and self.gatekeeper.boss.ultimate_started:
+            return True  # The forced-bind sequence must finish before world actions resume.
+        if self.wolf_fear > 0 and key in (pygame.K_q, pygame.K_z, pygame.K_x, pygame.K_v,
+                                         pygame.K_b, pygame.K_g, pygame.K_t):
+            self.player_world.show_message('恐懼中，無法施放技能', 1)
+            return True
+        if key == pygame.K_t:
+            self._cast_mirror_step()
+            return True
+        # Active skills are dispatched only in normal world mode.
+        hotkey = {pygame.K_q:'magic_bolt',pygame.K_z:'main',
+                  pygame.K_x:'secondary',pygame.K_v:'tertiary',pygame.K_b:'ultimate',
+                  pygame.K_g:'guardian'}
+        if key in hotkey:
+            class_id = self.combat_skills.snapshot['player']['class_id']
+            role = hotkey[key]
+            mapping = {
+                'melee_mage': {'main':'melee_empowered_slash','secondary':'melee_mana_fortify',
+                               'tertiary':'melee_defense_conversion','ultimate':'melee_last_stand', 'guardian':'guardian_slash'},
+                'ranged_mage': {'main':'ranged_meteor','secondary':'ranged_mana_shield',
+                                'tertiary':'ranged_explosive_bolt', 'guardian':'guardian_lightning'},
+                'balanced_mage': {'main':'balanced_slash' if self.combat_skills.form=='melee' else 'balanced_arrow',
+                                  'secondary':'balanced_burst','tertiary':'balanced_form', 'guardian':'guardian_binding'}}
+            sid = mapping.get(class_id,{}).get(role, role if role=='magic_bolt' else None)
+            if sid:
+                p=self.player.rect.center
+                mx,my=pygame.mouse.get_pos()
+                aim=(mx+self.camera.x,my+self.camera.y)
+                # When the cursor is on the caster there is no defined aim
+                # vector. Reuse the visible facing for both gameplay and art,
+                # rather than letting CombatSkills keep an unrelated old aim.
+                if abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
+                    facing=self.player.controller.direction
+                    axes={'down':(0,1),'left':(-1,0),
+                          'right':(1,0),'up':(0,-1)}
+                    d=axes.get(facing,(0,1))
+                    aim=(p[0]+d[0]*250,p[1]+d[1]*250)
+                success=self.combat_skills.cast(sid,aim=aim,position=p,
+                    obstacles=self.enemy_system.terrain,targets=self.combat_targets())
+                if success:
+                    if self.lantern_wolf:
+                        self.lantern_wolf.observe_cast()
+                    sound = {'melee_empowered_slash':'spell_blade.wav',
+                             'balanced_slash':'spell_blade.wav',
+                             'balanced_arrow':'spell_arrow.wav',
+                             'ranged_explosive_bolt':'spell_staff.wav',
+                             'ranged_meteor':'spell_staff.wav'}.get(sid, 'magic_chime.wav')
+                    self._play_game_sound(sound)
+                    if self.gatekeeper:
+                        self.gatekeeper.observe_cast(sid, self.combat_skills.skills[sid]['kind'])
+                    self.player.form=self.combat_skills.form
+                    # Shared combat clock: haste affects melee action and
+                    # impact cue together; no separate guessed actor duration.
+                    visual_seconds=None
+                    if sid=='balanced_slash':
+                        visual_seconds=self.combat_skills.action_lock
+                    dx, dy = self.combat_skills.direction
+                    pose_aim = (p[0] + dx * 250, p[1] + dy * 250)
+                    self.player.play_skill_animation(sid, aim=pose_aim,
+                        form=self.combat_skills.form, duration_override=visual_seconds,
+                        speed_multiplier=self.combat_skills.cast_speed_multiplier())
+                else:
+                    self.player_world.show_message(self.combat_skills.notice)
+                return True
+            return False
         if key in self.quickbar.KEYS:
             self.quickbar.use(key-pygame.K_1)
             return True
@@ -366,13 +665,140 @@ class GameScene(BaseScene):
                 result = self.player_world.interact()
                 if result is False:
                     self.player_world.show_message("入口互動失敗，請再按 E", 2.5)
-            elif not self.npc_shop.interact():
+            elif not self._read_story_point() and not self.npc_shop.interact():
                 if self.map_id == "academy_entrance":
                     self.player_world.show_message(
                         "E 鍵已收到：請走到大廳木門前的紫色地毯", 2.8)
                 else:
                     self.player_world.show_message(
                         "E 鍵已收到：請靠近人物或入口", 2.2)
+            return True
+        return False
+
+    def _cast_mirror_step(self):
+        from systems.enemy_collision import first_block
+
+        combat = self.combat_skills
+        player = combat.progress.reload()
+        if 'star_resonance' not in player['hidden_skills']:
+            self.player_world.show_message('尚未學會幻步分身')
+            return
+        if (player['hp'] <= 0 or player['mp'] < 12 or not self.player.controller.enabled
+                or combat.action_lock > 0 or combat.cooldowns.get('mirror_step', 0) > 0):
+            self.player_world.show_message('目前無法施放幻步分身')
+            return
+        rect = self.player.rect
+        start = pygame.Vector2(rect.center)
+        aim = pygame.Vector2(self.camera.screen_to_world(*pygame.mouse.get_pos()))
+        offset = (aim - start).clamp_magnitude(180)
+        obstacles = (self.player_world.get_obstacles() + self.player_world.get_extra_movement_obstacles()
+                     + self.npc_shop.npc_obstacles() + [enemy.rect for enemy in self.enemies if enemy.alive])
+        if self.gatekeeper:
+            obstacles.append(self.gatekeeper.rect)
+        fraction = first_block(start, start+offset, obstacles, 'move', rect.width/2, rect.height/2)
+        if fraction is not None:
+            offset *= max(0, fraction - .02)
+        bounds = pygame.Rect(0, 0, self.map_data['width'], self.map_data['height'])
+        landing = rect.copy()
+        landing.center = tuple(map(round, start + offset))
+        if offset.length() < 8 or not bounds.contains(landing) or landing.collidelist(obstacles) >= 0:
+            self.player_world.show_message('幻步落點受阻')
+            return
+        player['mp'] -= 12
+        combat.progress.save()
+        combat.refresh()
+        combat.cooldowns['mirror_step'] = 18
+        appearance = pygame.Surface((192, 192), pygame.SRCALPHA)
+        self.player.draw(appearance, (rect.centerx - 96, rect.centery - 96))
+        appearance.fill((145, 215, 255, 175), special_flags=pygame.BLEND_RGBA_MULT)
+        self.mirror_decoy = MirrorDecoy(rect.center, appearance=appearance)
+        self.player.controller.teleport(*landing.center)
+        self.player_world.show_message('幻步分身', 1.5)
+
+    def _use_field_item(self, item_id, inventory):
+        from systems.enemy_collision import line_clear
+
+        combat = self.combat_skills
+        player = combat.progress.reload()
+        if player['hp'] <= 0 or (self.gatekeeper and self.gatekeeper.boss.ultimate_started):
+            return inventory._fail('目前無法使用道具')
+        if item_id in self.field_effects:
+            return inventory._fail('道具效果仍在持續')
+        origin = pygame.Vector2(self.player.rect.center)
+        target = origin
+        affected = []
+        if item_id == 'frost_vial':
+            aim = pygame.Vector2(self.camera.screen_to_world(*pygame.mouse.get_pos()))
+            offset = aim - origin
+            target = origin + offset.clamp_magnitude(300)
+            bounds = pygame.Rect(0, 0, self.map_data['width'], self.map_data['height'])
+            if (not bounds.collidepoint(target)
+                    or not line_clear(origin, target, self.enemy_system.terrain, 'projectile')):
+                return inventory._fail('投擲路線受阻')
+            affected = [enemy for enemy in self.enemies if enemy.alive
+                        and target.distance_to(enemy.position) <= 100
+                        and line_clear(target, enemy.position, self.enemy_system.terrain, 'aoe')]
+        elif item_id == 'mana_sand' and player['mp'] >= player['max_mp']:
+            return inventory._fail('魔力已滿')
+        elif item_id == 'glimmer_powder' and not any(
+                origin.distance_to(point['position']) <= 380
+                for point in self.map_data.get('story_points', ())):
+            return inventory._fail('附近沒有可調查的線索')
+        if not inventory.remove_item(item_id, 1):
+            return False
+        self._play_game_sound("field_item.wav")
+        durations = {'dusk_charm': 4, 'frost_vial': 3, 'mana_sand': 3, 'glimmer_powder': 20}
+        self.field_effects[item_id] = {'remaining': durations[item_id], 'position': tuple(target), 'ticks': 0}
+        if item_id == 'dusk_charm':
+            combat.buffs[item_id] = {'remaining': 4, 'shield': player['max_hp'] * .12}
+        for enemy in affected:
+            enemy.slow_until = enemy.animation_clock + 3
+        inventory.last_message = f"已使用{inventory.get_item_info(item_id)['name']}"
+        return True
+
+    def _update_field_effects(self, dt):
+        for item_id, effect in tuple(self.field_effects.items()):
+            effect['remaining'] -= dt
+            if item_id == 'mana_sand':
+                ticks = min(3, int(3 - effect['remaining'] + 1e-8))
+                if ticks > effect['ticks']:
+                    progress = self.combat_skills.progress
+                    player = progress.reload()
+                    player['mp'] = min(player['max_mp'], player['mp'] + 5 * (ticks - effect['ticks']))
+                    progress.save()
+                    self.combat_skills.refresh()
+                    effect['ticks'] = ticks
+            if effect['remaining'] <= 1e-8:
+                del self.field_effects[item_id]
+
+    def _draw_field_effects(self, screen):
+        for item_id, effect in self.field_effects.items():
+            if item_id not in self.field_images:
+                path = self.root / 'assets/items/effects' / f'{item_id}.png'
+                image = pygame.image.load(str(path)).convert_alpha()
+                size = {'frost_vial': 200, 'glimmer_powder': 50}.get(item_id, 96)
+                self.field_images[item_id] = pygame.transform.smoothscale(image, (size, size))
+            image = self.field_images[item_id]
+            if item_id == 'glimmer_powder':
+                positions = [point['position'] for point in self.map_data.get('story_points', ())
+                             if pygame.Vector2(effect['position']).distance_to(point['position']) <= 380]
+            elif item_id == 'frost_vial':
+                positions = [effect['position']]
+            else:
+                if item_id == 'dusk_charm' and not self.combat_skills.buffs.get(item_id, {}).get('shield'):
+                    continue
+                positions = [self.player.rect.midtop]
+            for position in positions:
+                screen.blit(image, image.get_rect(center=self.camera.world_to_screen(*position)))
+
+    def _read_story_point(self):
+        position = self.player.rect.center
+        for point in self.map_data.get('story_points', ()):
+            if pygame.Vector2(position).distance_to(point['position']) > 84:
+                continue
+            if not self.npc_shop.quests.get(point['flag']):
+                self.npc_shop.save_quest_flag(point['flag'])
+            self.player_world.show_message(point['text'], 7.0)
             return True
         return False
 
@@ -388,7 +814,9 @@ class GameScene(BaseScene):
                    pygame.K_w, pygame.K_s, pygame.K_u, pygame.K_BACKSPACE,
                    pygame.K_1, pygame.K_2, pygame.K_3,
                    pygame.K_4, pygame.K_5, pygame.K_6,
-                   pygame.K_LEFT, pygame.K_RIGHT)
+                   pygame.K_LEFT, pygame.K_RIGHT,
+                   pygame.K_q, pygame.K_z, pygame.K_x, pygame.K_v, pygame.K_b,
+                   pygame.K_g, pygame.K_t, pygame.K_r)
         state = pygame.key.get_pressed()
         current = {key for key in watched if state[key]}
         for key in current - self._previous_game_keys - self._handled_key_events:
@@ -399,15 +827,87 @@ class GameScene(BaseScene):
         self._handled_key_events.clear()
 
     def update(self, dt):
+        # V9.8.64: use the exact same clamped game-clock increment for combat
+        # cue crossing and visual frame advancement. A browser tab stall must
+        # not advance the character artwork twice as far as the damage timer.
+        dt=max(0.0,min(float(dt),.1))
         # Important: do not start gameplay or NPC AI against a half-loaded map.
         if not self.map_loaded:
             self.ensure_map_loaded()
             return
         self._poll_keyboard()
-        if not self.map_loaded:  # a key may have just changed the map
+        if not self.map_loaded or self.wolf_story_page is not None:
             return
+        # Synchronize the keyframe's actual hit origin with the character
+        # position SHOWN by this same rendered frame, after movement/collision.
+        # Otherwise a moving attacker would hit from their previous location.
+        # AGI speed bonuses and balanced combat movement are not attack speed.
+        self.player.controller.speed=260*self.combat_skills.speed_multiplier()
+        if self.gatekeeper:
+            self.player.controller.enabled = not self.gatekeeper.bound
         self.player_world.update(dt)
+        # Enemy AI, projectiles and melee collisions share one world-time step.
+        # The player is the only target until party mechanics are introduced.
+        if not self.player_menu.opened and not self.npc_shop.shop and not self.npc_shop.dialogue:
+            self.wolf_fear = max(0, self.wolf_fear - dt)
+            if self.lantern_wolf and self.lantern_wolf.hp > 0:
+                self.lantern_wolf.update(dt, self)
+            decoy = self.mirror_decoy
+            self.enemy_system.decoy = decoy
+            if self.gatekeeper:
+                self.gatekeeper.boss.decoy = decoy
+            self.enemy_system.update(dt, self.player.rect.center, self.player.rect,
+                player_alive=(self.combat_skills.progress.reload().get('hp',0)>0)
+                             if (self.enemies or self.enemy_system.projectiles) else True)
+            if (any(enemy.alive and enemy.phase in ('approach', 'telegraph', 'active', 'recover')
+                    for enemy in self.enemies)
+                    or (self.lantern_wolf and self.lantern_wolf.engaged)):
+                self.combat_skills.enter_combat(4.0)
+            if self.trial_tower:
+                self.trial_tower.update(dt, self)
+            if self.gatekeeper:
+                self.gatekeeper.update(dt, self.player.rect.center, self.combat_skills)
+                self.gatekeeper_art.update(self.gatekeeper)
+                if any(event.tag in ('warning', 'ultimate_start') for event in self.gatekeeper.events):
+                    self.combat_skills.enter_combat(4.0)
+                    self._play_game_sound('boss_warning.wav')
+            if decoy and decoy.active:
+                decoy.remaining = max(0, decoy.remaining - dt)
+            defeat_exit = self.map_data.get('defeat_exit')
+            if defeat_exit:
+                progress = self.combat_skills.progress
+                player = progress.reload()
+                if player.get('hp', 0) <= 0:
+                    if (self.gatekeeper and self.gatekeeper.retreat_at is not None
+                            and self.gatekeeper.boss.elapsed < self.gatekeeper.retreat_at):
+                        return
+                    self.player_world.transition(defeat_exit)
+                    player['hp'] = player['max_hp']
+                    player['mp'] = player['max_mp']
+                    progress.save()
+                    self.combat_skills.refresh()
+                    self.player_world.show_message(
+                        f'你已撤退至{self.map_data["name"]}，生命與魔力已恢復。', 4.0)
+                    return
+        self.combat_skills.update(dt,position=self.player.rect.center,
+            obstacles=self.enemy_system.terrain,targets=self.combat_targets())
+        self._resolve_lantern_wolf()
+        if self.gatekeeper and self.gatekeeper.boss.dead:
+            self.get_item_service().inventory.grant_gatekeeper_rewards()
+            self.npc_shop.save_quest_flag('gatekeeper_defeated')
+            self.gatekeeper = None
+            self.combat_skills.equipment_suppressed = False
+            self.player.controller.enabled = True
+            self.player_world.show_message('擊敗守門人，獲得鎧甲和技能書。請回大廳向院長回報。', 4.0)
+        # The form is a presentation state, never a different player class.
+        self.player.form=self.combat_skills.form
+        # Battle poses carry the energy weapon IN the hands, replacing the
+        # book actor. Returning to exploration restores the original sprite.
+        self.player.combat_visual_active=(
+            self.combat_skills.in_combat>0 or
+            self.player._balanced_combat_visual_remaining>0)
         self.npc_shop.update(dt)
+        self._update_field_effects(dt)
         self.quickbar.update(dt)
 
     def handle_event(self, event):
@@ -447,6 +947,10 @@ class GameScene(BaseScene):
             if not getattr(event, "repeat", 0):
                 self._handled_key_events.add(key)
                 self._game_key(key)
+            return None
+        if self.wolf_story_page is not None and event.type == pygame.MOUSEBUTTONDOWN:
+            return None
+        if self.gatekeeper and self.gatekeeper.boss.ultimate_started:
             return None
         if event.type == pygame.KEYUP and event.key == pygame.K_e:
             # If browser focus lost KEYDOWN, use KEYUP as a single fallback.

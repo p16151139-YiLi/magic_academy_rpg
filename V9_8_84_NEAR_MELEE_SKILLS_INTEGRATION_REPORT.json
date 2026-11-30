@@ -1,0 +1,69 @@
+{
+  "version": "V9.8.84",
+  "baseline": "V9.8.83",
+  "source_visuals": {
+    "melee_defense_conversion": "Previously approved a_detailed_high_resolution_pixel_art_sprite_sheet.png (4x8)",
+    "melee_last_stand": "Previously approved a_clean_transparent_background_sprite_sheet_in_pix.png (4x8)"
+  },
+  "integrated_actor_sheets": {
+    "melee_defense_conversion": "assets/effects/skills/melee_mage/melee_defense_conversion_v9884_actor.png",
+    "melee_last_stand": "assets/effects/skills/melee_mage/melee_last_stand_v9884_actor.png"
+  },
+  "layout": {
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames_per_direction": 12,
+    "cell_width": 160,
+    "cell_height": 160,
+    "sheet_size": [
+      1920,
+      640
+    ]
+  },
+  "rendering": [
+    "Full character / sword / FX skill frames replace the original melee avatar during empowered slash, defense conversion, and last stand; do not overlay a second avatar.",
+    "The accepted V9.8.83 empowered slash art is unchanged; only its on-screen scale is corrected to approximately match the 96px world avatar.",
+    "Mana Fortify remains the existing V9.8.82 effect-only layer, and other classes remain unmodified."
+  ],
+  "unchanged_gameplay": {
+    "melee_empowered_slash": {
+      "duration_seconds": 0.7,
+      "event_frame_0based": 7
+    },
+    "melee_defense_conversion": {
+      "duration_seconds": 1.32,
+      "event_frame_0based": 7
+    },
+    "melee_last_stand": {
+      "duration_seconds": 1.68,
+      "event_frame_0based": 7
+    }
+  },
+  "validation": {
+    "static_and_combat_unit_tests": {
+      "passed": 27,
+      "failed": 0
+    },
+    "syntax_check": "passed",
+    "sprite_layout_alpha_and_dark_light_review": "passed for static artwork",
+    "real_pygame_gameplay_test": "NOT RUN; pygame not available in environment and package index connection failed",
+    "reference_Pillow_scene": "QA_Pillow_1280x720_Anchor_Comparison_NOT_PYGAME.png (not real gameplay screenshot)"
+  },
+  "limitations": [
+    "Source illustrations were composited over near-white paper; alpha was reconstructed programmatically, with edge matte still requiring actual gameplay scrutiny.",
+    "Some aura tips approach source cell boundaries; verify in the real 1280x720 GameScene, especially at F6-F10.",
+    "No claim of completed actual Pygame/SDL gameplay inspection or full-project regression."
+  ],
+  "baseline_modified_files": [
+    "systems/player_entity.py",
+    "systems/player_skill_art.py"
+  ],
+  "new_assets": [
+    "assets/effects/skills/melee_mage/melee_defense_conversion_v9884_actor.png",
+    "assets/effects/skills/melee_mage/melee_last_stand_v9884_actor.png"
+  ]
+}

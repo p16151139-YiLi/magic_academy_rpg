@@ -4,9 +4,57 @@ The original JSON defaults remain in the packaged game. No secrets/network requi
 import json
 import os
 import copy
+import sys
 from pathlib import Path
 
 PREFIX = 'magic_academy_phase8_v2:'
+
+
+PLAYER_DIR = Path(__file__).resolve().parents[1] / 'data/player'
+SAVE_FILES = frozenset({'player_data.json', 'inventory.json', 'hotbar.json',
+                        'world_state.json', 'location.json'})
+SAVE_SLOTS = (1, 2, 3)
+_active_slot = 1
+
+
+def activate_slot(slot):
+    if slot not in SAVE_SLOTS:
+        raise ValueError(f'未知存檔槽：{slot}')
+    global _active_slot
+    _active_slot = slot
+
+
+def desktop_data_dir():
+    if not getattr(sys, 'frozen', False):
+        return None
+    xdg = os.environ.get('XDG_DATA_HOME')
+    root = Path(xdg) if xdg and Path(xdg).is_absolute() else Path.home() / '.local/share'
+    return root / 'magic-academy'
+
+
+def _slot_path(path, slot):
+    if path.parent != PLAYER_DIR or path.name not in SAVE_FILES:
+        return path
+    desktop = desktop_data_dir()
+    if desktop is not None:
+        return desktop / 'slots' / str(slot) / path.name
+    if slot != 1:
+        return PLAYER_DIR / 'slots' / str(slot) / path.name
+    return path
+
+
+def slot_player(slot):
+    data = read_json(PLAYER_DIR / 'player_data.json', slot=slot)
+    if isinstance(data, dict) and data.get('class_id') in (
+            'melee_mage', 'ranged_mage', 'balanced_mage'):
+        return data
+    return None
+
+
+def slot_has_data(slot):
+    return any(_slot_path(PLAYER_DIR / name, slot).exists()
+               or read_json(PLAYER_DIR / name, slot=slot) is not None
+               for name in SAVE_FILES)
 
 
 def _storage():
@@ -29,8 +77,9 @@ def _key(path):
     return PREFIX + path.as_posix().split('/data/')[-1]
 
 
-def read_json(path, default=None):
-    path = Path(path)
+def read_json(path, default=None, *, slot=None):
+    slot = _active_slot if slot is None else slot
+    path = _slot_path(Path(path), slot)
     storage = _storage()
     if storage is not None and '/data/' in path.as_posix():
         try:
@@ -47,7 +96,7 @@ def read_json(path, default=None):
 
 
 def write_json(path, data):
-    path = Path(path)
+    path = _slot_path(Path(path), _active_slot)
     dumped = json.dumps(data, ensure_ascii=False, indent=2)
     saved_browser = False
     storage = _storage()

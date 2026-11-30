@@ -1,0 +1,11 @@
+{
+  "version": "V9.8.77",
+  "baseline": "V9.8.76",
+  "revision": "Corrected accidental black eyepatch in all balanced mage frontal combat action, ready, walk and cast sprites; rear and side animation cells not modified",
+  "art_change_only": true,
+  "damage_timeline_collision_direction_rules_unchanged": true,
+  "not_yet_validated": [
+    "Pygame GameScene 1280x720 runtime screenshot",
+    "Existing full regression suite"
+  ]
+}

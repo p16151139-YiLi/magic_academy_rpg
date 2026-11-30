@@ -1,0 +1,26 @@
+{
+  "version": "V9.8.83",
+  "integrated_skill": "melee_empowered_slash",
+  "modified_files": [
+    "assets/effects/skills/melee_mage/melee_empowered_slash_v9882_fx.png",
+    "assets/effects/skills/melee_mage/melee_empowered_slash_v9883_fx.png"
+  ],
+  "runtime_layout": {
+    "sheet_size": [
+      1920,
+      640
+    ],
+    "cols": 12,
+    "rows": 4,
+    "cell_size": [
+      160,
+      160
+    ]
+  },
+  "source_asset": "/mnt/data/Melee_Mage_Empowered_Slash_Animation/Empowered_Slash_Transparent_4x8_Atlas.png",
+  "gameplay_changes": "none",
+  "notes": [
+    "Only empowered slash updated",
+    "Other melee mage skills unchanged"
+  ]
+}

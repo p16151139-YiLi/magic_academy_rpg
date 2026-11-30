@@ -1,0 +1,18 @@
+{
+  "release": "V9.8.63",
+  "base": "V9.8.62",
+  "sprite_classes": ["melee_mage", "ranged_mage", "balanced_mage"],
+  "sprite_states": {"idle": 4, "walk": 6, "attack": 6, "cast": 6, "hurt": 3},
+  "direction_order": ["down", "left", "right", "up"],
+  "sprite_frame_pixels": [64, 64],
+  "display_frame_pixels": [96, 96],
+  "footprint_pixels": [24, 18],
+  "selected_static_tests_passed": 25,
+  "pygame_scene_runtime_checked": false,
+  "caveats": [
+    "SDL/Pygame is unavailable in this execution environment",
+    "Attack/cast/hurt frames are procedural transitional poses, not bespoke drawn animations",
+    "Enemy damage events are not wired to the hurt-animation hook yet",
+    "An obsolete V9.8.6 visual collision test assumes seven maps and already conflicts with V9.8.41's six-map design"
+  ]
+}

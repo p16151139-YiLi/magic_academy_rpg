@@ -5,13 +5,9 @@ import pygame
 
 
 class PlayerSpriteLoader:
-    """載入職業精靈圖；未製作的職業暫用均衡型法師動畫。"""
+    """載入玩家對應職業的完整動畫；不能暗中換成其他職業外觀。"""
 
     FALLBACK_CLASS = "balanced_mage"
-    CLASS_TINTS = {
-        "melee_mage": (255, 220, 205, 255),
-        "ranged_mage": (205, 255, 230, 255),
-    }
 
     def __init__(self, root=None):
         self.root = Path(root) if root else Path(__file__).resolve().parents[1]
@@ -24,10 +20,13 @@ class PlayerSpriteLoader:
         if requested.is_file():
             return requested, False
 
+        # An explicitly supported class MUST keep its own model; missing art
+        # should be visible to QA instead of rendering the balanced mage.
+        if class_id in self.config.get("classes", []):
+            return None, False
         fallback = self.sprite_root / self.FALLBACK_CLASS / f"{state}.png"
         if fallback.is_file():
-            return fallback, class_id != self.FALLBACK_CLASS
-
+            return fallback, True
         return None, False
 
     @staticmethod

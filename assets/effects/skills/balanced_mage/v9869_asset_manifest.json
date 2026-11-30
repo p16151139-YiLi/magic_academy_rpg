@@ -1,0 +1,47 @@
+{
+  "source": "Balanced Animation V1 image-generated sprite frames",
+  "sources_are_actor_plus_fx": true,
+  "game_art_only_blue_fx": true,
+  "actor_used": "assets/characters/sprites/balanced_mage",
+  "frame_size": [
+    112,
+    144
+  ],
+  "bow_to_blade": {
+    "file": "form_bow_to_blade_fx.png",
+    "frames": 8,
+    "duration": 0.42
+  },
+  "blade_to_bow": {
+    "file": "form_blade_to_bow_fx.png",
+    "frames": 8,
+    "duration": 0.42,
+    "note": "reverse playback from original; preliminary"
+  },
+  "arrow": {
+    "file": "arrow_draw_12_fx.png",
+    "frames": 12,
+    "duration": 0.4,
+    "event_frame_zero_based": 9,
+    "event_seconds": 0.3,
+    "source_frame_map": [
+      0,
+      0,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      5,
+      7
+    ]
+  },
+  "idle_bow": {
+    "file": "bow_ready_energy.png",
+    "frames": 1
+  },
+  "notes": "Only the blue energy was extracted. Directional actor poses remain V9.8.68 four-direction game sprite data."
+}

@@ -1,0 +1,159 @@
+{
+  "melee_empowered_slash_4dir_12.png": {
+    "cell": [
+      256,
+      256
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "note": "V9.8.91 fixed 100px radius, 100-degree directional arc, origin at actual hitbox (foot center)"
+  },
+  "melee_mana_fortify_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "melee_defense_conversion_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "melee_last_stand_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "balanced_form_to_melee_vfx_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "balanced_form_to_ranged_vfx_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "magic_bolt_cast_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "mana_recovery_pulse_4dir_12.png": {
+    "cell": [
+      192,
+      192
+    ],
+    "grid": [
+      12,
+      4
+    ],
+    "frames": 48,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ]
+  },
+  "magic_bolt_projectile_12.png": {
+    "cell": [
+      80,
+      80
+    ],
+    "grid": [
+      12,
+      1
+    ]
+  },
+  "ranged_meteor_impact_12.png": {
+    "cell": [
+      288,
+      288
+    ],
+    "grid": [
+      12,
+      1
+    ]
+  }
+}

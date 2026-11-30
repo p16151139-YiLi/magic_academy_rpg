@@ -1,0 +1,601 @@
+{
+  "version": 2,
+  "character_level_cap": 30,
+  "points_per_level": 3,
+  "attribute_points_per_level": 5,
+  "starting_points": 0,
+  "skills": [
+    {
+      "id": "mana_recovery",
+      "name": "魔力恢復",
+      "scope": "all",
+      "kind": "passive",
+      "max_level": 3,
+      "description": "每 5 秒恢復 MP",
+      "effect": {
+        "regen": [
+          1,
+          2,
+          3
+        ]
+      },
+      "order": 0,
+      "costs": [
+        1,
+        1
+      ],
+      "upgrade_group": "mana_recovery"
+    },
+    {
+      "id": "mental_strength",
+      "name": "精神強化",
+      "scope": "all",
+      "kind": "passive",
+      "max_level": 3,
+      "description": "增加最大 MP",
+      "effect": {
+        "max_mp": [
+          4,
+          7,
+          10
+        ]
+      },
+      "order": 1,
+      "costs": [
+        1,
+        1
+      ],
+      "upgrade_group": "mental_strength"
+    },
+    {
+      "id": "magic_bolt",
+      "name": "魔法彈",
+      "scope": "all",
+      "kind": "projectile",
+      "max_level": 3,
+      "description": "單體魔法彈｜射程450",
+      "effect": {
+        "damage": [
+          0.9,
+          1.05,
+          1.2
+        ],
+        "mp": 5,
+        "cooldown": 1.2,
+        "range": 450,
+        "speed": 600
+      },
+      "order": 2,
+      "costs": [
+        1,
+        1
+      ],
+      "upgrade_group": "magic_bolt"
+    },
+    {
+      "id": "melee_mana_fortify",
+      "name": "魔力強化",
+      "scope": "melee_mage",
+      "kind": "buff",
+      "max_level": 5,
+      "description": "消耗 MP 強化雙防",
+      "effect": {
+        "defense_pct": [
+          0.15,
+          0.175,
+          0.2,
+          0.225,
+          0.25
+        ],
+        "mp": 10,
+        "duration": 8,
+        "cooldown": 18
+      },
+      "order": 3,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "melee_mana_fortify"
+    },
+    {
+      "id": "melee_defense_conversion",
+      "name": "防禦轉化",
+      "scope": "melee_mage",
+      "kind": "buff",
+      "max_level": 5,
+      "description": "物防換物攻；魔防換魔攻",
+      "effect": {
+        "convert_pct": [
+          0.15,
+          0.175,
+          0.2,
+          0.225,
+          0.25
+        ],
+        "convert_rate": 1.2,
+        "mp": 12,
+        "duration": 8,
+        "cooldown": 20
+      },
+      "order": 4,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "melee_defense_conversion"
+    },
+    {
+      "id": "melee_empowered_slash",
+      "name": "強化斬擊",
+      "scope": "melee_mage",
+      "kind": "melee_mixed",
+      "max_level": 5,
+      "description": "無技能冷卻的混合傷害斬擊",
+      "effect": {
+        "physical": [
+          1.05,
+          1.1,
+          1.15,
+          1.2,
+          1.25
+        ],
+        "magic": [
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65
+        ],
+        "mp": 3,
+        "cooldown": 0,
+        "action_time": 0.7,
+        "range": 100,
+        "arc_degrees": 100
+      },
+      "order": 5,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "melee_empowered_slash"
+    },
+    {
+      "id": "melee_last_stand",
+      "name": "絕地反擊",
+      "scope": "melee_mage",
+      "kind": "buff",
+      "max_level": 5,
+      "description": "低於20%HP，手動啟動爆發護盾",
+      "effect": {
+        "shield_lost_hp": [
+          0.25,
+          0.28,
+          0.32,
+          0.36,
+          0.4
+        ],
+        "attack_pct": [
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4
+        ],
+        "defense_pct": [
+          0.1,
+          0.12,
+          0.15,
+          0.17,
+          0.2
+        ],
+        "hp_threshold": 0.2,
+        "mp": 0,
+        "duration": 10,
+        "cooldown": 120
+      },
+      "order": 6,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "melee_last_stand"
+    },
+    {
+      "id": "ranged_meteor",
+      "name": "流星雨",
+      "scope": "ranged_mage",
+      "kind": "aoe",
+      "max_level": 5,
+      "description": "指定範圍魔傷｜距離600、半徑130",
+      "effect": {
+        "damage": [
+          1.4,
+          1.5,
+          1.6,
+          1.7,
+          1.8
+        ],
+        "mp": 22,
+        "cooldown": 12,
+        "range": 600,
+        "radius": 130,
+        "action_time": 0.65
+      },
+      "order": 7,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "ranged_meteor"
+    },
+    {
+      "id": "ranged_explosive_bolt",
+      "name": "爆裂彈",
+      "scope": "ranged_mage",
+      "kind": "projectile",
+      "max_level": 3,
+      "description": "V｜單體魔傷＋灼燒 3 秒。重複命中刷新灼燒。",
+      "effect": {
+        "damage": [1.15, 1.30, 1.45],
+        "burn_damage": [0.18, 0.22, 0.26],
+        "mp": 9,
+        "cooldown": 5,
+        "range": 450,
+        "speed": 600
+      },
+      "order": 20,
+      "costs": [3, 5],
+      "upgrade_group": "ranged_explosive_bolt"
+    },
+    {
+      "id": "ranged_focus",
+      "name": "聚精會神",
+      "scope": "ranged_mage",
+      "kind": "passive",
+      "max_level": 5,
+      "description": "最大 MP 與恢復量提升",
+      "effect": {
+        "max_mp": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "regen": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "order": 8,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "ranged_focus"
+    },
+    {
+      "id": "ranged_arcane_power",
+      "name": "魔力強化",
+      "scope": "ranged_mage",
+      "kind": "passive",
+      "max_level": 5,
+      "description": "按最大 MP 轉成魔攻",
+      "effect": {
+        "max_mp_to_magic": [
+          0.04,
+          0.05,
+          0.06,
+          0.07,
+          0.08
+        ]
+      },
+      "order": 9,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "ranged_arcane_power"
+    },
+    {
+      "id": "ranged_mana_shield",
+      "name": "魔力盾",
+      "scope": "ranged_mage",
+      "kind": "buff",
+      "max_level": 5,
+      "description": "消耗 MP 製造護盾",
+      "effect": {
+        "shield_max_mp": [
+          0.2,
+          0.24,
+          0.28,
+          0.31,
+          0.35
+        ],
+        "mp": 16,
+        "duration": 6,
+        "cooldown": 16
+      },
+      "order": 10,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "ranged_mana_shield"
+    },
+    {
+      "id": "balanced_form",
+      "name": "型態轉換",
+      "scope": "balanced_mage",
+      "kind": "form",
+      "max_level": 1,
+      "description": "切換近戰／遠程型態，保留連擊",
+      "effect": {
+        "cooldown": 1
+      },
+      "order": 11,
+      "costs": [],
+      "upgrade_group": "balanced_form"
+    },
+    {
+      "id": "balanced_drive",
+      "name": "魔力驅動",
+      "scope": "balanced_mage",
+      "kind": "passive",
+      "max_level": 3,
+      "description": "戰鬥時提升移動速度",
+      "effect": {
+        "combat_move_pct": [
+          0.06,
+          0.08,
+          0.1
+        ]
+      },
+      "order": 12,
+      "costs": [
+        3,
+        5
+      ],
+      "upgrade_group": "balanced_drive"
+    },
+    {
+      "id": "balanced_spirit",
+      "name": "越戰越強",
+      "scope": "balanced_mage",
+      "kind": "passive",
+      "max_level": 5,
+      "description": "成功命中累積戰意",
+      "effect": {
+        "spirit_on_hit": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ]
+      },
+      "order": 13,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "balanced_spirit"
+    },
+    {
+      "id": "balanced_arrow",
+      "name": "魔力箭",
+      "scope": "balanced_mage",
+      "kind": "projectile",
+      "max_level": 5,
+      "description": "遠程型態單體魔法攻擊",
+      "effect": {
+        "damage": [
+          1.12,
+          1.18,
+          1.24,
+          1.3,
+          1.36
+        ],
+        "mp": 3,
+        "cooldown": 0.8,
+        "range": 550,
+        "speed": 650
+      },
+      "order": 14,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "balanced_strikes"
+    },
+    {
+      "id": "balanced_burst",
+      "name": "魔力爆發",
+      "scope": "balanced_mage",
+      "kind": "pierce",
+      "max_level": 5,
+      "description": "8連擊｜耗盡戰意，貫穿造成真實傷害。每點戰意增傷2%。",
+      "effect": {
+        "damage": [
+          1.6,
+          1.65,
+          1.7,
+          1.75,
+          1.8
+        ],
+        "mp": 18,
+        "cooldown": 12,
+        "range": 650,
+        "width": 72,
+        "action_time": 0.35,
+        "min_combo": 8,
+        "spirit_damage_per_point": 0.02
+      },
+      "order": 15,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "balanced_burst"
+    },
+    {
+      "id": "balanced_slash",
+      "name": "魔力斬",
+      "scope": "balanced_mage",
+      "kind": "melee_physical",
+      "max_level": 5,
+      "description": "近戰型態無技能冷卻斬擊",
+      "effect": {
+        "damage": [
+          1.0,
+          1.05,
+          1.1,
+          1.15,
+          1.2
+        ],
+        "mp": 2,
+        "cooldown": 0,
+        "action_time": 0.7,
+        "range": 90,
+        "arc_degrees": 90
+      },
+      "order": 16,
+      "costs": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "upgrade_group": "balanced_strikes"
+    },
+    {
+      "id": "balanced_lifesteal",
+      "name": "生命萃取",
+      "scope": "balanced_mage",
+      "kind": "passive",
+      "max_level": 3,
+      "description": "近戰型態有效攻擊吸取生命",
+      "effect": {
+        "lifesteal": [
+          0.04,
+          0.06,
+          0.08
+        ]
+      },
+      "order": 17,
+      "costs": [
+        3,
+        5
+      ],
+      "upgrade_group": "balanced_lifesteal"
+    },
+    {
+      "id": "balanced_haste",
+      "name": "技能加速",
+      "scope": "balanced_mage",
+      "kind": "passive",
+      "max_level": 3,
+      "description": "近戰型態提高技能施放速度",
+      "effect": {
+        "action_speed_pct": [
+          0.06,
+          0.1,
+          0.15
+        ]
+      },
+      "order": 18,
+      "costs": [
+        3,
+        5
+      ],
+      "upgrade_group": "balanced_haste"
+    },
+    {
+      "id": "guardian_slash",
+      "name": "守門人・蓄力斬",
+      "scope": "melee_mage",
+      "kind": "melee_mixed",
+      "max_level": 1,
+      "description": "G｜蓄力後斬擊前方，造成物理與魔法傷害。",
+      "effect": {
+        "mp": 20,
+        "cooldown": 16,
+        "action_time": 0.65,
+        "physical": 2.4,
+        "magic": 1.2,
+        "range": 145,
+        "arc_degrees": 105
+      },
+      "order": 21,
+      "costs": [],
+      "upgrade_group": "guardian_slash",
+      "skill_book": true
+    },
+    {
+      "id": "guardian_lightning",
+      "name": "守門人・落雷",
+      "scope": "ranged_mage",
+      "kind": "aoe",
+      "max_level": 1,
+      "description": "G｜在指定範圍召喚落雷，造成魔法傷害。",
+      "effect": {
+        "mp": 20,
+        "cooldown": 16,
+        "action_time": 0.65,
+        "damage": 2.5,
+        "range": 580,
+        "radius": 100
+      },
+      "order": 22,
+      "costs": [],
+      "upgrade_group": "guardian_lightning",
+      "skill_book": true
+    },
+    {
+      "id": "guardian_binding",
+      "name": "守門人・束縛射線",
+      "scope": "balanced_mage",
+      "kind": "pierce",
+      "max_level": 1,
+      "description": "G｜射出貫穿光束並緩速敵人。",
+      "effect": {
+        "mp": 20,
+        "cooldown": 16,
+        "action_time": 0.65,
+        "damage": 1.9,
+        "range": 550,
+        "width": 48
+      },
+      "order": 23,
+      "costs": [],
+      "upgrade_group": "guardian_binding",
+      "skill_book": true
+    }
+  ]
+}

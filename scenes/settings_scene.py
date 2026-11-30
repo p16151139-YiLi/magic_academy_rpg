@@ -1,5 +1,6 @@
 import pygame
 from scenes.scene_base import BaseScene
+from ui.menu_art import draw_academy_backdrop, draw_arcane_star, draw_slider_knob, draw_etched_panel
 
 
 class SettingsScene(BaseScene):
@@ -24,108 +25,28 @@ class SettingsScene(BaseScene):
 
     def draw_background(self):
         screen = self.ctx.screen
-        screen.fill((15, 13, 35))
+        draw_academy_backdrop(screen)
 
-        # 魔法風格背景裝飾
-        pygame.draw.circle(
-            screen, (32, 27, 65), (640, 360), 310
-        )
-        pygame.draw.circle(
-            screen, (75, 57, 110), (640, 360), 300, 2
-        )
-        pygame.draw.circle(
-            screen, (48, 42, 90), (640, 360), 270, 1
-        )
-
-        # 主面板陰影
-        shadow = self.PANEL.move(8, 10)
-        pygame.draw.rect(
-            screen, (8, 7, 20), shadow, border_radius=18
-        )
-
-        # 主面板
-        pygame.draw.rect(
-            screen, (28, 24, 57),
-            self.PANEL, border_radius=18
-        )
-
-        pygame.draw.rect(
-            screen, self.gold,
-            self.PANEL, 3, border_radius=18
-        )
-
-        inner = self.PANEL.inflate(-18, -18)
-        pygame.draw.rect(
-            screen, (88, 69, 122),
-            inner, 1, border_radius=14
-        )
-
-        # 標題下方裝飾線
-        pygame.draw.line(
-            screen, self.gold,
-            (400, 205), (880, 205), 2
-        )
-
-        pygame.draw.circle(
-            screen, self.bright_gold, (640, 205), 5
-        )
+        draw_etched_panel(screen, self.PANEL)
+        draw_arcane_star(screen, (640, 205), 16)
 
     def draw_slider(self, y, value, active=False):
         screen = self.ctx.screen
 
         value = max(0.0, min(1.0, float(value)))
         start = self.SLIDER_X
-        end = start + self.SLIDER_WIDTH
         knob_x = start + round(self.SLIDER_WIDTH * value)
 
-        # 滑桿底座
-        pygame.draw.line(
-            screen, (65, 60, 100),
-            (start, y), (end, y), 12
-        )
-
-        # 金色進度
-        pygame.draw.line(
-            screen, self.bright_gold if active else self.gold,
-            (start, y), (knob_x, y), 8
-        )
-
-        # 滑桿圓形控制點
-        if active:
-            pygame.draw.circle(
-                screen, (115, 86, 38),
-                (knob_x, y), 19
-            )
-
-        pygame.draw.circle(
-            screen,
-            self.bright_gold if active else self.white,
-            (knob_x, y), 13
-        )
-
-        pygame.draw.circle(
-            screen, self.gold,
-            (knob_x, y), 13, 2
-        )
+        track = pygame.Rect(start, y-8, self.SLIDER_WIDTH, 16)
+        draw_etched_panel(screen, track, selected=active)
+        draw_slider_knob(screen, (knob_x, y), 34 if active else 27)
 
     def draw_button(self, rect, label, mouse):
         screen = self.ctx.screen
         hovered = rect.collidepoint(mouse)
 
-        background = (
-            (102, 82, 43) if hovered
-            else (47, 39, 82)
-        )
-
-        border = self.bright_gold if hovered else self.gold
         text_color = self.bright_gold if hovered else self.white
-
-        pygame.draw.rect(
-            screen, background, rect, border_radius=12
-        )
-        pygame.draw.rect(
-            screen, border, rect, 2, border_radius=12
-        )
+        draw_etched_panel(screen, rect, selected=hovered)
 
         self.ctx.draw_text(
             label,

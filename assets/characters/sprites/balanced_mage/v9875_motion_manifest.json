@@ -1,0 +1,24 @@
+{
+  "version": "V9.8.75",
+  "baseline": "V9.8.74",
+  "actors": [
+    "balanced_mage",
+    "melee_mage"
+  ],
+  "changed": [
+    "Up/down balanced blade cross-slash uses grounded stable body and transverse weapon/hand animation",
+    "Up/down balanced bow uses transverse draw with animated hands/string; projectile remains facing-aligned",
+    "Melee enhanced-slash renders a distinct transverse front/back effect without replacing its actor",
+    "All collision/damage/release times remain in pre-existing combat code"
+  ],
+  "timeline_event_frames": {
+    "balanced_slash": 7,
+    "balanced_arrow": 9,
+    "melee_empowered_slash": 7
+  },
+  "limitations": [
+    "These are programmatically authored 2D keyframes, not independently hand-drawn actor animation",
+    "Original held weapon may retain partial aura where the hands intersect",
+    "Actual Pygame gameplay animation inspection is required before calling the artwork final"
+  ]
+}

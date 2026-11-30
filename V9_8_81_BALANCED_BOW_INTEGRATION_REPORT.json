@@ -1,0 +1,25 @@
+{
+  "version": "V9.8.81",
+  "summary": "Integrated balanced bow-form skill behavior into runtime and removed duplicate bow overlay.",
+  "modified_files": [
+    "systems/balanced_skill_art.py",
+    "systems/player_entity.py"
+  ],
+  "behavior": {
+    "balanced_arrow_actor": "combat_action_ranged.png during balanced_arrow only",
+    "balanced_arrow_overlay": "disabled to avoid duplicate bow drawing",
+    "ranged_idle_walk_permanent_bow": "disabled",
+    "melee_idle_walk_permanent_blade": "enabled"
+  },
+  "unchanged": [
+    "balanced_arrow projectile timing",
+    "balanced_slash timing",
+    "skill damage / rules"
+  ],
+  "validation": [
+    "Python syntax compile passed for modified files"
+  ],
+  "pending": [
+    "Full in-game visual runtime verification"
+  ]
+}

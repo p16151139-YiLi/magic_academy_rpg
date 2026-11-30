@@ -26,3 +26,9 @@ def map_furniture_world_rects(map_data):
 def within_map(map_data,item):
     return (0<=item['x'] and 0<=item['y'] and item['x']+item['width']<=map_data['width']
             and item['y']+item['height']<=map_data['height'])
+
+
+def baked_standalone_world_rects(map_data):
+    """Only extracted, independently drawn sprites have physical colliders on baked maps."""
+    return [r for item in map_data.get('furniture', [])
+            if item.get('render_over_baked_background') for r in furniture_world_rects(item)]

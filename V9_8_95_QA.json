@@ -1,0 +1,11 @@
+{
+  "version": "V9.8.95",
+  "validated_sheets": 17,
+  "validated_AI_skill_ids": [
+    "melee_empowered_slash"
+  ],
+  "all_11_recreated_with_AI": false,
+  "real_game_sdl_executed": false,
+  "visual_release_approved": false,
+  "status": "PARTIAL_INTEGRATION_ONLY_NOT_FINAL"
+}

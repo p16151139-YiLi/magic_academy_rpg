@@ -1,0 +1,7 @@
+{
+  "version": "V9.8.94",
+  "active_skills_executed": 11,
+  "direction_specific_successful_gameplay_cast_cases": 52,
+  "gameplay_visual_action_routing": "PASS",
+  "requires_game_scene_sdl_validation": true
+}

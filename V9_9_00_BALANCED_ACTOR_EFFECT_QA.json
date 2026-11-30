@@ -1,0 +1,18 @@
+{
+  "version": "V9.9.00",
+  "actor_asset_hashes_sha256": {
+    "combat_ready_ranged.png": "5bf44f52fa4302232d4557de53bc8022d68aacb96d175c90cf737cd44c27d7d0",
+    "combat_ready_melee.png": "ce29a759379272cb4b3e5aded6520d5685778c47febeb839da6baf28e4595ea6",
+    "combat_action_ranged.png": "0b9d5a8cb895ed037b05b6289df2fec6f970d7f3b18fa420096d86c31e0284e3",
+    "combat_action_melee.png": "ab0f9fe6702ea1e30245a7697cb622f9703331ad6c64f8e5fe15ad5f5a4a3f8c",
+    "combat_cast_ranged.png": "51494f70e352971dfc6a600a776914d6e70220112ff2312ecc98f406052b2cd7",
+    "combat_cast_melee.png": "bb36f3f38dc87de07ba465d7e28e1bb1cb47cc48f922a4d4a2819413b3181872",
+    "burst_cast_actor_4dir_12.png": "fffcb57f245e3983cea63ed1134f62bd1d9d41719b08d11a9c0dbd3f431e9179"
+  },
+  "approved_bow_and_blade_actions_retained": true,
+  "ranged_idle_not_swapped_for_permanent_bow": true,
+  "form_switch_never_reverts_to_book_sprite_mid_cast": true,
+  "balanced_skill_directional_effect_cases": 32,
+  "actor_once_contract": "passes existing V9.8.99 QA",
+  "pygame_GameScene_live_verified": false
+}

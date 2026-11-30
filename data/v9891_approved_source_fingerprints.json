@@ -1,0 +1,13 @@
+{
+  "assets/characters/sprites/melee_mage/attack.png": "95f546f675774c7f2d67aa5b77ddf1ab517b026f29e132c92c43e246e93e4ebd",
+  "assets/characters/sprites/melee_mage/cast.png": "05b2be4d5cbbd3ce74f0baa7a155906fef23cec18d64408b4f0f8170b6db4a8c",
+  "assets/characters/sprites/melee_mage/idle.png": "c3925641957c15c59626eb381cea543ab5612a63f73a2c949b017e9a431e9206",
+  "assets/characters/sprites/melee_mage/walk.png": "4238ce13880cbc1205534cf7344266a73e270330a1de93e02dd04d92f5e58e8c",
+  "assets/characters/sprites/balanced_mage/combat_action_ranged.png": "0b9d5a8cb895ed037b05b6289df2fec6f970d7f3b18fa420096d86c31e0284e3",
+  "assets/characters/sprites/balanced_mage/combat_action_melee.png": "ab0f9fe6702ea1e30245a7697cb622f9703331ad6c64f8e5fe15ad5f5a4a3f8c",
+  "assets/characters/sprites/balanced_mage/burst_cast_actor_4dir_12.png": "fffcb57f245e3983cea63ed1134f62bd1d9d41719b08d11a9c0dbd3f431e9179",
+  "assets/effects/skills/balanced_mage/burst_plasma_new_6.png": "247ba7e31446c29f539fa8c327ee2df2f847ae38adb875ac31e6df43cbcddfa0",
+  "systems/burst_alignment.py": "57f56ed19d92aa152802c454fd5326941c5f5e954184aadc3f4685a672deced5",
+  "systems/combat_skills.py": "acc3e27399f2aafbc1d0cec878bf13a17119514f6ba20a2064d2962f01eb3881",
+  "data/skills/skill_tree.json": "07a6c19abdf659657ce7af45d4e7e56929e5537b90219adead9a6587a178f5c5"
+}

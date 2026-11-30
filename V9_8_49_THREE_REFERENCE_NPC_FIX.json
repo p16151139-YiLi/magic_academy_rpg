@@ -1,0 +1,27 @@
+{
+  "version": "V9.8.49",
+  "source_version": "V9.8.48",
+  "reference_images": [
+    "image(20261119-135804).png",
+    "image(20261119-135822).png",
+    "image(20261119-135922).png"
+  ],
+  "reference_1": {
+    "identification": "academy_hall / sophie / npc_sophie_v8",
+    "action": "removed from hall JSON; filtered by MapManager during load; historical unused art retained"
+  },
+  "reference_2": {
+    "identification": "academy_hall / visitor_faye",
+    "action": "seated full-body to 70 px and visual anchor adjustment; mirror visitor_arden to preserve matched bench scale"
+  },
+  "reference_3": {
+    "identification": "item_shop / erin",
+    "action": "front static cropped upper body to 64px and raised 10 world px; existing counter clip y330 unchanged"
+  },
+  "active_npcs": 25,
+  "stand_player_height_reference_px": 90,
+  "original_map_backgrounds_unchanged": true,
+  "chair_data_and_collision_unchanged": true,
+  "new_image_generation": false,
+  "pygame_sdl_visual_review": "pending"
+}

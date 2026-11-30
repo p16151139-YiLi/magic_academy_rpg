@@ -1,0 +1,228 @@
+{
+  "schema": "gatekeeper_skill_animation_plan_v1",
+  "status": "corrected_design_plus_separate_runtime_prototype_not_game_integrated",
+  "source_stats_config": "Gatekeeper_Boss_Stats_Design_V1.json",
+  "boss_id": "gatekeeper",
+  "direction_order": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "approved_visual_constraints": {
+    "colors": "white/silver armor, deep blue accents, cyan-blue light, restrained gold trim",
+    "identity": "same Gatekeeper humanoid mech-armor model across phases; same longsword",
+    "phase1": "bulky heavy defensive stance",
+    "phase2": "armor reconfiguration and agile stance, NOT a completely different character",
+    "delivery": "independent RGBA sprites and actor poses; GIF preview not a sprite PNG; no fake checkerboard",
+    "row_order": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frame_guideline": "12 keyframes per direction recommended for major sword attacks, timings independent from rendering FPS"
+  },
+  "phase1": {
+    "skill_order": [
+      "charged_slash",
+      "equipment_break",
+      "fire_rain",
+      "lightning",
+      "binding_strike"
+    ],
+    "phase1_core_exposed_excludes": [
+      "binding_strike"
+    ],
+    "core_cycle": {
+      "period_s": 15,
+      "exposed_duration_s": 5,
+      "core_hp": 320,
+      "damage_multiplier_exposed": 2,
+      "max_breaks_per_opening": 1,
+      "hp_reduction_on_break_fraction": 0.1,
+      "stagger_after_break_s": 1.5,
+      "animations": [
+        "closed_guard",
+        "chest_unlock",
+        "core_exposed_idle",
+        "core_hit",
+        "core_break_stagger",
+        "chest_close"
+      ],
+      "priority": "core exposure cannot overlap binding_strike; skip a pending binding attack, or wait for an already executing attack to finish before opening",
+      "hitbox": "core independently targetable only while exposed"
+    }
+  },
+  "skills": {
+    "charged_slash": {
+      "zh": "蓄力斬",
+      "category": "physical_sword",
+      "actor_animation": "two-handed sword raised; charge; real weighted sword slash; follow-through",
+      "phase1_timeline_s": {
+        "windup": 1.3,
+        "active": 0.2,
+        "recovery": 0.8
+      },
+      "phase2_timeline_s": {
+        "windup": 0.75,
+        "active": 0.18,
+        "recovery": 0.55
+      },
+      "fx": "thin blue slash attached to actual blade path, not an aura substituting for body movement",
+      "hit": "attack hitbox enabled only during active interval; blocked by solid walls"
+    },
+    "equipment_break": {
+      "zh": "裝備破壞",
+      "category": "debuff",
+      "actor_animation": "armored mechanism charges and emits a locking pulse; sword movement remains available for a paired attack",
+      "timeline_s_recommendation": {
+        "device_charge": 0.4,
+        "pulse": 0.16,
+        "fade": 0.34
+      },
+      "fx": "mechanical glyph pulse, debuff icon on affected player; independent of boss full-body pose",
+      "hit": "no direct damage; status only if its effect delivery succeeds under chosen targeting and terrain rules",
+      "debuff": {
+        "equipment_numeric_suppression_fraction": 1.0,
+        "duration_s": 5,
+        "stacking": "refresh_only",
+        "special_affixes": "do_not_disable_yet",
+        "base_and_allocated_stats_untouched": true
+      }
+    },
+    "fire_rain": {
+      "zh": "火焰雨",
+      "category": "area_magic",
+      "actor_animation": "raise sword / free arm triggers shoulder or back machinery; do not interrupt compatible sword action",
+      "timeline_s_recommendation": {
+        "start_cast": 0.45,
+        "ground_warning": 1.1,
+        "fall_sequence": 0.75,
+        "finish": 0.3
+      },
+      "fx": "warning circles at valid ground positions; individually falling flame bolts; impact only on landing",
+      "hit": "max 3 hits per cast, terrain rules checked for each impact position"
+    },
+    "lightning": {
+      "zh": "雷擊",
+      "category": "targeted_magic",
+      "actor_animation": "point sword or activate shoulder coil to aim, charge and fire; overlay device cast when sword attack paired",
+      "timeline_s_recommendation": {
+        "start_cast": 0.25,
+        "warning": 1.3,
+        "strike": 0.16,
+        "finish": 0.35
+      },
+      "fx": "blue-white target marker and lightning pillar; not player-following after warning locks",
+      "hit": "calculate damage at strike event; target warning must have a valid ground tile"
+    },
+    "binding_strike": {
+      "zh": "束縛打擊",
+      "category": "ranged_magic_control",
+      "actor_animation": "hold longsword in one hand; free hand casts a binding projectile",
+      "projectile": "independent 8-frame magic projectile; solid terrain blocks; actual player collision required",
+      "on_hit": "independent binding impact effect; prevent movement for 0.8 seconds",
+      "on_miss": "no binding",
+      "actor_grid": "4 directions down,left,right,up; 6 cells each",
+      "not_allowed_during_phase1_core_exposure": true
+    }
+  },
+  "phase2": {
+    "name": "機動解放",
+    "mechanical_transform_animation": {
+      "suggested_keyframes": 12,
+      "description": "armor reconfigures on same character and longsword, transitioning defensive posture to agile pose"
+    },
+    "adaptive_AI": {
+      "recent_player_window_s": 8,
+      "decision_cycle_s": 3.5,
+      "max_parallel_skills": 2,
+      "selection": "weighted random conditioned on observed player action; do not hard-counter 100% of time"
+    },
+    "render_policy": {
+      "full_body_actor_animation_slots": 1,
+      "separate_device_animation_slots": 1,
+      "independent_FX_tracks": 2,
+      "never_overlay_two_incompatible_body_poses": true,
+      "each_skill_has_own_damage_clock": true
+    },
+    "approved_combo_examples": [
+      [
+        "charged_slash",
+        "lightning"
+      ],
+      [
+        "charged_slash",
+        "fire_rain"
+      ],
+      [
+        "equipment_break",
+        "lightning"
+      ],
+      [
+        "equipment_break",
+        "charged_slash"
+      ],
+      [
+        "equipment_break",
+        "fire_rain"
+      ],
+      [
+        "equipment_break",
+        "binding_strike"
+      ],
+      [
+        "binding_strike",
+        "fire_rain"
+      ],
+      [
+        "binding_strike",
+        "lightning"
+      ],
+      [
+        "fire_rain",
+        "lightning"
+      ]
+    ],
+    "combo_constraints": {
+      "binding_and_lightning": "binding projectile collision required; lightning target marker snapshots player location and may miss",
+      "equipment_break": "pure debuff from mechanical device; can run alongside a sword attack",
+      "magic_magic": "one torso action may trigger two independently timed device FX tracks",
+      "incompatible_pair": "two full-body sword attacks cannot simultaneously force different poses"
+    },
+    "ultimate": {
+      "id": "ultimate_slash",
+      "name_zh": "極致一刀",
+      "timer_s": 300,
+      "starts_after": "phase2_transform_complete",
+      "normal_combo_pool": false,
+      "sequence": [
+        "timer reaches zero",
+        "force-bind player",
+        "boss longsword charge",
+        "arena-wide slash",
+        "player defeat"
+      ],
+      "unavoidable": true,
+      "unblockable": true,
+      "uncounterable": true,
+      "presentation": "distinct unambiguous boss body charge and slash, not a cinematic-only poster. Game player sprite remains the real player model."
+    }
+  },
+  "qa_requirements": [
+    "stable model/body proportions and sword continuity across directions and frames",
+    "render-to-alpha verification: transparent pixels truly alpha=0 (not simulated checkerboard)",
+    "full moving and attack animations with foot anchor stable",
+    "no gaps/cut edges/ghost silhouettes from sheet conversion",
+    "attack active interval syncs precisely with animation frames",
+    "core opens and closes with correct hitbox and damage multiplier",
+    "phase2 two FX tracks do not replace main pose",
+    "one hit event does not multi-hit unintentionally",
+    "real Pygame GameScene.draw screenshots before acceptance"
+  ],
+  "artwork_generated_in_this_turn": {
+    "status": "exploratory_only_not_accepted_as_game_assets",
+    "warning": "some generations do not follow requested skill, background alpha, or approved scale; they must not be integrated directly"
+  }
+}

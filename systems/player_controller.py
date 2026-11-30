@@ -13,7 +13,7 @@ class PlayerController:
         self.rect.center = (round(x), round(y))
         self.enabled = True
 
-    def update(self, dt, obstacles=None, keys=None):
+    def update(self, dt, obstacles=None, keys=None, bounds=None):
         if not self.enabled:
             self.state = "idle"
             return
@@ -66,6 +66,14 @@ class PlayerController:
                         target = min(target, obstacle.top - old.height / 2)
                     elif amount < 0 and old.top >= obstacle.bottom and proposed.top < obstacle.bottom:
                         target = max(target, obstacle.bottom + old.height / 2)
+            # Clamp the FOOTPRINT before committing each axis, so the actor
+            # never briefly steps outside the map and the animation matches
+            # actual displacement. Wall/door colliders remain independent.
+            if bounds is not None:
+                half = (old.width / 2) if axis == "x" else (old.height / 2)
+                low = bounds.left if axis == "x" else bounds.top
+                high = bounds.right if axis == "x" else bounds.bottom
+                target = max(low + half, min(high - half, target))
             if axis == "x":
                 self.position.x = target
             else:

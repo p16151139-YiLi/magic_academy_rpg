@@ -1,0 +1,10 @@
+{
+  "version": "V9.8.99",
+  "test_type": "offline compatibility + source contract; NOT Pygame / GameScene screenshot",
+  "integrated_atlases": 20,
+  "directional_frame_blits": 672,
+  "actor_once_and_layer_order": true,
+  "exact_actor_timeline_facing_contract": true,
+  "original_balanced_actor_not_duplicated": true,
+  "real_sdl_game_scene_verified": false
+}

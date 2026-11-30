@@ -1,0 +1,53 @@
+{
+  "release": "V9.8.71",
+  "combat_actor": {
+    "ranged": "assets/characters/sprites/balanced_mage/combat_ready_ranged.png",
+    "melee": "assets/characters/sprites/balanced_mage/combat_ready_melee.png",
+    "cell": [
+      96,
+      96
+    ],
+    "order": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "book_hidden": true,
+    "weapon_held": true
+  },
+  "slash": {
+    "file": "assets/effects/skills/balanced_mage/slash_4dir_12_fx.png",
+    "cell": [
+      180,
+      180
+    ],
+    "rows": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "frames_per_row": 12,
+    "impact_frame_zero_based": 7,
+    "impact_seconds": 0.40833333333333327,
+    "melee_only": true,
+    "no_flying_projectile": true
+  },
+  "arrow": {
+    "file": "assets/effects/skills/balanced_mage/arrow_projectile_8.png",
+    "cell": [
+      96,
+      48
+    ],
+    "frames": 8,
+    "release_seconds": 0.3,
+    "source_4dir": "assets/effects/skills/balanced_mage/arrow_energy_4dir.png",
+    "flight_visual_only": true
+  },
+  "sources": [
+    "平衡法師藍光武器戰鬥精靈圖.png",
+    "平衡法師魔力斬四向特效圖鑑.png",
+    "藍色魔力箭四向動畫精靈表.png"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "source_version": "V9.8.92",
+  "animation_integration_version": "V9.8.93",
+  "active_skills_with_attached_assets": 11,
+  "active_animation_files": [
+    {
+      "skill": "magic_bolt",
+      "path": "assets/effects/skills/v9890/magic_bolt_cast_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "magic_bolt",
+      "path": "assets/effects/skills/v9890/magic_bolt_projectile_12.png",
+      "width": 960,
+      "height": 80
+    },
+    {
+      "skill": "melee_mana_fortify",
+      "path": "assets/effects/skills/v9890/melee_mana_fortify_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "melee_defense_conversion",
+      "path": "assets/effects/skills/v9890/melee_defense_conversion_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "melee_empowered_slash",
+      "path": "assets/effects/skills/v9890/melee_empowered_slash_4dir_12.png",
+      "width": 3072,
+      "height": 1024
+    },
+    {
+      "skill": "melee_last_stand",
+      "path": "assets/effects/skills/v9890/melee_last_stand_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "ranged_meteor",
+      "path": "assets/effects/skills/ranged_mage/meteor_rain.png",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "skill": "ranged_meteor",
+      "path": "assets/effects/skills/v9890/ranged_meteor_impact_12.png",
+      "width": 3456,
+      "height": 288
+    },
+    {
+      "skill": "ranged_mana_shield",
+      "path": "assets/effects/skills/ranged_mage/mana_shield.png",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "skill": "balanced_form",
+      "path": "assets/effects/skills/v9890/balanced_form_to_melee_vfx_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "balanced_form",
+      "path": "assets/effects/skills/v9890/balanced_form_to_ranged_vfx_4dir_12.png",
+      "width": 2304,
+      "height": 768
+    },
+    {
+      "skill": "balanced_arrow",
+      "path": "assets/characters/sprites/balanced_mage/combat_action_ranged.png",
+      "width": 1920,
+      "height": 448
+    },
+    {
+      "skill": "balanced_arrow",
+      "path": "assets/effects/skills/balanced_mage/arrow_projectile_8.png",
+      "width": 768,
+      "height": 48
+    },
+    {
+      "skill": "balanced_burst",
+      "path": "assets/characters/sprites/balanced_mage/burst_cast_actor_4dir_12.png",
+      "width": 1920,
+      "height": 448
+    },
+    {
+      "skill": "balanced_burst",
+      "path": "assets/effects/skills/balanced_mage/burst_beam_4dir_12.png",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "skill": "balanced_burst",
+      "path": "assets/effects/skills/balanced_mage/burst_plasma_new_6.png",
+      "width": 3900,
+      "height": 72
+    },
+    {
+      "skill": "balanced_slash",
+      "path": "assets/characters/sprites/balanced_mage/combat_action_melee.png",
+      "width": 1920,
+      "height": 448
+    }
+  ],
+  "new_passive_and_spirit_effect_sheets": [
+    "assets/effects/skills/v9893/balanced_spirit_gain_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_spirit_spend_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_spirit_decay_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_lifesteal_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_haste_4dir_12.png",
+    "assets/effects/skills/v9893/balanced_drive_4dir_12.png"
+  ],
+  "new_effect_frames": 288,
+  "real_game_sdl_test_executed": false,
+  "visual_approval": false,
+  "status": "INTEGRATED CANDIDATE ONLY"
+}

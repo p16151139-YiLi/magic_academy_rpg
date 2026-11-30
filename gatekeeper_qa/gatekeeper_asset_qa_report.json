@@ -1,0 +1,2472 @@
+{
+  "schema": "gatekeeper_asset_qa_v1",
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "source_grid": "6 columns by 4 direction rows",
+  "approved": {
+    "charged_slash": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "守門者蓄力斬動畫精靈表.png",
+      "output": "assets/characters/gatekeeper/phase1/charged_slash_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            42,
+            22,
+            225,
+            212
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            40,
+            28,
+            238,
+            218
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            27,
+            29,
+            230,
+            216
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            39,
+            33,
+            227,
+            217
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            32,
+            40,
+            244,
+            222
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            33,
+            32,
+            221,
+            216
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            41,
+            17,
+            213,
+            217
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            31,
+            24,
+            223,
+            217
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            22,
+            23,
+            225,
+            213
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            19,
+            26,
+            215,
+            217
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            3,
+            33,
+            236,
+            213
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            20,
+            19,
+            221,
+            211
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            60,
+            14,
+            224,
+            215
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            36,
+            22,
+            230,
+            215
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            36,
+            18,
+            230,
+            215
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            27,
+            22,
+            224,
+            215
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            14,
+            29,
+            252,
+            212
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            37,
+            18,
+            233,
+            212
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            60,
+            16,
+            230,
+            224
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            36,
+            20,
+            230,
+            221
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            27,
+            21,
+            249,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            30,
+            26,
+            235,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            28,
+            30,
+            246,
+            221
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            34,
+            23,
+            223,
+            220
+          ],
+          "flags": []
+        }
+      ]
+    },
+    "equipment_break": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "裝備破壞_守門騎士符文施放紋理.png",
+      "output": "assets/characters/gatekeeper/phase1/equipment_break_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            47,
+            19,
+            234,
+            218
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            45,
+            19,
+            232,
+            217
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            39,
+            19,
+            233,
+            231
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            30,
+            19,
+            228,
+            241
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            20,
+            19,
+            240,
+            242
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            33,
+            19,
+            224,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            41,
+            17,
+            218,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            42,
+            17,
+            221,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            19,
+            17,
+            222,
+            224
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            3,
+            16,
+            222,
+            235
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            8,
+            17,
+            229,
+            238
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            33,
+            17,
+            211,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            58,
+            15,
+            229,
+            221
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            55,
+            15,
+            229,
+            221
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            44,
+            14,
+            252,
+            227
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            35,
+            14,
+            244,
+            238
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            28,
+            14,
+            241,
+            239
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            46,
+            15,
+            220,
+            222
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            58,
+            14,
+            230,
+            224
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            49,
+            14,
+            226,
+            224
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            33,
+            14,
+            232,
+            234
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            17,
+            15,
+            226,
+            238
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            18,
+            14,
+            226,
+            241
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            33,
+            14,
+            218,
+            224
+          ],
+          "flags": []
+        }
+      ]
+    },
+    "fire_rain": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "火焰雨守門騎士動畫精靈表.png",
+      "output": "assets/characters/gatekeeper/phase1/fire_rain_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            64,
+            32,
+            235,
+            214
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            59,
+            31,
+            227,
+            210
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            36,
+            5,
+            225,
+            243
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            17,
+            0,
+            233,
+            245
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            15,
+            11,
+            238,
+            243
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            17,
+            32,
+            232,
+            239
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            53,
+            24,
+            216,
+            204
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            55,
+            25,
+            208,
+            201
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            28,
+            5,
+            224,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            14,
+            3,
+            227,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            16,
+            0,
+            237,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            23,
+            25,
+            227,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            78,
+            17,
+            234,
+            193
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            64,
+            16,
+            218,
+            191
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            32,
+            0,
+            224,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            13,
+            0,
+            233,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            21,
+            0,
+            230,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            21,
+            17,
+            224,
+            212
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            80,
+            8,
+            233,
+            195
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            46,
+            4,
+            223,
+            195
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            26,
+            0,
+            225,
+            224
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            9,
+            0,
+            238,
+            224
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            14,
+            0,
+            236,
+            223
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            18,
+            7,
+            224,
+            217
+          ],
+          "flags": []
+        }
+      ]
+    },
+    "lightning": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "機械聖騎士雷擊動畫精靈表.png",
+      "output": "assets/characters/gatekeeper/phase1/lightning_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            42,
+            33,
+            211,
+            215
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            42,
+            33,
+            211,
+            220
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            31,
+            33,
+            233,
+            248
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            34,
+            16,
+            220,
+            244
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            25,
+            0,
+            233,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            37,
+            33,
+            223,
+            237
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            46,
+            31,
+            205,
+            210
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            45,
+            31,
+            205,
+            210
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            31,
+            31,
+            225,
+            239
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            33,
+            7,
+            220,
+            237
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            16,
+            0,
+            221,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            38,
+            31,
+            219,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            61,
+            30,
+            206,
+            211
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            61,
+            30,
+            207,
+            211
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            32,
+            30,
+            232,
+            240
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            32,
+            7,
+            220,
+            236
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            28,
+            0,
+            237,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            34,
+            30,
+            221,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            60,
+            25,
+            215,
+            213
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            49,
+            25,
+            217,
+            213
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            29,
+            25,
+            235,
+            242
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            24,
+            8,
+            222,
+            239
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            20,
+            0,
+            240,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            33,
+            25,
+            222,
+            225
+          ],
+          "flags": []
+        }
+      ]
+    },
+    "binding_strike": {
+      "status": "replaced_original_incorrect_melee_pose_with_new_generated_RANGED_CAST_not_visual_approved",
+      "source": "a_clean_spritesheet_png_with_transparent_checkerbo.png (GIF auto-assembled 12 frames)",
+      "output": "assets/characters/gatekeeper/phase1/binding_strike_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "row": 0,
+          "column": 0,
+          "opaque_pixels": 19359,
+          "nonempty": true
+        },
+        {
+          "row": 0,
+          "column": 1,
+          "opaque_pixels": 19809,
+          "nonempty": true
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "opaque_pixels": 22491,
+          "nonempty": true
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "opaque_pixels": 23960,
+          "nonempty": true
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "opaque_pixels": 22851,
+          "nonempty": true
+        },
+        {
+          "row": 0,
+          "column": 5,
+          "opaque_pixels": 20233,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "opaque_pixels": 16437,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "opaque_pixels": 15623,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "opaque_pixels": 19020,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "opaque_pixels": 21003,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "opaque_pixels": 19362,
+          "nonempty": true
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "opaque_pixels": 16522,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "opaque_pixels": 16087,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "opaque_pixels": 14999,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "opaque_pixels": 19115,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "opaque_pixels": 21070,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "opaque_pixels": 19116,
+          "nonempty": true
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "opaque_pixels": 15968,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "opaque_pixels": 20114,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "opaque_pixels": 18412,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "opaque_pixels": 21834,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "opaque_pixels": 23410,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "opaque_pixels": 21132,
+          "nonempty": true
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "opaque_pixels": 20051,
+          "nonempty": true
+        }
+      ],
+      "checks": {
+        "all_nonempty": true,
+        "physical_fake_checker_removed": true
+      }
+    },
+    "core_cycle": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "守門騎士核心暴露破壞動畫圖集.png",
+      "output": "assets/characters/gatekeeper/phase1/core_cycle_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            50,
+            12,
+            253,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            50,
+            12,
+            253,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            50,
+            12,
+            253,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            50,
+            12,
+            253,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            27,
+            12,
+            256,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            12,
+            253,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            42,
+            12,
+            219,
+            230
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            42,
+            12,
+            221,
+            230
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            42,
+            12,
+            221,
+            230
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            41,
+            12,
+            226,
+            230
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            23,
+            16,
+            246,
+            231
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            42,
+            12,
+            224,
+            230
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            63,
+            9,
+            246,
+            227
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            60,
+            9,
+            246,
+            227
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            57,
+            9,
+            246,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            51,
+            9,
+            246,
+            227
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            39,
+            17,
+            256,
+            228
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            9,
+            244,
+            227
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            54,
+            8,
+            237,
+            232
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            49,
+            8,
+            237,
+            232
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            47,
+            8,
+            237,
+            232
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            44,
+            8,
+            239,
+            232
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            34,
+            11,
+            256,
+            232
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            8,
+            237,
+            232
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        }
+      ]
+    },
+    "ultimate_slash_exploration": {
+      "status": "structurally_normalized_not_visual_approved",
+      "source": "守門者極致一刀像素動畫圖集.png",
+      "output": "assets/characters/gatekeeper/phase1/ultimate_slash_exploration_4dir_6f_rgba.png",
+      "size": [
+        1920,
+        1280
+      ],
+      "grid": {
+        "rows": 4,
+        "columns": 6,
+        "cell": [
+          320,
+          320
+        ]
+      },
+      "frames": [
+        {
+          "direction": "down",
+          "index": 0,
+          "visible_bbox_256": [
+            27,
+            30,
+            233,
+            224
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 1,
+          "visible_bbox_256": [
+            15,
+            21,
+            247,
+            244
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 2,
+          "visible_bbox_256": [
+            19,
+            17,
+            242,
+            241
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 3,
+          "visible_bbox_256": [
+            16,
+            15,
+            239,
+            239
+          ],
+          "flags": []
+        },
+        {
+          "direction": "down",
+          "index": 4,
+          "visible_bbox_256": [
+            0,
+            10,
+            254,
+            241
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "down",
+          "index": 5,
+          "visible_bbox_256": [
+            16,
+            32,
+            244,
+            229
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 0,
+          "visible_bbox_256": [
+            16,
+            27,
+            222,
+            209
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 1,
+          "visible_bbox_256": [
+            10,
+            14,
+            243,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 2,
+          "visible_bbox_256": [
+            13,
+            10,
+            239,
+            228
+          ],
+          "flags": []
+        },
+        {
+          "direction": "left",
+          "index": 3,
+          "visible_bbox_256": [
+            4,
+            7,
+            256,
+            229
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 4,
+          "visible_bbox_256": [
+            0,
+            9,
+            256,
+            231
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "left",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            22,
+            248,
+            213
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 0,
+          "visible_bbox_256": [
+            29,
+            19,
+            228,
+            207
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 1,
+          "visible_bbox_256": [
+            16,
+            9,
+            244,
+            222
+          ],
+          "flags": []
+        },
+        {
+          "direction": "right",
+          "index": 2,
+          "visible_bbox_256": [
+            18,
+            3,
+            239,
+            219
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 3,
+          "visible_bbox_256": [
+            3,
+            5,
+            256,
+            256
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 4,
+          "visible_bbox_256": [
+            0,
+            1,
+            256,
+            223
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "right",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            19,
+            240,
+            209
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 0,
+          "visible_bbox_256": [
+            25,
+            14,
+            233,
+            212
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 1,
+          "visible_bbox_256": [
+            20,
+            4,
+            243,
+            234
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 2,
+          "visible_bbox_256": [
+            16,
+            5,
+            241,
+            237
+          ],
+          "flags": []
+        },
+        {
+          "direction": "up",
+          "index": 3,
+          "visible_bbox_256": [
+            14,
+            0,
+            256,
+            224
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 4,
+          "visible_bbox_256": [
+            0,
+            1,
+            256,
+            233
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        },
+        {
+          "direction": "up",
+          "index": 5,
+          "visible_bbox_256": [
+            0,
+            14,
+            248,
+            216
+          ],
+          "flags": [
+            "original_frame_may_touch_edge"
+          ]
+        }
+      ]
+    }
+  },
+  "flags": [
+    {
+      "asset": "charged_slash",
+      "direction": "left",
+      "index": 4,
+      "visible_bbox_256": [
+        3,
+        33,
+        236,
+        213
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "equipment_break",
+      "direction": "left",
+      "index": 3,
+      "visible_bbox_256": [
+        3,
+        16,
+        222,
+        235
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "down",
+      "index": 3,
+      "visible_bbox_256": [
+        17,
+        0,
+        233,
+        245
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "left",
+      "index": 2,
+      "visible_bbox_256": [
+        28,
+        5,
+        224,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "left",
+      "index": 3,
+      "visible_bbox_256": [
+        14,
+        3,
+        227,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "left",
+      "index": 4,
+      "visible_bbox_256": [
+        16,
+        0,
+        237,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "right",
+      "index": 2,
+      "visible_bbox_256": [
+        32,
+        0,
+        224,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "right",
+      "index": 3,
+      "visible_bbox_256": [
+        13,
+        0,
+        233,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "right",
+      "index": 4,
+      "visible_bbox_256": [
+        21,
+        0,
+        230,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "up",
+      "index": 2,
+      "visible_bbox_256": [
+        26,
+        0,
+        225,
+        224
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "up",
+      "index": 3,
+      "visible_bbox_256": [
+        9,
+        0,
+        238,
+        224
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "fire_rain",
+      "direction": "up",
+      "index": 4,
+      "visible_bbox_256": [
+        14,
+        0,
+        236,
+        223
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "lightning",
+      "direction": "down",
+      "index": 4,
+      "visible_bbox_256": [
+        25,
+        0,
+        233,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "lightning",
+      "direction": "left",
+      "index": 4,
+      "visible_bbox_256": [
+        16,
+        0,
+        221,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "lightning",
+      "direction": "right",
+      "index": 4,
+      "visible_bbox_256": [
+        28,
+        0,
+        237,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "lightning",
+      "direction": "up",
+      "index": 4,
+      "visible_bbox_256": [
+        20,
+        0,
+        240,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 0,
+      "visible_bbox_256": [
+        50,
+        12,
+        253,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 1,
+      "visible_bbox_256": [
+        50,
+        12,
+        253,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 2,
+      "visible_bbox_256": [
+        50,
+        12,
+        253,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 3,
+      "visible_bbox_256": [
+        50,
+        12,
+        253,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 4,
+      "visible_bbox_256": [
+        27,
+        12,
+        256,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "down",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        12,
+        253,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "right",
+      "index": 4,
+      "visible_bbox_256": [
+        39,
+        17,
+        256,
+        228
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "right",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        9,
+        244,
+        227
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "up",
+      "index": 4,
+      "visible_bbox_256": [
+        34,
+        11,
+        256,
+        232
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "core_cycle",
+      "direction": "up",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        8,
+        237,
+        232
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "down",
+      "index": 4,
+      "visible_bbox_256": [
+        0,
+        10,
+        254,
+        241
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "left",
+      "index": 3,
+      "visible_bbox_256": [
+        4,
+        7,
+        256,
+        229
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "left",
+      "index": 4,
+      "visible_bbox_256": [
+        0,
+        9,
+        256,
+        231
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "left",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        22,
+        248,
+        213
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "right",
+      "index": 2,
+      "visible_bbox_256": [
+        18,
+        3,
+        239,
+        219
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "right",
+      "index": 3,
+      "visible_bbox_256": [
+        3,
+        5,
+        256,
+        256
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "right",
+      "index": 4,
+      "visible_bbox_256": [
+        0,
+        1,
+        256,
+        223
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "right",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        19,
+        240,
+        209
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "up",
+      "index": 3,
+      "visible_bbox_256": [
+        14,
+        0,
+        256,
+        224
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "up",
+      "index": 4,
+      "visible_bbox_256": [
+        0,
+        1,
+        256,
+        233
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    },
+    {
+      "asset": "ultimate_slash_exploration",
+      "direction": "up",
+      "index": 5,
+      "visible_bbox_256": [
+        0,
+        14,
+        248,
+        216
+      ],
+      "flags": [
+        "original_frame_may_touch_edge"
+      ]
+    }
+  ],
+  "note": "Sprite-baked effects in source sheets still need fully separate actor sprites; background cleanup is not sprite-pose approval."
+}
