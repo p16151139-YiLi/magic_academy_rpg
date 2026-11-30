@@ -37,6 +37,8 @@ jobs:
           done
           find browser-stage -name '*.py' -print0 | xargs -0 sed -i 's/\.wav/\.ogg/g'
           python -m pygbag --build --width 1280 --height 720 --title "Magic Academy" browser-stage
+          curl --fail --silent --show-error --location https://cdn.jsdelivr.net/npm/browserfs@1.4.3/dist/browserfs.min.js -o browser-stage/build/web/browserfs.min.js
+          sed -i 's|https://pygame-web.github.io/cdn/0.9.3//browserfs.min.js|./browserfs.min.js|' browser-stage/build/web/index.html
           test -s browser-stage/build/web/index.html
           test -s browser-stage/build/web/browser-stage.apk
       - uses: actions/upload-pages-artifact@v3
