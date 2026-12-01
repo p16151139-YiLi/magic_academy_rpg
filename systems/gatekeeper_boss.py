@@ -254,8 +254,8 @@ class GatekeeperBoss:
             if self.phase==2:self.cooldowns[skill]=self.elapsed+10.
         elif skill=='binding_strike':
             # Corrected: it is a ranged binding magic projectile. Sword remains held.
-            a=atan2(player.y-self.y,player.x-self.x)
-            self._schedule(.35,'binding_projectile_spawn',cast_id=cid,angle=a)
+            self._schedule(.35,'binding_projectile_spawn',cast_id=cid,
+                           decoy=decoy if player is decoy else None)
         elif skill=='lightning':
             lock=(float(player.x),float(player.y))
             if self._valid_ground(*lock):
@@ -263,7 +263,8 @@ class GatekeeperBoss:
                 self._emit('warning',skill=skill,target_xy=lock,duration=1.3,cast_id=cid)
             else:self._emit('invalid_target',skill=skill)
         elif skill=='fire_rain':
-            places=self._random_fire_places(6)
+            lock = (float(player.x), float(player.y))
+            places = ([lock] if self._valid_ground(*lock) else []) + self._random_fire_places(5)
             for j,(x,y) in enumerate(places):
                 self.marks.append(GroundMark('fire',x,y,42.,self.elapsed+1.1+j*.18,.3,cid))
                 self._emit('warning',skill=skill,target_xy=(round(x,2),round(y,2)),cast_id=cid)
@@ -287,7 +288,10 @@ class GatekeeperBoss:
                         decoy.take_hit()
                 self._emit('sword_active',cast_id=d['cast_id'],landed=dist<=140 and cos(a-angle)>=cos(pi*.44))
             elif k=='binding_projectile_spawn':
-                a=d['angle']
+                target = d.get('decoy')
+                if target is None or not target.active:
+                    target = player
+                a = atan2(target.y-self.y,target.x-self.x)
                 self.projectiles.append(Projectile(self.x,self.y,cos(a),sin(a),expire_at=self.elapsed+3.0))
                 self._emit('binding_projectile_spawn',cast_id=d['cast_id'])
             elif k=='equipment_debuff_pulse':
@@ -357,7 +361,7 @@ class GatekeeperBoss:
                 if skill=='binding_strike' and self.core_exposed:
                     self._emit('skill_skipped_core_open',skill=skill)
                 else:self.cast(skill,player)
-                self.next_cast_at=self.elapsed+3.1
+                self.next_cast_at=self.elapsed+2.25
         elif self.phase==2 and not self.ultimate_started:
             if self.phase2_ready_at is not None and self.elapsed>=self.phase2_ready_at:
                 self.phase2_ready_at=None
@@ -377,7 +381,7 @@ class GatekeeperBoss:
                         self.last_pair=pair
                         self._emit('combo_begin',skills=pair,parallel=True)
                         for skill in pair:self.cast(skill,player)
-                    self.next_combo_at=self.elapsed+3.5
+                    self.next_combo_at=self.elapsed+2.65
         if self.ultimate_started and self.ultimate_impact_at is not None and self.elapsed>=self.ultimate_impact_at:
             self.ultimate_impact_at=None
             player.hp=0;player.forced_defeat=True

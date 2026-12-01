@@ -49,7 +49,7 @@ MELEE_TIMELINES = {
 # Shield: protection begins on the visually complete shell at 0.260s.
 RANGED_TIMELINES = {
     'ranged_meteor': SkillTimeline(
-        'ranged_meteor', 'ranged_meteor_4dir_12.png', 12, .975, 8, 'damage'),
+        'ranged_meteor', 'ranged_meteor_shower_4dir_12.png', 12, .975, 8, 'damage'),
     'ranged_mana_shield': SkillTimeline(
         'ranged_mana_shield', 'ranged_mana_shield_4dir_12.png', 12, .780, 4, 'buff'),
 }

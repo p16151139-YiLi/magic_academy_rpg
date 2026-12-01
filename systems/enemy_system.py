@@ -86,10 +86,10 @@ class Enemy:
             return max(0.0, float(stats[f'{field}_base']) +
                        float(stats[f'{field}_per_level']) * difference)
         # Per-family stats replace the old uniform HP/attack-by-level shortcut.
-        self.max_hp = round(scaled('hp'), 2)
+        self.max_hp = round(scaled('hp') * 1.22, 2)
         self.health = self.max_hp
-        self.physical_attack = round(scaled('physical_attack'), 2)
-        self.magic_attack = round(scaled('magic_attack'), 2)
+        self.physical_attack = round(scaled('physical_attack') * 1.15, 2)
+        self.magic_attack = round(scaled('magic_attack') * 1.15, 2)
         self.attack_power = max(self.physical_attack, self.magic_attack)
         self._physical_defense = round(scaled('physical_defense'), 2)
         self._magic_defense = round(scaled('magic_defense'), 2)

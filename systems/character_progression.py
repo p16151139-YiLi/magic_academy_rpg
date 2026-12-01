@@ -137,9 +137,11 @@ class CharacterProgression:
         synchronize(self.data,old)
         self.save()
         return True
-    def gain_exp(self,amount):
+    def gain_exp(self,amount, *, gold=0):
         if not isinstance(amount,int) or amount<0: raise ValueError('經驗值必須為非負整數')
         self.reload(); old=(self.data['max_hp'],self.data['max_mp'])
+        if not isinstance(gold,int) or gold<0: raise ValueError('金幣必須為非負整數')
+        self.data['gold']+=gold
         self.data['exp']+=amount
         levels=0
         while self.data['level']<30 and self.data['exp']>=self.data['exp_to_next_level']:
@@ -152,6 +154,9 @@ class CharacterProgression:
         sync_level_skill_points(self.data)
         if self.data['level']>=30:self.data['exp']=0
         synchronize(self.data,old)
+        if levels:
+            self.data['hp']=self.data['max_hp']
+            self.data['mp']=self.data['max_mp']
         self.save()
         return levels
     def upgrade_skill(self, skill_id):

@@ -91,8 +91,8 @@
       "dialogue_profile": "selena",
       "seat_id": "lib13_left_back_A",
       "seated_sprite_art": "v9817_user_approved_independently_generated_png",
-      "seated_visual_height_px": 84,
-      "sprite_scale": 0.59574468,
+      "seated_visual_height_px": 73,
+      "sprite_scale": 0.77659574,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 84,
@@ -182,9 +182,9 @@
       "activity": "research",
       "dialogue_profile": "nina",
       "seat_id": "lib13_left_back_B",
-      "seated_visual_height_px": 85,
+      "seated_visual_height_px": 73,
       "seated_sprite_art": "v9818_new_independent_generated_sprite_including_one_chair_94px",
-      "sprite_scale": 0.61702128,
+      "sprite_scale": 0.77659574,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 85,
@@ -723,18 +723,18 @@
     {
       "id": "lib13_stack_L1",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 306,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 314,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -749,18 +749,18 @@
     {
       "id": "lib13_stack_L2",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 462,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 470,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -775,18 +775,18 @@
     {
       "id": "lib13_stack_L3",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 616,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 624,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -801,18 +801,18 @@
     {
       "id": "lib13_stack_R1",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 918,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 926,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -827,18 +827,18 @@
     {
       "id": "lib13_stack_R2",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 1074,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 1082,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -853,18 +853,18 @@
     {
       "id": "lib13_stack_R3",
       "image": "assets/maps/library_v9816/library_bookshelf_front_generated_from_scratch.png",
-      "x": 1230,
-      "y": 326,
-      "width": 136,
-      "height": 274,
+      "x": 1238,
+      "y": 381,
+      "width": 120,
+      "height": 219,
       "group": "tall_bookshelf",
       "depth_y": 595,
       "collision_rects": [
         [
-          15,
-          242,
-          106,
-          17
+          13,
+          194,
+          93,
+          13
         ]
       ],
       "collision_type": "segmented_footprint",
@@ -1056,18 +1056,18 @@
     {
       "id": "lib13_globe_L",
       "image": "assets/maps/library_v9813/armillary_on_stand.png",
-      "x": 66,
-      "y": 640,
-      "width": 128,
-      "height": 184,
+      "x": 78,
+      "y": 675,
+      "width": 104,
+      "height": 149,
       "group": "decor",
       "depth_y": 816,
       "collision_rects": [
         [
-          25,
-          156,
-          79,
-          25
+          20,
+          126,
+          64,
+          21
         ]
       ],
       "collision_type": "sprite_base_footprint_not_full_art_bounds",
@@ -1080,18 +1080,18 @@
     {
       "id": "lib13_globe_R",
       "image": "assets/maps/library_v9813/armillary_on_stand.png",
-      "x": 1478,
-      "y": 640,
-      "width": 128,
-      "height": 184,
+      "x": 1490,
+      "y": 675,
+      "width": 104,
+      "height": 149,
       "group": "decor",
       "depth_y": 816,
       "collision_rects": [
         [
-          25,
-          156,
-          79,
-          25
+          20,
+          126,
+          64,
+          21
         ]
       ],
       "collision_type": "sprite_base_footprint_not_full_art_bounds",

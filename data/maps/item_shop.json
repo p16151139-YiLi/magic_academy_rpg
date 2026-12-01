@@ -277,13 +277,13 @@
       "idle_animation": false,
       "draw_depth": 275,
       "render_note": "Independent counter covers merchant via the furniture depth pass.",
-      "sprite_visual_offset_y_px": 43,
-      "sprite_scale": 1.0851063829787233,
+      "sprite_visual_offset_y_px": 75,
+      "sprite_scale": 1.0,
       "activity": "shopkeeping",
       "talk_animation": true,
       "dialogue_profile": "erin",
       "hair_style": "波浪盤髮",
-      "counter_prompt_offset_y": 110,
+      "counter_prompt_offset_y": 102,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 108,
@@ -467,32 +467,32 @@
   "furniture": [
     {
       "id": "item_shop_service_counter",
-      "x": 531,
-      "y": 235,
-      "width": 610,
-      "height": 208,
+      "x": 604,
+      "y": 272,
+      "width": 464,
+      "height": 171,
       "image": "assets/maps/furniture/item_shop_independent_counter.png",
       "depth_y": 440,
       "solid": true,
       "render_over_baked_background": true,
       "collision_rects": [
         [
-          13,
-          69,
-          584,
-          109
+          10,
+          57,
+          444,
+          89
         ],
         [
-          13,
-          178,
-          58,
-          27
+          10,
+          146,
+          44,
+          22
         ],
         [
-          539,
-          178,
-          58,
-          27
+          410,
+          146,
+          44,
+          22
         ]
       ]
     }

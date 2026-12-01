@@ -145,7 +145,7 @@ class StatAudit(unittest.TestCase):
         self.assertFalse(any('loot' in str(e) for e in ev))
         scene=(BASE/'scenes/game_scene.py').read_text(encoding='utf8')
         self.assertIn('on_death=self._enemy_defeated',scene)
-        self.assertIn('gain_exp(reward)',scene)
+        self.assertIn('gain_exp(reward, gold=gold)',scene)
 
     def test_new_animation_events_use_same_combat_phase(self):
         world=EnemySystem()

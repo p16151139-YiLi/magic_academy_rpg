@@ -110,7 +110,7 @@
     },
     {
       "skill": "ranged_meteor",
-      "file": "assets/effects/skills/v9898/ranged_meteor_4dir_12.png",
+      "file": "assets/effects/skills/v9898/ranged_meteor_shower_4dir_12.png",
       "frame_size": [
         192,
         192
@@ -124,8 +124,8 @@
       "frames_per_direction": 12,
       "anchor": "world",
       "world_size": 277,
-      "generation_method": "legacy programmatic artwork, not visually accepted",
-      "sha256": "3ffeb9551f516ee435779205f99c1270222482bf81bf7e739a200597d21dd7ba"
+      "generation_method": "ImageGen meteor shower, shared world-space impact animation",
+      "sha256": "e989446bce76fdf3d456fad307da1b584ae460d0a2b2e18d3c016d449dbf4820"
     },
     {
       "skill": "ranged_mana_shield",

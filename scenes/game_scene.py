@@ -245,9 +245,10 @@ class GameScene(BaseScene):
             return
         self._play_game_sound("enemy_defeat.wav")
         player_level = self.combat_skills.progress.reload()["level"]
-        levels=self.combat_skills.progress.gain_exp(reward)
+        gold = enemy.level * (8 if enemy.config.get('tier') == 'elite' else 4) + 4
+        levels=self.combat_skills.progress.gain_exp(reward, gold=gold)
         self.combat_skills.refresh()
-        message = (f'擊敗 {enemy.config["name"]}，獲得 {reward} 經驗值'
+        message = (f'擊敗 {enemy.config["name"]}，獲得 {reward} 經驗值和 {gold} 金幣'
                    + (f'！提升 {levels} 級' if levels else ''))
         combat = self.combat_skills
         inventory = self.get_item_service().inventory
@@ -609,7 +610,7 @@ class GameScene(BaseScene):
                 # When the cursor is on the caster there is no defined aim
                 # vector. Reuse the visible facing for both gameplay and art,
                 # rather than letting CombatSkills keep an unrelated old aim.
-                if sid == 'magic_bolt' or abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
+                if sid != 'ranged_meteor' or abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
                     facing=self.player.controller.direction
                     axes={'down':(0,1),'left':(-1,0),
                           'right':(1,0),'up':(0,-1)}
@@ -894,11 +895,13 @@ class GameScene(BaseScene):
         self._resolve_lantern_wolf()
         if self.gatekeeper and self.gatekeeper.boss.dead:
             self.get_item_service().inventory.grant_gatekeeper_rewards()
+            self.combat_skills.progress.gain_exp(1200, gold=350)
+            self.combat_skills.refresh()
             self.npc_shop.save_quest_flag('gatekeeper_defeated')
             self.gatekeeper = None
             self.combat_skills.equipment_suppressed = False
             self.player.controller.enabled = True
-            self.player_world.show_message('擊敗守門人，獲得鎧甲和技能書。請回大廳向院長回報。', 4.0)
+            self.player_world.show_message('擊敗守門人，獲得鎧甲、技能書、1200 經驗值和 350 金幣。請回大廳向院長回報。', 4.0)
         # The form is a presentation state, never a different player class.
         self.player.form=self.combat_skills.form
         # Battle poses carry the energy weapon IN the hands, replacing the

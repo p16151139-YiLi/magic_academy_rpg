@@ -62,18 +62,19 @@ class GatekeeperEncounter:
                   else 'melee' if kind.startswith('melee') else 'ranged')
         self.boss.observe(action)
 
-    def _move_in_phase_two(self, dt):
+    def _pursue_player(self, dt):
         boss = self.boss
-        if boss.phase != 2 or boss.phase2_ready_at is not None or boss.ultimate_started:
+        if boss.phase2_ready_at is not None or boss.ultimate_started or boss.core_exposed or boss.elapsed < boss.stagger_until:
             return
         # Keep spell and sword wind-ups fixed at their announced origins.
         if boss.scheduled:
             return
         dx, dy = self.player.x - boss.x, self.player.y - boss.y
         distance = math.hypot(dx, dy)
-        if distance <= 150:
+        strike_distance = 110
+        if distance <= strike_distance:
             return
-        step = min(distance - 150, 205*dt)
+        step = min(distance - strike_distance, (205 if boss.phase == 2 else 115)*dt)
         destination = (boss.x + step*dx/distance, boss.y + step*dy/distance)
         if (boss._inside_arena(*destination, margin=self.radius)
                 and first_block((boss.x, boss.y), destination, boss.walls,
@@ -89,7 +90,7 @@ class GatekeeperEncounter:
             self.boss.observe('movement')
             self.movement_sample_at = self.boss.elapsed + .25
         self.player.x, self.player.y = position
-        self._move_in_phase_two(dt)
+        self._pursue_player(dt)
         self.events = self.boss.advance(dt, self.player)
         for event in self.events:
             if event.tag == 'equipment_numeric_suppressed':
