@@ -71,9 +71,9 @@
     443
   ],
   "gatekeeper_balance": {
-    "health_scale": 0.1,
-    "core_health_scale": 0.19,
-    "attack_scale": 0.25
+    "health_scale": 0.3,
+    "core_health_scale": 0.57,
+    "attack_scale": 0.75
   },
   "defeat_exit": "to_ruins_courtyard"
 }
