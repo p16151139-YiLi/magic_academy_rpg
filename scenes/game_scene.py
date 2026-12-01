@@ -552,7 +552,7 @@ class GameScene(BaseScene):
         screen.blit(label, label.get_rect(center=btn.center))
         if not self.shortcut_hint_open:
             return
-        rows = ["WASD / 方向鍵  移動", "E  互動    I  背包", "C  角色    K  技能", "Q 通用魔法彈   Z/X/V/B 職業技能", "M 地圖    Tab 選單", "1～6 使用右下快捷道具", "Esc 返回"]
+        rows = ["WASD / 方向鍵  移動", "E  互動    I  背包", "C  角色    K  技能", "Q 朝面向發射魔法彈   Z/X/V/B 職業技能", "M 地圖    Tab 選單", "1～6 使用右下快捷道具", "Esc 返回"]
         rendered = [font.render(row, True, (238, 235, 223)) for row in rows]
         width = max(item.get_width() for item in rendered) + 26
         panel = pygame.Rect(screen.get_width() - width - 14, 52, width, 12 + len(rows) * 28)
@@ -609,7 +609,7 @@ class GameScene(BaseScene):
                 # When the cursor is on the caster there is no defined aim
                 # vector. Reuse the visible facing for both gameplay and art,
                 # rather than letting CombatSkills keep an unrelated old aim.
-                if abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
+                if sid == 'magic_bolt' or abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
                     facing=self.player.controller.direction
                     axes={'down':(0,1),'left':(-1,0),
                           'right':(1,0),'up':(0,-1)}

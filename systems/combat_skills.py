@@ -9,6 +9,7 @@ from systems.character_progression import CharacterProgression, calculate
 from systems.skill_tree import all_skills, level_of, skill_value, passive_value
 from systems.skill_animation_timeline import MELEE_TIMELINES, RANGED_TIMELINES, BALANCED_TIMELINES
 from systems.burst_alignment import burst_muzzle, burst_direction
+from systems.enemy_collision import first_block, first_rect_fraction
 
 
 def mitigation(raw, defense):
@@ -31,6 +32,14 @@ def target_radius(t):
     rect=t.get('rect') if isinstance(t,dict) else getattr(t,'rect',None)
     if rect is not None:return max(rect.width,rect.height)/2
     return 15.
+
+
+def attack_point(target, origin):
+    body = getattr(target, 'hurtbox', None)
+    if body is None:
+        return target_position(target), target_radius(target)
+    return (max(body.left, min(origin[0], body.right)),
+            max(body.top, min(origin[1], body.bottom))), 0
 
 
 def target_stat(t,name):
@@ -76,7 +85,6 @@ def world_collision_end(a,b,obstacles,preserve_clear_range=False,channel='projec
     The historic 0.002 fraction margin is retained for authored spell effects.
     The burst's unobstructed full range is preserved, as in V9.8.89.
     """
-    from systems.enemy_collision import first_block
     best=first_block(a,b,obstacles,channel)
     if best is None: best=1.0
     if not (preserve_clear_range and best>=1.0-1e-9):
@@ -539,6 +547,8 @@ class CombatSkills:
             # source, including the shift above the small foot hitbox.
             if sid=='balanced_burst':
                 center=burst_muzzle(center,d)
+            elif sid=='magic_bolt':
+                center=(center[0], center[1]-20)
             reach=self.val(sid,'range')
             end=(center[0]+d[0]*reach,center[1]+d[1]*reach)
             # Burst preserves the complete skill reach when no solid
@@ -559,6 +569,14 @@ class CombatSkills:
                     for t in self.targets:
                         pos=target_position(t)
                         if not valid_target(t) or pos is None:continue
+                        body=getattr(t,'hurtbox',None)
+                        if body is not None:
+                            half_width=self.val(sid,'width')/2
+                            if first_rect_fraction(center,end,body,
+                                                   abs(d[1])*half_width,
+                                                   abs(d[0])*half_width) is not None:
+                                self._deal(t,sid,spell['damage_spirit'])
+                            continue
                         # A clamped point-to-segment distance alone creates a
                         # round end cap: targets up to width/2 BEYOND 650px
                         # would take damage even though the beam ends at 650.
@@ -585,9 +603,9 @@ class CombatSkills:
                                          'remaining':.55,'sid':sid})
                 hits=False
                 for t in self.targets:
-                    pos=target_position(t)
+                    pos,radius=attack_point(t,center_hit)
                     if not valid_target(t) or pos is None:continue
-                    if math.dist(pos,center_hit)<=self.val(sid,'radius')+target_radius(t):
+                    if math.dist(pos,center_hit)<=self.val(sid,'radius')+radius:
                         from systems.enemy_collision import line_clear
                         if line_clear(center_hit,pos,self.obstacles,'aoe'):
                             if self._deal(t,sid)>0:hits=True
@@ -598,9 +616,9 @@ class CombatSkills:
                                          'remaining':.25,'sid':sid,'range':reach,'arc':self.val(sid,'arc_degrees')})
                 hits=False
                 for t in self.targets:
-                    pos=target_position(t)
+                    pos,radius=attack_point(t,center)
                     if (valid_target(t) and pos is not None
-                            and hit_slash(pos,center,d,reach,self.val(sid,'arc_degrees'),target_radius(t))
+                            and hit_slash(pos,center,d,reach,self.val(sid,'arc_degrees'),radius)
                             and math.dist(world_collision_end(center,pos,self.obstacles,channel='melee'),pos)<=1.5):
                         if self._deal(t,sid)>0:hits=True
                 if hits:self._on_attack_hit(sid)
@@ -698,16 +716,34 @@ class CombatSkills:
                 end=(old[0]+d[0]*dist,old[1]+d[1]*dist)
                 full=fx['end']
                 if math.dist(fx['start'],end)>=math.dist(fx['start'],full):end=full
-                candidates=[]
-                for t in self.targets:
-                    pos=target_position(t)
-                    if (pos and valid_target(t)
-                            and math.dist(world_collision_end(old,pos,self.obstacles),pos)<1.5
-                            and squared_distance_line(pos,old,end)<=(target_radius(t)+9)**2):
-                        candidates.append((math.dist(old,pos),t))
+                wall = first_block(old, end, self.obstacles, 'projectile', radius=9)
+                candidates = []
+                for target in self.targets:
+                    if not valid_target(target):
+                        continue
+                    body = getattr(target, 'hurtbox', None)
+                    if body is not None:
+                        fraction = first_rect_fraction(old, end, body, 9, 9)
+                    else:
+                        pos = target_position(target)
+                        if pos is None or squared_distance_line(pos, old, end) > (target_radius(target)+9)**2:
+                            continue
+                        dx, dy = end[0]-old[0], end[1]-old[1]
+                        length = math.hypot(dx, dy)
+                        fraction = 0
+                        if length:
+                            vx, vy = pos[0]-old[0], pos[1]-old[1]
+                            forward = (vx*dx + vy*dy) / length
+                            lateral = (vx*dy - vy*dx) / length
+                            contact = forward - math.sqrt(max(0, (target_radius(target)+9)**2-lateral**2))
+                            fraction = max(0, min(1, contact/length))
+                    if fraction is not None and (wall is None or fraction < wall):
+                        candidates.append((fraction, target))
                 if candidates:
-                    t=min(candidates,key=lambda e:e[0])[1]
-                    if self._deal(t,fx['sid'])>0:self._on_attack_hit(fx['sid'])
+                    _, target = min(candidates, key=lambda candidate: candidate[0])
+                    if self._deal(target,fx['sid'])>0:self._on_attack_hit(fx['sid'])
+                    fx['remaining']=0
+                elif wall is not None:
                     fx['remaining']=0
                 fx['position']=end
                 if end==full:fx['remaining']=0

@@ -426,12 +426,12 @@
       "seat_id": "hall_bench_seat_01",
       "activity": "resting_on_bench",
       "dialogue_profile": "visitor_faye",
-      "seated_visual_height_px": 64,
+      "seated_visual_height_px": 80,
       "dialogue": [
         "你好，我是菲雅，今天來學院參觀。",
         "我坐在長椅上等朋友從圖書館回來。"
       ],
-      "sprite_scale": 0.68085106,
+      "sprite_scale": 0.85106383,
       "draw_depth": 619
     },
     {
@@ -451,12 +451,12 @@
       "seat_id": "hall_bench_seat_02",
       "activity": "resting_on_bench",
       "dialogue_profile": "visitor_arden",
-      "seated_visual_height_px": 66,
+      "seated_visual_height_px": 80,
       "dialogue": [
         "你好，我是亞登，今天來學院參觀。",
         "剛才參觀了學院，先坐在長椅休息一會兒。"
       ],
-      "sprite_scale": 0.70212766,
+      "sprite_scale": 0.85106383,
       "draw_depth": 619
     }
   ],

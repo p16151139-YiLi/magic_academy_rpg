@@ -1,5 +1,6 @@
 """V9.8.60: headless rules tests; no fake SDL renderer."""
 import json
+import math
 import tempfile
 import unittest
 from pathlib import Path
@@ -76,6 +77,34 @@ class Tests(unittest.TestCase):
                 combat._deal(target, 'magic_bolt')
             self.assertAlmostEqual(target['hp'],
                                    before - magic * (.9 * 2 + .35))
+
+    def test_magic_bolt_follows_four_straight_paths_and_hits_monster_body(self):
+        from systems.enemy_system import EnemySystem
+        progress = self.grant('ranged_mage')
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            combat = CombatSkills(progress)
+            world = EnemySystem()
+            enemy = world.spawn('training_doll', (400 + dx*140, 400 + dy*140), 2)
+            self.assertLess(enemy.hurtbox.top, enemy.rect.top)
+            self.assertTrue(combat.cast('magic_bolt', (400+dx*250, 400+dy*250),
+                                        (400, 400), [], [enemy]))
+            for _ in range(2):
+                combat.update(.05)
+                projectile = combat.effects[0]
+                x, y = projectile['position']
+                self.assertAlmostEqual((x-400)*dy - (y-380)*dx, 0)
+            for _ in range(5):
+                combat.update(.05)
+            self.assertLess(enemy.hp, enemy.max_hp)
+
+    def test_idle_monster_patrols_without_leaving_its_area(self):
+        from systems.enemy_system import EnemySystem
+        world = EnemySystem()
+        enemy = world.spawn('training_doll', (440, 380), 2)
+        for _ in range(35):
+            world.update(.06, (1100, 600))
+        self.assertGreater(enemy.walk_distance, 20)
+        self.assertLessEqual(math.dist(enemy.position, enemy.return_point), 66)
 
     def test_quest_locked_and_one_time_unlock(self):
         p=prog.CharacterProgression()

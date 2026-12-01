@@ -70,6 +70,9 @@ class Enemy:
     dead_recorded: bool = False
     animation_clock: float = 0.0
     walk_distance: float = 0.0
+    patrol_goal: tuple | None = None
+    patrol_index: int = 0
+    patrol_resume_at: float = 0.4
     active_count: int = 0
     hurt_at: float | None = None
     defeated_at: float | None = None
@@ -128,6 +131,11 @@ class Enemy:
     def rect(self):
         w, h = self.config['hitbox']
         return RectF(self.x - w/2, self.y - h/2, w, h)
+
+    @property
+    def hurtbox(self):
+        x, y, width, height = self.config['body_bounds']
+        return RectF(self.x + x, self.rect.bottom + y, width, height)
 
     @property
     def position(self): return (self.x, self.y)
@@ -324,11 +332,11 @@ class EnemySystem:
         if player_rect is not None: out.append(TerrainForActor(player_rect))
         return out
 
-    def _move_towards(self, e, dest, dt, player_rect, away=False):
+    def _move_towards(self, e, dest, dt, player_rect, away=False, speed_factor=1.0):
         vx, vy = dest[0] - e.x, dest[1] - e.y
         length = hypot(vx, vy)
         if length < 0.5: return
-        scale = (-1 if away else 1) * min(e.speed * (.65 if e.animation_clock < e.slow_until else 1) * dt, length) / length
+        scale = (-1 if away else 1) * min(e.speed * speed_factor * (.65 if e.animation_clock < e.slow_until else 1) * dt, length) / length
         delta = (vx*scale,vy*scale)
         before = e.position
         e.set_pos(swept_move(before, delta, e.config['hitbox'], self.terrain,
@@ -338,6 +346,24 @@ class EnemySystem:
         if moved > 0.05:
             e.walk_distance += moved
             e.face((e.x-before[0], e.y-before[1]))
+
+    def _patrol(self, e, dt, player_rect):
+        e.phase = 'idle'
+        if e.animation_clock < e.patrol_resume_at:
+            return
+        if e.patrol_goal is None:
+            angle = (e.uid + e.patrol_index * 3) * pi / 4
+            radius = min(65, e.config['leash'] * .25)
+            x, y = e.return_point
+            e.patrol_goal = (x + cos(angle) * radius, y + sin(angle) * radius)
+            e.patrol_index += 1
+        before = e.position
+        self._move_towards(e, e.patrol_goal, dt, player_rect, speed_factor=.45)
+        if hypot(e.x - before[0], e.y - before[1]) > .01:
+            e.phase = 'patrol'
+        if hypot(e.x - e.patrol_goal[0], e.y - e.patrol_goal[1]) < 1 or e.phase == 'idle':
+            e.patrol_goal = None
+            e.patrol_resume_at = e.animation_clock + .5 + (e.uid % 4) * .17
 
     def _reposition(self, e, player_pos, dt, player_rect):
         pref_lo, pref_hi = e.config['preferred_range']
@@ -525,7 +551,7 @@ class EnemySystem:
                 continue
             distance=hypot(e.x-player_pos[0],e.y-player_pos[1])
             if not player_alive or (self._attack_decoy is None and distance > e.config['aggro']):
-                e.phase='idle'
+                self._patrol(e, dt, player_rect)
                 continue
             e.face((player_pos[0]-e.x,player_pos[1]-e.y))
             move=self._choose_move(e,player_pos)

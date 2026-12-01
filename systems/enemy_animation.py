@@ -23,7 +23,7 @@ def choose_enemy_frame(enemy, meta):
         ratio=min(.999,max(0.,enemy.phase_elapsed/duration))
         count=int(phase_counts[('telegraph','active','recover').index(enemy.phase)])
         return ('attack',offsets[enemy.phase]+min(count-1,int(ratio*count)))
-    if enemy.phase in ('approach','reposition','return'):
+    if enemy.phase in ('approach','reposition','return','patrol'):
         stride=max(.1,float(meta.get('walk_stride_px',10)))
         return ('move',int(enemy.walk_distance/stride)%total)
     return ('move',0)
