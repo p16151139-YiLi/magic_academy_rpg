@@ -102,7 +102,7 @@ def first_block(p,q,walls,which='blocks_projectile',expand=0):
     return min((h for h in hits if h is not None),default=None)
 
 class GatekeeperBoss:
-    def __init__(self,x=320.,y=180.,arena=(0.,0.,900.,600.),walls=(),seed=7, *, health_scale=1., core_health_scale=1., attack_scale=1.):
+    def __init__(self,x=320.,y=180.,arena=(0.,0.,900.,600.),walls=(),seed=7, *, health_scale=1., core_health_scale=1., attack_scale=1., defense_scale=1.):
         self.x=float(x);self.y=float(y);self.arena=tuple(map(float,arena))
         self.walls=tuple(walls)
         self.rng=random.Random(seed)
@@ -110,6 +110,7 @@ class GatekeeperBoss:
         self.phase_two_hp = self.max_hp / 2
         self.max_core_hp = CORE_HP * core_health_scale
         self.attack_scale = attack_scale
+        self.defense_scale = defense_scale
         self.hp = self.max_hp
         self.phase=1;self.elapsed=0.;self.phase_elapsed=0.
         self.core_exposed=False;self.core_hp=self.max_core_hp;self.core_close_at=0.
@@ -153,7 +154,7 @@ class GatekeeperBoss:
         defense=(180 if damage_type=='physical' else 170) if self.phase==1 else (65 if damage_type=='physical' else 60)
         dmg = max(0.0, float(raw))
         if damage_type != 'true':
-            dmg *= 100 / (100 + defense)
+            dmg *= 100 / (100 + defense * self.defense_scale)
         floor = self.phase_two_hp if keep_phase_two and self.phase == 1 else 0
         dmg = min(dmg, max(0., self.hp - floor))
         self.hp = max(floor, self.hp-dmg)
