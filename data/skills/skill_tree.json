@@ -61,7 +61,7 @@
           1.2
         ],
         "mp": 5,
-        "cooldown": 0.8,
+        "cooldown": 0.5,
         "range": 450,
         "speed": 600
       },
@@ -89,7 +89,7 @@
         ],
         "mp": 10,
         "duration": 8,
-        "cooldown": 12
+        "cooldown": 7
       },
       "order": 3,
       "costs": [
@@ -118,7 +118,7 @@
         "convert_rate": 1.2,
         "mp": 12,
         "duration": 8,
-        "cooldown": 14
+        "cooldown": 8
       },
       "order": 4,
       "costs": [
@@ -198,7 +198,7 @@
         "hp_threshold": 0.2,
         "mp": 0,
         "duration": 10,
-        "cooldown": 75
+        "cooldown": 40
       },
       "order": 6,
       "costs": [
@@ -225,7 +225,7 @@
           1.8
         ],
         "mp": 22,
-        "cooldown": 8,
+        "cooldown": 4.5,
         "range": 250,
         "radius": 130,
         "action_time": 0.65
@@ -250,7 +250,7 @@
         "damage": [1.15, 1.30, 1.45],
         "burn_damage": [0.18, 0.22, 0.26],
         "mp": 9,
-        "cooldown": 3.5,
+        "cooldown": 2,
         "range": 450,
         "speed": 600
       },
@@ -332,7 +332,7 @@
         ],
         "mp": 16,
         "duration": 6,
-        "cooldown": 11
+        "cooldown": 6
       },
       "order": 10,
       "costs": [
@@ -351,7 +351,7 @@
       "max_level": 1,
       "description": "切換近戰／遠程型態，保留連擊",
       "effect": {
-        "cooldown": 1
+        "cooldown": 0.5
       },
       "order": 11,
       "costs": [],
@@ -419,7 +419,7 @@
           1.36
         ],
         "mp": 3,
-        "cooldown": 0.8,
+        "cooldown": 0.5,
         "range": 550,
         "speed": 650
       },
@@ -448,7 +448,7 @@
           1.8
         ],
         "mp": 18,
-        "cooldown": 8,
+        "cooldown": 4.5,
         "range": 650,
         "width": 72,
         "action_time": 0.35,
@@ -545,7 +545,7 @@
       "description": "G｜蓄力後斬擊前方，造成物理與魔法傷害。",
       "effect": {
         "mp": 20,
-        "cooldown": 11,
+        "cooldown": 6,
         "action_time": 0.65,
         "physical": 2.4,
         "magic": 1.2,
@@ -566,7 +566,7 @@
       "description": "G｜在指定範圍召喚落雷，造成魔法傷害。",
       "effect": {
         "mp": 20,
-        "cooldown": 11,
+        "cooldown": 6,
         "action_time": 0.65,
         "damage": 2.5,
         "range": 580,
@@ -586,7 +586,7 @@
       "description": "G｜射出貫穿光束並緩速敵人。",
       "effect": {
         "mp": 20,
-        "cooldown": 11,
+        "cooldown": 6,
         "action_time": 0.65,
         "damage": 1.9,
         "range": 550,

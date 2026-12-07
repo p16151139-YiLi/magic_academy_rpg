@@ -214,7 +214,7 @@ class Tests(unittest.TestCase):
         self.assertEqual(c.shield,0)  # V9.8.64 buff only at shield-opening frame
         for _ in range(10):c.update(.1)
         self.assertGreater(c.shield,0)
-        self.assertAlmostEqual(c.cooldowns['melee_last_stand'], 74)
+        self.assertAlmostEqual(c.cooldowns['melee_last_stand'], 39)
 
     def test_balanced_combo_switch_time_decay_burst_double_reset(self):
         p=self.grant('balanced_mage');c=CombatSkills(p)

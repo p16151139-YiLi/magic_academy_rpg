@@ -15,6 +15,9 @@ from systems.weapon_loot import roll_equipment
 from systems.mirror_step import MirrorDecoy
 
 
+FACING_VECTORS = {'down': (0, 1), 'left': (-1, 0), 'right': (1, 0), 'up': (0, -1)}
+
+
 class GameScene(BaseScene):
 
     def __init__(self, ctx, checkpoint=None):
@@ -606,8 +609,7 @@ class GameScene(BaseScene):
             if sid:
                 p=self.player.rect.center
                 facing=self.player.controller.direction
-                axes={'down':(0,1),'left':(-1,0),'right':(1,0),'up':(0,-1)}
-                dx,dy=axes.get(facing,(0,1))
+                dx,dy=FACING_VECTORS.get(facing,(0,1))
                 aim=(p[0]+dx,p[1]+dy)
                 success=self.combat_skills.cast(sid,aim=aim,position=p,
                     obstacles=self.enemy_system.terrain,targets=self.combat_targets())
@@ -683,8 +685,8 @@ class GameScene(BaseScene):
             return
         rect = self.player.rect
         start = pygame.Vector2(rect.center)
-        aim = pygame.Vector2(self.camera.screen_to_world(*pygame.mouse.get_pos()))
-        offset = (aim - start).clamp_magnitude(180)
+        facing = self.player.controller.direction
+        offset = pygame.Vector2(FACING_VECTORS.get(facing, (0, 1))) * 180
         obstacles = (self.player_world.get_obstacles() + self.player_world.get_extra_movement_obstacles()
                      + self.npc_shop.npc_obstacles() + [enemy.rect for enemy in self.enemies if enemy.alive])
         if self.gatekeeper:
@@ -701,7 +703,7 @@ class GameScene(BaseScene):
         player['mp'] -= 12
         combat.progress.save()
         combat.refresh()
-        combat.cooldowns['mirror_step'] = 18
+        combat.cooldowns['mirror_step'] = 8
         appearance = pygame.Surface((192, 192), pygame.SRCALPHA)
         self.player.draw(appearance, (rect.centerx - 96, rect.centery - 96))
         appearance.fill((145, 215, 255, 175), special_flags=pygame.BLEND_RGBA_MULT)

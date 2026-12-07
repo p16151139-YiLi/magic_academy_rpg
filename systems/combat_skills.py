@@ -265,13 +265,9 @@ class CombatSkills:
         center=self.position
         if aim is None:direction=self.direction
         else:direction=(aim[0]-center[0],aim[1]-center[1])
-        norm=math.hypot(*direction)
-        direction=(direction[0]/norm,direction[1]/norm) if norm>0.001 else self.direction
-        # V9.8.89: a four-facing actor cannot fire at an independently angled
-        # cursor vector. Snap only Magic Burst to the same face shown on screen.
-        # Bow and every other skill retain their previous aiming behavior.
-        if sid in ('balanced_burst', 'guardian_binding'):
-            direction=burst_direction(direction)
+        if math.hypot(*direction) <= .001:
+            direction = self.direction
+        direction = burst_direction(direction)
         self.direction=direction
         skill=self.skills[sid];kind=skill['kind']
         if sid != 'balanced_form' and (kind != 'buff' or sid in MELEE_TIMELINES or sid in RANGED_TIMELINES):
@@ -345,8 +341,6 @@ class CombatSkills:
                 'buff_on_hit':kind=='buff',
             }
             if sid=='ranged_meteor':
-                direction = burst_direction(direction)
-                self.direction = fire['direction'] = direction
                 distance = self.val(sid,'range')
                 target = (center[0]+direction[0]*distance, center[1]+direction[1]*distance)
                 fire['target_point']=world_collision_end(center,target,self.obstacles,preserve_clear_range=True,channel='los')
