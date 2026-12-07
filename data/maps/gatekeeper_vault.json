@@ -74,7 +74,8 @@
     "health_scale": 0.3,
     "core_health_scale": 0.57,
     "attack_scale": 0.75,
-    "defense_scale": 3.0
+    "defense_scale": 3.0,
+    "phase_two_defense_scale": 1.0
   },
   "defeat_exit": "to_ruins_courtyard"
 }
