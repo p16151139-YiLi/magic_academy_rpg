@@ -153,7 +153,8 @@ class GatekeeperArt:
         for event in self.impacts:
             kind = event.data['kind']
             image = self._image(ASSETS/f'{kind}.png')
-            size = (105,174) if kind == 'lightning' else (95,86)
+            size = (105,174) if kind == 'lightning' else (round(event.data.get("radius", 42)*2.26),
+                                                                  round(event.data.get("radius", 42)*2.05))
             remaining = 1 - max(0,boss.elapsed-event.when)/.35
             self._blit(screen,camera,image,event.data['at'],size,
                        anchor='midbottom',opacity=round(255*remaining))

@@ -71,6 +71,8 @@ class GroundMark:
     attack_factor:float
     cast_id:int
     max_hits:int=3
+    track_until:float=0.0
+    tracking_decoy:bool=False
 
 
 def line_rect(p,q,wall, expand=0):
@@ -259,14 +261,15 @@ class GatekeeperBoss:
         elif skill=='lightning':
             lock=(float(player.x),float(player.y))
             if self._valid_ground(*lock):
-                self.marks.append(GroundMark('lightning',*lock,44.,self.elapsed+1.3,1.25,cid))
-                self._emit('warning',skill=skill,target_xy=lock,duration=1.3,cast_id=cid)
+                self.marks.append(GroundMark('lightning',*lock,44.,self.elapsed+.8,1.25,cid,
+                                             track_until=self.elapsed+.44, tracking_decoy=player is decoy))
+                self._emit('warning',skill=skill,target_xy=lock,duration=.8,cast_id=cid)
             else:self._emit('invalid_target',skill=skill)
         elif skill=='fire_rain':
             lock = (float(player.x), float(player.y))
             places = ([lock] if self._valid_ground(*lock) else []) + self._random_fire_places(5)
             for j,(x,y) in enumerate(places):
-                self.marks.append(GroundMark('fire',x,y,42.,self.elapsed+1.1+j*.18,.3,cid))
+                self.marks.append(GroundMark('fire',x,y,65.,self.elapsed+1.1+j*.14,.3,cid))
                 self._emit('warning',skill=skill,target_xy=(round(x,2),round(y,2)),cast_id=cid)
 
     def _run_scheduled(self,player):
@@ -330,10 +333,15 @@ class GatekeeperBoss:
     def _resolve_ground(self,player):
         remaining=[]
         for m in self.marks:
+            if self.elapsed < m.track_until:
+                decoy = getattr(self, 'decoy', None)
+                target = decoy if m.tracking_decoy and decoy and decoy.active else player
+                if self._valid_ground(target.x, target.y):
+                    m.x, m.y = target.x, target.y
             if m.impact_at>self.elapsed:
                 remaining.append(m);continue
             if self._valid_ground(m.x,m.y):
-                self._emit('ground_impact',kind=m.kind,cast_id=m.cast_id,at=(round(m.x,2),round(m.y,2)))
+                self._emit('ground_impact',kind=m.kind,cast_id=m.cast_id,radius=m.radius,at=(round(m.x,2),round(m.y,2)))
                 decoy = getattr(self, 'decoy', None)
                 if decoy and decoy.active and hypot(decoy.x-m.x,decoy.y-m.y)<=m.radius+decoy.radius:
                     decoy.take_hit()
@@ -361,7 +369,7 @@ class GatekeeperBoss:
                 if skill=='binding_strike' and self.core_exposed:
                     self._emit('skill_skipped_core_open',skill=skill)
                 else:self.cast(skill,player)
-                self.next_cast_at=self.elapsed+2.25
+                self.next_cast_at=self.elapsed+1.65
         elif self.phase==2 and not self.ultimate_started:
             if self.phase2_ready_at is not None and self.elapsed>=self.phase2_ready_at:
                 self.phase2_ready_at=None
@@ -381,7 +389,7 @@ class GatekeeperBoss:
                         self.last_pair=pair
                         self._emit('combo_begin',skills=pair,parallel=True)
                         for skill in pair:self.cast(skill,player)
-                    self.next_combo_at=self.elapsed+2.65
+                    self.next_combo_at=self.elapsed+1.95
         if self.ultimate_started and self.ultimate_impact_at is not None and self.elapsed>=self.ultimate_impact_at:
             self.ultimate_impact_at=None
             player.hp=0;player.forced_defeat=True
