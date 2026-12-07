@@ -345,12 +345,11 @@ class CombatSkills:
                 'buff_on_hit':kind=='buff',
             }
             if sid=='ranged_meteor':
-                if aim is not None:
-                    distance=min(math.dist(center,aim),self.val(sid,'range'))
-                else:
-                    distance=min(250.,self.val(sid,'range'))
-                target=(center[0]+direction[0]*distance,center[1]+direction[1]*distance)
-                fire['target_point']=world_collision_end(center,target,self.obstacles,channel='los')
+                direction = burst_direction(direction)
+                self.direction = fire['direction'] = direction
+                distance = self.val(sid,'range')
+                target = (center[0]+direction[0]*distance, center[1]+direction[1]*distance)
+                fire['target_point']=world_collision_end(center,target,self.obstacles,preserve_clear_range=True,channel='los')
                 self.visual_actions.append({'sid':sid,'elapsed':0.,'pos':fire['target_point'],
                                             'anchor':'world', 'direction':direction, 'duration':timeline.seconds / cast_speed})
                 # A distinct authored star glyph begins at the real staff tip;

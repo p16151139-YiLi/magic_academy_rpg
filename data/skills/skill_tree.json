@@ -215,7 +215,7 @@
       "scope": "ranged_mage",
       "kind": "aoe",
       "max_level": 5,
-      "description": "指定範圍魔傷｜距離600、半徑130",
+      "description": "朝面向施放｜落點距離250、半徑130",
       "effect": {
         "damage": [
           1.4,
@@ -226,7 +226,7 @@
         ],
         "mp": 22,
         "cooldown": 8,
-        "range": 600,
+        "range": 250,
         "radius": 130,
         "action_time": 0.65
       },

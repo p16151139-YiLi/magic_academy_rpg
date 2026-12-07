@@ -605,17 +605,10 @@ class GameScene(BaseScene):
             sid = mapping.get(class_id,{}).get(role, role if role=='magic_bolt' else None)
             if sid:
                 p=self.player.rect.center
-                mx,my=pygame.mouse.get_pos()
-                aim=(mx+self.camera.x,my+self.camera.y)
-                # When the cursor is on the caster there is no defined aim
-                # vector. Reuse the visible facing for both gameplay and art,
-                # rather than letting CombatSkills keep an unrelated old aim.
-                if sid != 'ranged_meteor' or abs(aim[0]-p[0])+abs(aim[1]-p[1])<12:
-                    facing=self.player.controller.direction
-                    axes={'down':(0,1),'left':(-1,0),
-                          'right':(1,0),'up':(0,-1)}
-                    d=axes.get(facing,(0,1))
-                    aim=(p[0]+d[0]*250,p[1]+d[1]*250)
+                facing=self.player.controller.direction
+                axes={'down':(0,1),'left':(-1,0),'right':(1,0),'up':(0,-1)}
+                dx,dy=axes.get(facing,(0,1))
+                aim=(p[0]+dx,p[1]+dy)
                 success=self.combat_skills.cast(sid,aim=aim,position=p,
                     obstacles=self.enemy_system.terrain,targets=self.combat_targets())
                 if success:
