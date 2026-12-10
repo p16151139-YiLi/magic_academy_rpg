@@ -75,24 +75,24 @@
     {
       "type": "rune_wisp",
       "position": [
-        325,
-        365
+        620,
+        684
       ],
       "level": 7
     },
     {
       "type": "runaway_grimoire",
       "position": [
-        1320,
-        350
+        555,
+        650
       ],
       "level": 7
     },
     {
-      "type": "elite_training_doll",
+      "type": "runaway_grimoire",
       "position": [
-        835,
-        235
+        490,
+        608
       ],
       "level": 7
     },
@@ -102,23 +102,7 @@
         435,
         570
       ],
-      "level": 7
-    },
-    {
-      "type": "runaway_grimoire",
-      "position": [
-        1225,
-        560
-      ],
-      "level": 7
-    },
-    {
-      "type": "rune_wisp",
-      "position": [
-        640,
-        320
-      ],
-      "level": 7
+      "level": 8
     },
     {
       "type": "rune_wisp",
@@ -126,31 +110,79 @@
         350,
         490
       ],
-      "level": 7
+      "level": 8
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        400,
+        440
+      ],
+      "level": 8
     },
     {
       "type": "rune_wisp",
       "position": [
-        525,
-        405
+        1120,
+        660
       ],
-      "level": 7
+      "level": 8
     },
     {
-      "type": "runaway_grimoire",
+      "type": "rune_wisp",
       "position": [
-        1390,
-        470
+        1225,
+        560
       ],
-      "level": 7
+      "level": 9
     },
     {
-      "type": "runaway_grimoire",
+      "type": "rune_wisp",
       "position": [
-        1145,
-        415
+        1320,
+        455
       ],
-      "level": 7
+      "level": 9
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        640,
+        320
+      ],
+      "level": 10
+    },
+    {
+      "type": "stone_sentinel",
+      "position": [
+        710,
+        270
+      ],
+      "level": 10
+    },
+    {
+      "type": "stone_sentinel",
+      "position": [
+        835,
+        235
+      ],
+      "level": 11
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        960,
+        285
+      ],
+      "level": 10
+    },
+    {
+      "type": "stone_sentinel",
+      "position": [
+        1050,
+        320
+      ],
+      "level": 10
     }
   ],
   "story_points": [

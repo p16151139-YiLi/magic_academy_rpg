@@ -225,8 +225,8 @@ class NPCShopSystem:
         return bool(self.quests.get('ruins_chapter_complete')
                     or self.quests.get('ancient_magic_ending'))
 
-    def save_quest_flag(self, flag):
-        updated = {**self.quests, flag: True}
+    def save_quest_flag(self, *flags):
+        updated = {**self.quests, **dict.fromkeys(flags, True)}
         write_json(WORLD_PATH, updated)
         self.quests = updated
 
@@ -259,7 +259,7 @@ class NPCShopSystem:
             elif self.quests.get('ancient_ruins_cleared'):
                 text = '外庭北側的石門已開放。守門人仍守著內部封印。擊敗它後，請回來向我回報。'
             elif self.quests.get('ancient_record_complete'):
-                text = '遺跡外庭已開放。請從學院入口南側的石階出發，清理外庭後回來回報。'
+                text = '從學院入口南側穿越符石草甸。外庭西側、東側與北門各有一名封印守衛。擊敗三名守衛後，北門會打開。'
             elif self.quests.get('ancient_record_clue'):
                 from systems.skill_quest_events import BEGINNER_QUEST, SkillQuestEvents
 
@@ -267,7 +267,7 @@ class NPCShopSystem:
                 SkillQuestEvents(progress).on_quest_completed(BEGINNER_QUEST)
                 self.scene.combat_skills.refresh()
                 self.save_quest_flag('ancient_record_complete')
-                text = '這份抄本記載了基礎魔法的原理。調查完成，已解鎖共通技能。你可找奧斯卡老師考核，或從學院入口南側穿越符石草甸，前往遺跡外庭。'
+                text = '這份抄本記載了基礎魔法的原理。調查完成，已解鎖共通技能。你可找奧斯卡老師考核，或從入口南側穿越草甸，擊敗外庭西側、東側與北門的三名封印守衛。'
             elif self.quests.get('ancient_record'):
                 text = '到一樓圖書館的右側舊書區找戴兜帽的「陌生的研究者」，並帶回抄本。'
             else:

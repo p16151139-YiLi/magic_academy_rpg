@@ -11,6 +11,7 @@ from systems.map_manager import MapManager
 from systems.map_renderer import MapRenderer
 from systems.camera import Camera
 from systems.world_checkpoint import write_checkpoint
+from systems.quest_journal import RUINS_WARDS, ruins_ward_status
 from systems.weapon_loot import roll_equipment
 from systems.mirror_step import MirrorDecoy
 
@@ -275,10 +276,18 @@ class GameScene(BaseScene):
                 message += f'，獲得 {inventory.get_item_info(item_id)["name"]}'
             else:
                 message += '，背包已滿，未拾取裝備'
-        if (self.map_id == 'ancient_ruins' and all(not foe.alive for foe in self.enemies)
-                and not self.npc_shop.quests.get('ancient_ruins_cleared')):
-            self.npc_shop.save_quest_flag('ancient_ruins_cleared')
-            message += '。外庭已清理，請向院長回報。'
+        quests = self.npc_shop.quests
+        if self.map_id == 'ancient_ruins' and not quests.get('ancient_ruins_cleared'):
+            ward = enemy.ruins_ward
+            flag = f'ruins_ward_{ward}'
+            if ward in RUINS_WARDS and not quests.get(flag):
+                count, _ = ruins_ward_status({**quests, flag: True})
+                if count == len(RUINS_WARDS):
+                    self.npc_shop.save_quest_flag(flag, 'ancient_ruins_cleared')
+                    message += '。三道封印已解除，北門開啟。'
+                else:
+                    self.npc_shop.save_quest_flag(flag)
+                    message += f'。{RUINS_WARDS[ward]}封印已解除（{count}/{len(RUINS_WARDS)}）'
         self.player_world.show_message(message, 4.0)
 
     def _build_npc_preload_queue(self):
@@ -443,6 +452,16 @@ class GameScene(BaseScene):
             self.gatekeeper_art.draw(screen, self.camera, self.gatekeeper)
             self.gatekeeper.draw_status(screen, self.ctx.font_small)
         self.enemy_renderer.draw(screen,self.camera,self.enemy_system)
+        if self.map_id == 'ancient_ruins' and not self.npc_shop.quests.get('ancient_ruins_cleared'):
+            for enemy in self.enemies:
+                ward = enemy.ruins_ward
+                if enemy.alive and ward in RUINS_WARDS and not self.npc_shop.quests.get(f'ruins_ward_{ward}'):
+                    x, y = self.camera.world_to_screen(enemy.x, enemy.y)
+                    label = ctx.font_small.render(f'◆ {RUINS_WARDS[ward]}封印 · Lv.{enemy.level}',
+                                                  True, (255, 225, 133))
+                    box = label.get_rect(midbottom=(x, y - 112)).inflate(18, 8)
+                    draw_etched_panel(screen, box, edge=8)
+                    screen.blit(label, label.get_rect(center=box.center))
         if self.lantern_wolf:
             self.lantern_wolf.draw(screen, self.camera, ctx.draw_text, ctx.font_small, self.enemy_system)
         self._draw_stage = "character skill front-layer"
@@ -531,6 +550,9 @@ class GameScene(BaseScene):
             self._draw_lantern_story(screen)
 
     def _chapter_label(self):
+        if self.map_id == 'ancient_ruins' and not self.npc_shop.quests.get('ancient_ruins_cleared'):
+            count, _ = ruins_ward_status(self.npc_shop.quests)
+            return f'解除封印 {count}/{len(RUINS_WARDS)}'
         if self.trial_tower:
             trial = self.trial_tower
             if trial.complete:

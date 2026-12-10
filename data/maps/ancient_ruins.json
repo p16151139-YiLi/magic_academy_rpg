@@ -51,7 +51,7 @@
       "target": "gatekeeper_vault",
       "target_spawn": "default",
       "unlock_condition": "ancient_ruins_cleared",
-      "locked_message": "先清理外庭的魔力史萊姆和訓練傀儡。"
+      "locked_message": "先擊敗外庭西側、東側與北門的三名封印守衛。"
     }
   ],
   "collision_rects": [
@@ -90,84 +90,119 @@
   "npcs": [],
   "enemies": [
     {
-      "type": "mana_slime",
+      "type": "training_doll",
       "position": [
-        610,
-        630
+        640,
+        680
       ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        1100,
-        620
-      ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        405,
-        360
-      ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        1300,
-        344
-      ],
-      "level": 2
+      "level": 4
     },
     {
       "type": "training_doll",
       "position": [
-        835,
-        245
+        570,
+        653
       ],
-      "level": 2
+      "level": 4
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        604,
+        600
+      ],
+      "level": 4
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        455,
+        555
+      ],
+      "level": 4
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        485,
+        495
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        423,
+        465
+      ],
+      "level": 5,
+      "ruins_ward": "west"
     },
     {
       "type": "training_doll",
       "position": [
         1135,
-        445
+        630
       ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        485,
-        515
-      ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        580,
-        345
-      ],
-      "level": 2
+      "level": 5
     },
     {
       "type": "training_doll",
       "position": [
-        980,
+        1195,
+        588
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1245,
+        542
+      ],
+      "level": 5
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        1295,
+        399
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        1240,
+        367
+      ],
+      "level": 6,
+      "ruins_ward": "east"
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        770,
         290
       ],
-      "level": 2
+      "level": 6
     },
     {
-      "type": "training_doll",
+      "type": "runaway_grimoire",
       "position": [
-        1260,
-        540
+        906,
+        298
       ],
-      "level": 2
+      "level": 6
+    },
+    {
+      "type": "elite_training_doll",
+      "position": [
+        835,
+        245
+      ],
+      "level": 7,
+      "ruins_ward": "north"
     }
   ],
   "defeat_exit": "to_meadow"

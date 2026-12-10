@@ -115,16 +115,16 @@
     {
       "type": "training_doll",
       "position": [
-        420,
-        395
+        610,
+        665
       ],
       "level": 5
     },
     {
       "type": "runaway_grimoire",
       "position": [
-        1235,
-        390
+        550,
+        605
       ],
       "level": 5
     },
@@ -137,28 +137,36 @@
       "level": 5
     },
     {
+      "type": "training_doll",
+      "position": [
+        420,
+        395
+      ],
+      "level": 5
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        478,
+        430
+      ],
+      "level": 6
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        540,
+        390
+      ],
+      "level": 6
+    },
+    {
       "type": "runaway_grimoire",
       "position": [
         1120,
         600
       ],
-      "level": 5
-    },
-    {
-      "type": "training_doll",
-      "position": [
-        340,
-        510
-      ],
-      "level": 5
-    },
-    {
-      "type": "training_doll",
-      "position": [
-        540,
-        390
-      ],
-      "level": 5
+      "level": 6
     },
     {
       "type": "runaway_grimoire",
@@ -166,15 +174,39 @@
         1190,
         495
       ],
-      "level": 5
+      "level": 6
     },
     {
       "type": "runaway_grimoire",
       "position": [
-        1340,
-        640
+        1235,
+        390
       ],
-      "level": 5
+      "level": 6
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        1150,
+        360
+      ],
+      "level": 7
+    },
+    {
+      "type": "rune_wisp",
+      "position": [
+        920,
+        350
+      ],
+      "level": 7
+    },
+    {
+      "type": "elite_training_doll",
+      "position": [
+        820,
+        385
+      ],
+      "level": 7
     }
   ],
   "decals": [

@@ -96,66 +96,98 @@
     {
       "type": "mana_slime",
       "position": [
-        555,
-        570
+        725,
+        648
       ],
       "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        652,
+        628
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        600,
+        700
+      ],
+      "level": 2
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        485,
+        515
+      ],
+      "level": 3
     },
     {
       "type": "training_doll",
       "position": [
-        1260,
-        380
+        416,
+        515
       ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        360,
-        470
-      ],
-      "level": 2
+      "level": 3
     },
     {
       "type": "training_doll",
-      "position": [
-        1195,
-        290
-      ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
-      "position": [
-        415,
-        560
-      ],
-      "level": 2
-    },
-    {
-      "type": "mana_slime",
       "position": [
         550,
-        390
+        470
       ],
-      "level": 2
+      "level": 3
     },
     {
       "type": "training_doll",
       "position": [
-        1280,
-        485
+        1115,
+        592
       ],
-      "level": 2
+      "level": 3
+    },
+    {
+      "type": "mana_slime",
+      "position": [
+        1190,
+        630
+      ],
+      "level": 3
     },
     {
       "type": "training_doll",
       "position": [
-        1090,
-        330
+        1255,
+        565
       ],
-      "level": 2
+      "level": 3
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        772,
+        310
+      ],
+      "level": 4
+    },
+    {
+      "type": "runaway_grimoire",
+      "position": [
+        850,
+        282
+      ],
+      "level": 4
+    },
+    {
+      "type": "training_doll",
+      "position": [
+        930,
+        321
+      ],
+      "level": 4
     }
   ],
   "defeat_exit": "to_entrance"

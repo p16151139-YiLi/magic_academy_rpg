@@ -14,7 +14,7 @@
         ["ancient_record_clue", "伊薩克交出與學院基礎魔法相符的符文抄本。"],
         ["ancient_record_complete", "回報院長，完成新手任務並取得共通技能及初級勳章。"],
         ["skill_quest_flags.breakthrough", "奧斯卡主持職業考核，通過後開放該職業技能。"],
-        ["ancient_ruins_cleared", "從學院入口穿過符石草甸，清理遺跡外庭。"],
+        ["ancient_ruins_cleared", "從學院入口穿過符石草甸，擊敗外庭西側、東側與北門的三名封印守衛。"],
         ["gatekeeper_defeated", "擊敗密室守門人，取得鎧甲與需 Lv.30 研讀的技能書。"],
         ["ruins_chapter_complete", "回報艾德溫，發現抄本的新符文。舊存檔亦可能使用 ancient_magic_ending。"]
       ],

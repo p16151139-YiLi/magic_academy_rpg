@@ -10,6 +10,7 @@ import settings
 from scenes.scene_manager import SceneManager
 from systems import save_store
 from systems.academy_objective import investigation_step
+from systems.quest_journal import RUINS_WARDS, ruins_ward_status
 
 
 class OpeningSDLTests(unittest.TestCase):
@@ -18,10 +19,12 @@ class OpeningSDLTests(unittest.TestCase):
         original_draw = SceneManager.draw
         steps = iter(('title', 'save_slots', 'class_selection', 'academy_entrance',
                       'academy_hall', 'academy_library', 'academy_hall',
-                      'title', 'save_slots', 'academy_hall'))
+                      'title', 'save_slots', 'academy_hall', 'academy_entrance',
+                      'runestone_meadow', 'ancient_ruins', 'runestone_meadow', 'ancient_ruins'))
         step = next(steps)
         frames = 0
         saved_position = None
+        ruins_visits = 0
 
         def key(code):
             pygame.event.post(pygame.event.Event(pygame.KEYDOWN, key=code))
@@ -50,7 +53,7 @@ class OpeningSDLTests(unittest.TestCase):
             scene.player_menu.close()
 
         def draw(manager):
-            nonlocal frames, step, saved_position
+            nonlocal frames, step, saved_position, ruins_visits
             frames += 1
             self.assertLess(frames, 420, f'Opening stalled at {step}')
             original_draw(manager)
@@ -74,6 +77,35 @@ class OpeningSDLTests(unittest.TestCase):
                 key(pygame.K_RETURN)
             elif name == 'class_selection':
                 key(pygame.K_RETURN)
+            elif name == 'academy_entrance' and saved_position is not None:
+                scene.player_world.transition('ancient_ruins_path')
+            elif name == 'runestone_meadow':
+                self.assertEqual(len(scene.enemies), 12)
+                scene.player_world.transition('to_ruins')
+            elif name == 'ancient_ruins':
+                ruins_visits += 1
+                self.assertEqual(len(scene.enemies), 14)
+                wards = {enemy.ruins_ward: enemy for enemy in scene.enemies if enemy.ruins_ward}
+                self.assertEqual(set(wards), set(RUINS_WARDS))
+                door = next(exit for exit in scene.map_data['exits'] if exit['target'] == 'gatekeeper_vault')
+                self.assertFalse(scene.player_world.is_exit_unlocked(door))
+                if ruins_visits == 1:
+                    self.assertEqual(ruins_ward_status(scene.npc_shop.quests)[0], 0)
+                    targets = ['west']
+                else:
+                    self.assertEqual(ruins_ward_status(scene.npc_shop.quests)[0], 1)
+                    targets = ['west', 'east', 'north']
+                for target in targets:
+                    enemy = wards[target]
+                    enemy.hp = 0
+                    scene.enemy_system._record_death(enemy)
+                if ruins_visits == 1:
+                    self.assertFalse(scene.player_world.is_exit_unlocked(door))
+                    scene.player_world.transition('to_meadow')
+                else:
+                    self.assertTrue(scene.player_world.is_exit_unlocked(door))
+                    self.assertEqual(ruins_ward_status(scene.npc_shop.quests)[0], 3)
+                    pygame.event.post(pygame.event.Event(pygame.QUIT))
             elif name == 'academy_entrance':
                 render_journal(scene)
                 self.assertEqual(scene.combat_skills.snapshot['player']['class_id'], 'ranged_mage')
@@ -89,7 +121,7 @@ class OpeningSDLTests(unittest.TestCase):
                 self.assertEqual(scene.player.rect.center, saved_position)
                 self.assertTrue(scene.combat_skills.level('magic_bolt'))
                 self.assertEqual(investigation_step(scene.npc_shop.quests)[0], '已完成')
-                pygame.event.post(pygame.event.Event(pygame.QUIT))
+                scene.player_world.transition('to_entrance')
             elif scene.npc_shop.quests.get('ancient_record_clue'):
                 converse(scene, 'edwin')
                 self.assertEqual(investigation_step(scene.npc_shop.quests)[0], '已完成')

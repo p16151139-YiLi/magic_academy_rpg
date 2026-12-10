@@ -76,6 +76,7 @@ class Enemy:
     active_count: int = 0
     hurt_at: float | None = None
     defeated_at: float | None = None
+    ruins_ward: str | None = None
 
     def __post_init__(self):
         if self.return_point is None:
@@ -251,7 +252,8 @@ class EnemySystem:
             pos = entry.get('position', entry.get('pos'))
             if not isinstance(pos, (list, tuple)) or len(pos) != 2:
                 raise ValueError('enemy spawn requires 2D position')
-            self.spawn(id_, pos, int(entry.get('level', self.definitions[id_]['level'][0])))
+            enemy = self.spawn(id_, pos, int(entry.get('level', self.definitions[id_]['level'][0])))
+            enemy.ruins_ward = entry.get('ruins_ward')
 
     def set_obstacles(self, obstacles, extra=()):
         self.terrain = terrain_list(obstacles, extra)

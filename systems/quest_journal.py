@@ -3,6 +3,15 @@ from systems.academy_objective import investigation_step
 from systems.academy_side_quests import READING_NOTES
 
 
+RUINS_WARDS = {'west': '西側', 'east': '東側', 'north': '北門'}
+
+
+def ruins_ward_status(world):
+    remaining = [label for ward, label in RUINS_WARDS.items()
+                 if not world.get(f'ruins_ward_{ward}')]
+    return len(RUINS_WARDS) - len(remaining), remaining
+
+
 def journal_entries(player, world):
     entries = []
     status, objective = investigation_step(world)
@@ -31,7 +40,12 @@ def journal_entries(player, world):
     elif world.get('ancient_ruins_cleared'):
         entries.append(('遺跡調查', '進行中', '從外庭北側石門進入密室，擊敗守門人'))
     elif world.get('ancient_record_complete'):
-        entries.append(('遺跡調查', '進行中', '從學院入口南側穿越符石草甸，清理遺跡外庭'))
+        count, remaining = ruins_ward_status(world)
+        if count:
+            objective = f'封印 {count}/{len(RUINS_WARDS)}，剩下' + '、'.join(remaining) + '的守衛'
+        else:
+            objective = '穿越符石草甸，擊敗外庭西側、東側與北門的封印守衛'
+        entries.append(('遺跡調查', '進行中', objective))
 
     if world.get('star_chart_returned'):
         entries.append(('星圖調查', '已完成', ''))
