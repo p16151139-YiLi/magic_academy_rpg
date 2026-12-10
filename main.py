@@ -2,6 +2,7 @@ import pygame
 import json
 import asyncio
 import sys
+import os
 
 launch_check = None
 if getattr(sys, 'frozen', False) and sys.argv[1:2] == ['--verify-launch']:
@@ -58,36 +59,10 @@ font_large = load_font(42)
 # 讀取設定
 # =========================================
 
-default_settings = {
-    "music_volume": DEFAULT_MUSIC_VOLUME,
-    "sfx_volume": DEFAULT_SFX_VOLUME,
-    "fullscreen": DEFAULT_FULLSCREEN
-}
-
-if USER_SETTINGS_PATH.exists():
-
-    try:
-        saved = json.loads(
-            USER_SETTINGS_PATH.read_text(encoding="utf-8")
-        )
-
-        default_settings.update(saved)
-
-    except (json.JSONDecodeError, OSError):
-        pass
-
-
-music_volume = max(
-    0.0,
-    min(1.0, float(default_settings["music_volume"]))
-)
-
-sfx_volume = max(
-    0.0,
-    min(1.0, float(default_settings["sfx_volume"]))
-)
-
-fullscreen = bool(default_settings["fullscreen"])
+loaded_settings = read_settings(USER_SETTINGS_PATH)
+music_volume = loaded_settings["music_volume"]
+sfx_volume = loaded_settings["sfx_volume"]
+fullscreen = loaded_settings["fullscreen"]
 
 
 # =========================================
@@ -272,10 +247,12 @@ def save_settings():
             exist_ok=True
         )
 
-        USER_SETTINGS_PATH.write_text(
+        temporary = USER_SETTINGS_PATH.with_suffix(".tmp")
+        temporary.write_text(
             json.dumps(data, ensure_ascii=False, indent=4),
             encoding="utf-8"
         )
+        os.replace(temporary, USER_SETTINGS_PATH)
 
     except OSError as error:
         # 瀏覽器環境可能不允許寫入本機檔案

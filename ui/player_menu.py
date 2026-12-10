@@ -1,3 +1,4 @@
+from systems.academy_objective import investigation_step
 from ui.menu_art import draw_arcane_star, draw_etched_panel, draw_meter
 
 import pygame
@@ -464,7 +465,6 @@ class PlayerMenu:
             milestones = (
                 ('新手訓練', flags.get('beginner_complete')),
                 ('職業突破', flags.get('breakthrough', {}).get(data.get('class_id'))),
-                ('古代魔法調查', world.get('ancient_record_complete')),
                 ('清理遺跡外庭', world.get('ancient_ruins_cleared')),
                 ('擊敗守門人', world.get('gatekeeper_defeated')),
                 ('遺跡篇・回報艾德溫院長', self.world and self.world.npc_shop.ruins_chapter_complete),
@@ -477,6 +477,11 @@ class PlayerMenu:
                 txt(name, x + 14, y + 10, 16)
                 txt('已完成' if done else '未完成', x + 320, y + 10, 15,
                     (174, 223, 185) if done else DIM)
+
+            status, objective = investigation_step(world)
+            panel((505, 400, 416, 42), selected=status == '已完成')
+            txt(f'古代魔法調查　{status}', 519, 402, 15, GOLD)
+            txt(objective, 519, 421, 14)
 
             hunter_kills = challenge.data.get('hunter_kills', 0)
             panel((72, 450, 849, 36), selected=hunter_kills >= 99)

@@ -268,10 +268,10 @@ class NPCShopSystem:
                 self.save_quest_flag('ancient_record_complete')
                 text = '這份抄本記載了基礎魔法的原理。調查完成，已解鎖共通技能。你可找奧斯卡老師考核，或從學院入口南側穿越符石草甸，前往遺跡外庭。'
             elif self.quests.get('ancient_record'):
-                text = '到一樓圖書館的右側舊書區找伊薩克。他正在比對符文，需要你帶回抄本。'
+                text = '到一樓圖書館的右側舊書區找戴兜帽的「陌生的研究者」，並帶回抄本。'
             else:
                 self.save_quest_flag('ancient_record')
-                text = '請到一樓圖書館的右側舊書區找伊薩克，並帶回古代符文的抄本。'
+                text = '請到一樓圖書館的右側舊書區找戴兜帽的「陌生的研究者」，並帶回古代符文的抄本。'
             if self.quests.get('ancient_record_complete'):
                 inventory = self.scene.get_item_service().inventory
                 if inventory.grant_beginner_medal():
@@ -675,6 +675,10 @@ class NPCShopSystem:
     def draw_npcs(self, screen, include_player=False):
         ox,oy=self.scene.camera.x,self.scene.camera.y
         who=self.nearby() if not self.shop and not self.dialogue else None
+        investigation_target = None
+        if not self.quests.get('ancient_record_complete') and not (self.shop or self.dialogue):
+            looking_for_transcript = self.quests.get('ancient_record') and not self.quests.get('ancient_record_clue')
+            investigation_target = 'isaac' if looking_for_transcript else 'edwin'
         # V9.8.9: Tall fixtures remain opaque. A hidden player is delayed and
         # composited transparently once, ABOVE the world (no double drawing).
         # Tables, chairs and all physics/collision rectangles are unchanged.
@@ -831,8 +835,10 @@ class NPCShopSystem:
                     if backrest is not None:
                         screen.blit(backrest, (round(seat['x']-ox),
                                                round(seat['y']-oy)))
-            if who is npc:
-                label=self.font.render(npc['name']+'  E 交談',True,(250,232,185))
+            if who is npc or npc.get('id') == investigation_target:
+                prefix = '任務 · ' if npc.get('id') == investigation_target else ''
+                action = '  E 交談' if who is npc else ''
+                label=self.font.render(prefix + npc['name'] + action,True,(250,232,185))
                 prompt_offset=int(npc.get('counter_prompt_offset_y',
                                           92 if npc.get('pose')=='sit' else 100))
                 bg=label.get_rect(midbottom=(x,visual_y-prompt_offset)).inflate(16,10)

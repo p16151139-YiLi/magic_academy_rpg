@@ -399,7 +399,9 @@ class PlayerWorldBridge:
                 exit_data.get("id"), ("入口", "GO", "場景入口")
             )
             cx, cy = self.scene.camera.world_to_screen(*rect.center)
-            marker = pygame.Rect(0, 0, 128, 43)
+            font = self.scene.ctx.font_small
+            width = max(font.size(label)[0], font.size("E / 點擊進入")[0]) + 26
+            marker = pygame.Rect(0, 0, width, 2 * font.get_height() + 18)
             if exit_data.get("id") == "to_ruins":
                 marker.midtop = (cx, cy + 38)
             else:
@@ -437,8 +439,8 @@ class PlayerWorldBridge:
             font = self.scene.ctx.font_small
             name = font.render(label, True, (252, 230, 179))
             prompt = font.render("E / 點擊進入", True, (192, 218, 229))
-            screen.blit(name, name.get_rect(centerx=rect.centerx, y=rect.y+3))
-            screen.blit(prompt, prompt.get_rect(centerx=rect.centerx, y=rect.y+22))
+            screen.blit(name, name.get_rect(centerx=rect.centerx, y=rect.y+7))
+            screen.blit(prompt, prompt.get_rect(centerx=rect.centerx, y=rect.y+9+font.get_height()))
 
     def click_location_marker(self, pos):
         for exit_data, rect, _, _, _ in self._location_rects():

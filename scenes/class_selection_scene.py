@@ -5,6 +5,7 @@ from scenes.scene_base import BaseScene
 from ui.character_portrait import CharacterPortraitManager
 from ui.menu_art import draw_academy_backdrop, draw_arcane_star, draw_etched_panel, draw_meter
 from systems.class_selection_bridge import ClassSelectionBridge
+from systems.character_progression import calculate
 
 
 class ClassSelectionScene(BaseScene):
@@ -164,14 +165,14 @@ class ClassSelectionScene(BaseScene):
         )
 
         # 能力值區域
-        stats = info.get("stats", {})
+        stats = calculate({"class_id": info["id"]}, include_equipment=False)
 
         draw_meter(screen, pygame.Rect(rect.left + 25, top + 353, rect.width - 50, 2),
                    1.0, theme["accent"])
 
         ctx.draw_text(
-            f"HP {stats.get('hp', 0)}"
-            f"    MP {stats.get('mp', 0)}",
+            f"HP {stats['max_hp']:g}"
+            f"    MP {stats['max_mp']:g}",
             ctx.font_small,
             (185, 235, 200),
             cx,
@@ -179,8 +180,8 @@ class ClassSelectionScene(BaseScene):
         )
 
         ctx.draw_text(
-            f"ATK {stats.get('attack', 0)}"
-            f"    DEF {stats.get('defense', 0)}",
+            f"MATK {stats['magic_attack']:g}"
+            f"    DEF {stats['physical_defense']:g}",
             ctx.font_small,
             (185, 235, 200),
             cx,

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from systems.save_store import desktop_data_dir
 
@@ -35,3 +36,27 @@ FONT_PATH = ASSET_DIR / "fonts" / "NotoSansTC-Regular.ttf"
 CLASS_DATA_PATH = BASE_DIR / "data" / "class_data.json"
 
 USER_SETTINGS_PATH = (desktop_data_dir() or BASE_DIR / "data") / "user_settings.json"
+
+
+default_settings = {
+    "music_volume": DEFAULT_MUSIC_VOLUME,
+    "sfx_volume": DEFAULT_SFX_VOLUME,
+    "fullscreen": DEFAULT_FULLSCREEN
+}
+
+def read_settings(path):
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        saved = {}
+    if not isinstance(saved, dict):
+        saved = {}
+
+    settings = default_settings.copy()
+    for key in ("music_volume", "sfx_volume"):
+        value = saved.get(key)
+        if type(value) in (int, float) and value == value:
+            settings[key] = max(0.0, min(1.0, value))
+    if isinstance(saved.get("fullscreen"), bool):
+        settings["fullscreen"] = saved["fullscreen"]
+    return settings

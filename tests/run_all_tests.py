@@ -1,5 +1,19 @@
-"""V9.8.10 full test entrypoint; static-only is DIAGNOSTIC and exits 2."""
+"""Run the current release checks in isolated Python processes."""
+import os
 from pathlib import Path
-import subprocess,sys
-script=Path(__file__).resolve().parent/'run_v9810_tests.py'
-raise SystemExit(subprocess.run([sys.executable,str(script),*sys.argv[1:]]).returncode)
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+ENV = {**os.environ, 'SDL_VIDEODRIVER': 'dummy', 'SDL_AUDIODRIVER': 'dummy'}
+CHECKS = [
+    ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_v990*.py', '-v'],
+    ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_player_experience.py', '-v'],
+    ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_project_integrity.py', '-v'],
+    ['-m', 'unittest', 'discover', '-s', 'tests', '-p', 'test_opening_sdl.py', '-v'],
+]
+
+if __name__ == '__main__':
+    results = [subprocess.run([sys.executable, *check], cwd=ROOT, env=ENV).returncode
+               for check in CHECKS]
+    raise SystemExit(1 if any(results) else 0)

@@ -12,6 +12,16 @@ from systems.burst_alignment import burst_muzzle, burst_direction
 from systems.enemy_collision import first_block, first_rect_fraction
 
 
+CLASS_SHORTCUTS = {
+    'melee_mage': {'z': 'melee_empowered_slash', 'x': 'melee_mana_fortify',
+                   'v': 'melee_defense_conversion', 'b': 'melee_last_stand', 'g': 'guardian_slash'},
+    'ranged_mage': {'z': 'ranged_meteor', 'x': 'ranged_mana_shield',
+                    'v': 'ranged_explosive_bolt', 'g': 'guardian_lightning'},
+    'balanced_mage': {'z': 'balanced_arrow', 'x': 'balanced_burst',
+                      'v': 'balanced_form', 'g': 'guardian_binding'},
+}
+
+
 def mitigation(raw, defense):
     return max(0.0,float(raw))*100/(100+max(0.0,float(defense)))
 
@@ -146,6 +156,13 @@ class CombatSkills:
     def level(self,sid):
         return level_of(self.snapshot['player'],sid)
 
+    def shortcuts(self):
+        class_id = self.snapshot['player']['class_id']
+        keys = {'q': 'magic_bolt', **CLASS_SHORTCUTS.get(class_id, {})}
+        if class_id == 'balanced_mage' and self.form == 'melee':
+            keys['z'] = 'balanced_slash'
+        return keys
+
     def val(self,sid,key):
         return skill_value(self.skills[sid],self.level(sid),key)
 
@@ -233,7 +250,12 @@ class CombatSkills:
         if skill.get('skill_book') and (
                 self.snapshot['player'].get('level', 1) < 30 or not self.level(sid)):
             return self._say('30 級研讀守門人技能書後解鎖')
-        if self.level(sid)==0:return self._say('技能尚未解鎖：請先完成任務')
+        if self.level(sid) == 0:
+            if skill['scope'] == 'all':
+                return self._say('完成「古代魔法調查」後解鎖')
+            if not self.snapshot['player'].get('skill_quest_flags', {}).get('beginner_complete'):
+                return self._say('先完成「古代魔法調查」，再找奧斯卡老師考核')
+            return self._say('到魔法教室完成奧斯卡老師的職業突破考核')
         if skill['kind']=='passive':return self._say('被動技能不需施放')
         if self.cooldowns.get(sid,0)>0:return self._say('技能冷卻中')
         if self.action_lock>1e-8:return self._say('正在施放上一個技能')

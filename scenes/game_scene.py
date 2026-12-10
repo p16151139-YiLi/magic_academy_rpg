@@ -518,7 +518,8 @@ class GameScene(BaseScene):
             140
         )
         self.draw_shortcut_hint(screen)
-        self.combat_render.draw_hud(screen, self.combat_skills, self.ctx.font_small)
+        self.combat_render.draw_hud(screen, self.combat_skills, self.ctx.font_small,
+                                    self.npc_shop.quests)
         if not self.player_menu.opened and not self.npc_shop.shop and not self.npc_shop.dialogue:
             self.quickbar.draw(screen)
         # 地圖與場景繪製完成後，顯示玩家介面
@@ -528,10 +529,6 @@ class GameScene(BaseScene):
         self.npc_shop.draw_overlay(screen)
         if self.wolf_story_page is not None:
             self._draw_lantern_story(screen)
-        # Visible build number makes a stale GitHub Pages cache easy to spot.
-        self._draw_stage = "build tag"
-        build_tag = ctx.font_small.render("V9.9.01 ENEMY COLLISION", True, (243, 210, 123))
-        screen.blit(build_tag, (screen.get_width() // 2 - build_tag.get_width() // 2, 7))
 
     def _chapter_label(self):
         if self.trial_tower:
@@ -592,20 +589,8 @@ class GameScene(BaseScene):
             self._cast_mirror_step()
             return True
         # Active skills are dispatched only in normal world mode.
-        hotkey = {pygame.K_q:'magic_bolt',pygame.K_z:'main',
-                  pygame.K_x:'secondary',pygame.K_v:'tertiary',pygame.K_b:'ultimate',
-                  pygame.K_g:'guardian'}
-        if key in hotkey:
-            class_id = self.combat_skills.snapshot['player']['class_id']
-            role = hotkey[key]
-            mapping = {
-                'melee_mage': {'main':'melee_empowered_slash','secondary':'melee_mana_fortify',
-                               'tertiary':'melee_defense_conversion','ultimate':'melee_last_stand', 'guardian':'guardian_slash'},
-                'ranged_mage': {'main':'ranged_meteor','secondary':'ranged_mana_shield',
-                                'tertiary':'ranged_explosive_bolt', 'guardian':'guardian_lightning'},
-                'balanced_mage': {'main':'balanced_slash' if self.combat_skills.form=='melee' else 'balanced_arrow',
-                                  'secondary':'balanced_burst','tertiary':'balanced_form', 'guardian':'guardian_binding'}}
-            sid = mapping.get(class_id,{}).get(role, role if role=='magic_bolt' else None)
+        if key in (pygame.K_q, pygame.K_z, pygame.K_x, pygame.K_v, pygame.K_b, pygame.K_g):
+            sid = self.combat_skills.shortcuts().get(pygame.key.name(key))
             if sid:
                 p=self.player.rect.center
                 facing=self.player.controller.direction

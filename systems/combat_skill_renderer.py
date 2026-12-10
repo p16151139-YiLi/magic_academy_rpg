@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pygame
 from ui.menu_art import draw_etched_panel
+from systems.academy_objective import investigation_step
 from systems.ranged_skill_art import RangedSkillArtwork
 from systems.balanced_skill_art import BalancedSkillArtwork
 from systems.remaining_skill_art import RemainingSkillArtwork
@@ -89,39 +90,57 @@ class CombatSkillRenderer:
                   or (sid == 'balanced_burst' and kind == 'beam')):
                 self.balanced_art.draw_projectile_or_beam(screen,camera,fx)
 
-    def draw_hud(self,screen,combat,font):
-        p=combat.snapshot['player'];stats=combat.stats()
-        class_id = p.get('class_id')
-        is_balanced = class_id == 'balanced_mage'
-        hotkeys = {
-            'melee_mage': 'Q 魔法彈 · Z 斬擊 · X 強化 · V 防禦 · B 反擊',
-            'ranged_mage': 'Q 魔法彈 · Z 流星雨 · X 魔力盾 · V 爆裂彈',
-            'balanced_mage': 'Q 魔法彈 · Z 魔力箭／斬 · X 魔力爆發 · V 切換',
-        }
-        width=460
-        panel_h=124 if is_balanced else 99
-        top=screen.get_height()-panel_h-15
-        background=pygame.Rect(16,top,width,panel_h)
-        draw_etched_panel(screen, background)
-        hp=p.get('hp',0);mp=p.get('mp',0)
+    def draw_hud(self, screen, combat, font, quests=None):
+        player = combat.snapshot['player']
+        stats = combat.stats()
+        balanced = player.get('class_id') == 'balanced_mage'
+        height = font.get_height()
+        stride = height + 4
+        panel_height = 24 + 3 * stride
+        if balanced:
+            panel_height += stride + 24
+        panel = pygame.Rect(16, screen.get_height() - panel_height - 15, 455, panel_height)
+        draw_etched_panel(screen, panel)
+
+        gold = (244, 221, 182)
+        dim = (173, 175, 192)
+        left, top = panel.x + 14, panel.y + 12
+
+        def paint(text, x, y, color=gold):
+            rendered = font.render(text, True, color)
+            screen.blit(rendered, (x, y))
+            return rendered.get_width()
+
         shield = combat.shield + combat.buffs.get('dusk_charm', {}).get('shield', 0)
-        lines=[f"HP {hp:.0f}/{stats['max_hp']:.0f}  MP {mp:.0f}/{stats['max_mp']:.0f}  護盾 {shield:.0f}",
-               hotkeys.get(class_id, 'Q 魔法彈')]
-        if is_balanced:
-            lines.append(f"{('近戰' if combat.form=='melee' else '遠程')}型態 · {combat.combo} Combo · 戰意 {combat.spirit:.0f}/50")
-        else:
-            flags = p.get('skill_quest_flags', {})
-            if combat.notice_time > 0:
-                lines.append(combat.notice)
-            elif not flags.get('beginner_complete'):
-                lines.append('找艾德溫院長接取古代魔法調查')
-            elif not flags.get('breakthrough', {}).get(class_id):
-                lines.append('職業技能尚未解鎖')
-        for i,line in enumerate(lines):
-            if font.size(line)[0]>width-20:
-                while line and font.size(line)[0]>width-20:line=line[:-1]
-            screen.blit(font.render(line,True,(244,221,182)),(26,top+9+i*29))
-        if is_balanced:
-            # The only spirit bar is the sprite-driven one. The old text still
-            # reports the real value; gain, decay and spend animate by event.
-            self.spirit_hud.draw(screen,combat,26,top+87)
+        paint(f"HP {player.get('hp', 0):.0f}/{stats['max_hp']:.0f}  "
+              f"MP {player.get('mp', 0):.0f}/{stats['max_mp']:.0f}  護盾 {shield:.0f}", left, top)
+
+        names = {
+            'melee_empowered_slash': '斬擊', 'melee_mana_fortify': '強化',
+            'melee_defense_conversion': '防禦', 'melee_last_stand': '反擊',
+            'ranged_mana_shield': '魔力盾', 'ranged_explosive_bolt': '爆裂彈',
+            'balanced_form': '切換', 'balanced_burst': '爆發',
+        }
+        x = left
+        locked = False
+        for key, skill_id in combat.shortcuts().items():
+            if key == 'g':
+                continue
+            available = bool(combat.level(skill_id))
+            locked |= not available
+            label = names.get(skill_id, combat.skills[skill_id]['name'])
+            x += paint(f'{key.upper()} {label}', x, top + stride, gold if available else dim) + 12
+        if locked and x + font.size('灰色：未解鎖')[0] <= panel.right - 14:
+            paint('灰色：未解鎖', x, top + stride, dim)
+
+        status, objective = investigation_step(quests or {})
+        if status == '已完成' and player.get('skill_quest_flags', {}).get('breakthrough', {}).get(player['class_id']):
+            objective = ''
+        if objective:
+            paint(objective, left, top + 2 * stride)
+
+        if balanced:
+            form = '近戰' if combat.form == 'melee' else '遠程'
+            paint(f'{form}型態 · {combat.combo} Combo · 戰意 {combat.spirit:.0f}/50',
+                  left, top + 3 * stride)
+            self.spirit_hud.draw(screen, combat, left, top + 4 * stride)
