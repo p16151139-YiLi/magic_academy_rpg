@@ -93,7 +93,7 @@
       "seated_sprite_art": "v9817_user_approved_independently_generated_png",
       "seated_visual_height_px": 73,
       "sprite_pose_adjust_y_px": 22,
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 84,
@@ -144,7 +144,7 @@
       "activity": "secret",
       "dialogue_profile": "isaac",
       "render_note": "書櫃旁空曠的研究區，與書架保持實際角色寬度的距離",
-      "sprite_scale": 1.0,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -186,7 +186,7 @@
       "seated_visual_height_px": 73,
       "seated_sprite_art": "v9818_new_independent_generated_sprite_including_one_chair_94px",
       "sprite_pose_adjust_y_px": 22,
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 85,
@@ -230,7 +230,7 @@
         "中央書架按主題分區，閱讀區就在入口左側。"
       ],
       "render_note": "站在接待櫃台後方：身體由獨立櫃台依畫面深度遮擋，並保留 E 對話互動。",
-      "sprite_scale": 1.0,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -268,7 +268,7 @@
         "如果要找館藏，先問前方櫃台的助理吧。"
       ],
       "render_note": "站在東側通道；只有一份 NPC sprite，不會畫在背景。",
-      "sprite_scale": 1.0,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -339,6 +339,8 @@
     {
       "id": "lib13_left_back_A",
       "image": "assets/maps/academy_interiors/chair_front_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 373,
       "y": 623,
       "width": 82,
@@ -392,6 +394,8 @@
     {
       "id": "lib13_left_back_B",
       "image": "assets/maps/academy_interiors/chair_front_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 523,
       "y": 623,
       "width": 82,
@@ -446,6 +450,8 @@
     {
       "id": "lib13_left_front_1",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 341,
       "y": 744,
       "width": 82,
@@ -484,6 +490,8 @@
     {
       "id": "lib13_left_front_2",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 420,
       "y": 744,
       "width": 82,
@@ -522,6 +530,8 @@
     {
       "id": "lib13_left_front_3",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 499,
       "y": 744,
       "width": 82,
@@ -560,6 +570,8 @@
     {
       "id": "lib13_side_upper_L",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 123,
       "y": 350,
       "width": 82,
@@ -598,6 +610,8 @@
     {
       "id": "lib13_side_upper_R",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 1398,
       "y": 350,
       "width": 82,
@@ -636,6 +650,8 @@
     {
       "id": "lib13_side_upper_L_second",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 213,
       "y": 350,
       "width": 82,
@@ -674,6 +690,8 @@
     {
       "id": "lib13_side_upper_R_second",
       "image": "assets/maps/academy_interiors/chair_back_library.png",
+      "standalone_art": true,
+      "art_height": 68,
       "x": 1488,
       "y": 350,
       "width": 82,

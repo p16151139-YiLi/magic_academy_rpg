@@ -388,7 +388,7 @@
       "dialogue_profile": "oscar",
       "render_note": "teacher feet on the open floor below chalkboard, clear of front-row desks and central carpet",
       "draw_depth": 340,
-      "sprite_scale": 1.06382979,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 100,
@@ -428,7 +428,7 @@
       "dialogue_profile": "cora",
       "seat_id": "academy_classroom_seat_01",
       "seated_visual_height_px": 99,
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -469,7 +469,7 @@
       "dialogue_profile": "leo",
       "seat_id": "academy_classroom_seat_02",
       "seated_visual_height_px": 99,
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -509,7 +509,7 @@
         "我是安雅，正在教室上課。",
         "我在抄寫老師剛講的魔力迴路，不想漏掉任何步驟。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -550,7 +550,7 @@
         "我是菲奧，正在教室上課。",
         "我在對照黑板的古代文字，還差一個符號就能讀懂。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -591,7 +591,7 @@
         "我是凱蒂，正在教室上課。",
         "我在筆記上標示施法安全距離，上課時不能太大意。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -632,7 +632,7 @@
         "我是伊恩，正在教室上課。",
         "我坐在這裡複習今天的元素課，想把每個公式記牢。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -673,7 +673,7 @@
         "我是薇拉，正在教室上課。",
         "老師正在講解魔力穩定的原理，我正認真聽。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -714,7 +714,7 @@
         "我是洛恩，正在教室上課。",
         "我正在畫課堂的符文結構圖，方便回去重看。"
       ],
-      "sprite_scale": 0.89361702,
+      "sprite_scale": 0.80851064,
       "render_note": "behind rear-facing chair: show hair above complete backrest; separate NPC/chair textures, one draw each",
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
@@ -783,6 +783,8 @@
     {
       "id": "academy_classroom_seat_01",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 436,
       "y": 425,
       "width": 76,
@@ -836,6 +838,8 @@
     {
       "id": "academy_classroom_seat_02",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 558,
       "y": 425,
       "width": 76,
@@ -889,6 +893,8 @@
     {
       "id": "academy_classroom_seat_03",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1036,
       "y": 425,
       "width": 76,
@@ -942,6 +948,8 @@
     {
       "id": "academy_classroom_seat_04",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1158,
       "y": 425,
       "width": 76,
@@ -995,6 +1003,8 @@
     {
       "id": "academy_classroom_seat_05",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 436,
       "y": 579,
       "width": 76,
@@ -1048,6 +1058,8 @@
     {
       "id": "academy_classroom_seat_06",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 558,
       "y": 579,
       "width": 76,
@@ -1101,6 +1113,8 @@
     {
       "id": "academy_classroom_seat_07",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1036,
       "y": 579,
       "width": 76,
@@ -1154,6 +1168,8 @@
     {
       "id": "academy_classroom_seat_08",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1158,
       "y": 579,
       "width": 76,
@@ -1207,6 +1223,8 @@
     {
       "id": "academy_classroom_seat_09",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 436,
       "y": 733,
       "width": 76,
@@ -1247,6 +1265,8 @@
     {
       "id": "academy_classroom_seat_10",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 558,
       "y": 733,
       "width": 76,
@@ -1287,6 +1307,8 @@
     {
       "id": "academy_classroom_seat_11",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1036,
       "y": 733,
       "width": 76,
@@ -1327,6 +1349,8 @@
     {
       "id": "academy_classroom_seat_12",
       "image": "assets/maps/academy_interiors/chair_back_classroom.png",
+      "standalone_art": true,
+      "art_height": 65,
       "x": 1158,
       "y": 733,
       "width": 76,

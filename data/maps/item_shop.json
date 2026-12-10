@@ -277,8 +277,8 @@
       "idle_animation": false,
       "draw_depth": 275,
       "render_note": "Independent counter covers merchant via the furniture depth pass.",
-      "sprite_visual_offset_y_px": 55,
-      "sprite_scale": 1.0,
+      "sprite_visual_offset_y_px": 42,
+      "sprite_scale": 0.95744681,
       "activity": "shopkeeping",
       "talk_animation": true,
       "dialogue_profile": "erin",
@@ -322,7 +322,7 @@
       },
       "interaction_anchor": [
         824,
-        456
+        403
       ],
       "scale_check_v9851": {
         "artwork_form": "counter_upper_body",
@@ -438,7 +438,7 @@
       "facing": "down",
       "dialogue_profile": "berk",
       "render_note": "V9.8.57: retained independent roaming NPC, placed in open southeast aisle rather than inside the right merchandise table.",
-      "sprite_scale": 0.9787234,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 92,
@@ -470,29 +470,30 @@
       "x": 604,
       "y": 272,
       "width": 464,
-      "height": 171,
+      "height": 115,
       "image": "assets/maps/academy_interiors/counter_item_shop.png",
-      "depth_y": 440,
+      "standalone_art": true,
+      "depth_y": 384,
       "solid": true,
       "render_over_baked_background": true,
       "collision_rects": [
         [
           10,
-          57,
+          38,
           444,
-          89
+          60
         ],
         [
           10,
-          146,
+          98,
           44,
-          22
+          15
         ],
         [
           410,
-          146,
+          98,
           44,
-          22
+          15
         ]
       ]
     }

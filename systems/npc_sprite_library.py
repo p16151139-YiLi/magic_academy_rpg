@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import pygame
+from systems.sprite_registration import scale_canvas
 
 ROOT=Path(__file__).resolve().parents[1]
 DIRECTIONS={'down':0,'left':1,'right':2,'up':3}
@@ -39,10 +40,7 @@ class NPCSpriteLibrary:
                 bounds=raw.get_bounding_rect(min_alpha=25)
                 if bounds.width<=0 or bounds.height<=0:
                     raise ValueError('商店 NPC 圖片不含可見人物: '+str(path))
-                # Keep the full original PNG on disk. In-memory alpha bounds
-                # are only used to align its size and feet anchor correctly.
-                sprite = raw.subsurface(raw.get_bounding_rect()).copy()
-                self.cache[name] = [[sprite for _ in range(4)] for _ in range(4)]
+                self.cache[name] = [[raw for _ in range(4)] for _ in range(4)]
                 self.reference_heights[name] = bounds.height
             return self.cache[name]
         if entry.get('mode')!='four_direction_atlas':
@@ -71,13 +69,8 @@ class NPCSpriteLibrary:
                     if not bounds.height or bounds.height==reference:
                         continue
                     factor=reference/bounds.height
-                    extent = frame.get_bounding_rect()
-                    width = max(1, round(extent.width * factor))
-                    height = max(1, round(extent.height * factor))
-                    # A frame may grow wider than its atlas cell. Scale the
-                    # complete sprite and anchor it in render(), outside the grid.
-                    atlas[row][col] = pygame.transform.scale(
-                        frame.subsurface(extent), (width, height))
+                    width = max(1, round(bounds.width * factor))
+                    atlas[row][col] = scale_canvas(frame, bounds, (width, reference))
             self.cache[name]=atlas
             self.reference_heights[name]=reference
         return self.cache[name]
@@ -111,11 +104,9 @@ class NPCSpriteLibrary:
             visible=raw.get_bounding_rect(min_alpha=25)
             if visible.height<=0:
                 raise ValueError('坐姿模型是空白圖片：'+str(path))
-            extent = raw.get_bounding_rect()
-            factor = max(1, int(target_h)) / visible.height
-            dimensions = (max(1, round(extent.width * factor)),
-                          max(1, round(extent.height * factor)))
-            self.seated_cache[key] = pygame.transform.scale(raw.subsurface(extent), dimensions)
+            height = max(1, int(target_h))
+            width = max(1, round(visible.width * height / visible.height))
+            self.seated_cache[key] = scale_canvas(raw, visible, (width, height))
         return self.seated_cache[key]
 
     def render(self,surface,name,direction,moving,frame,x,y,scale=1.0,pose='stand',alpha=255,fade_upper_only=False):
@@ -123,17 +114,18 @@ class NPCSpriteLibrary:
             if moving:
                 raise ValueError('坐姿 NPC 不可播放行走動畫')
             sprite=self._seated_sprite(name,direction,max(1,round(TARGET_VISIBLE_HEIGHT*float(scale))))
+            visible = sprite.get_bounding_rect(min_alpha=25)
             # A single draw at reduced opacity: no extra overlaid NPC image.
             if alpha < 255:
                 sprite=sprite.copy()
                 alpha=max(0,min(255,int(alpha)))
                 if fade_upper_only:
                     sprite.fill((255,255,255,alpha),
-                                (0,0,sprite.get_width(),round(sprite.get_height()*.60)),
+                                (0,0,sprite.get_width(),visible.top + round(visible.height*.60)),
                                 special_flags=pygame.BLEND_RGBA_MULT)
                 else:
                     sprite.set_alpha(alpha)
-            surface.blit(sprite,(round(x-sprite.get_width()/2),round(y-sprite.get_height())))
+            surface.blit(sprite, (round(x - visible.centerx), round(y - visible.bottom)))
             return
         atlas=self.frames(name)
         row=DIRECTIONS.get(direction)
@@ -159,7 +151,7 @@ class NPCSpriteLibrary:
             alpha=max(0,min(255,int(alpha)))
             if fade_upper_only:
                 sprite.fill((255,255,255,alpha),
-                            (0,0,sprite.get_width(),round(sprite.get_height()*.58)),
+                            (0,0,sprite.get_width(),visible.top + round(visible.height*.58)),
                             special_flags=pygame.BLEND_RGBA_MULT)
             else:
                 sprite.set_alpha(alpha)

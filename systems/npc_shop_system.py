@@ -597,7 +597,10 @@ class NPCShopSystem:
         r=player.rect
         box=(r.x,r.y,r.width,r.height)
         cutoff=(chair_fade_cutoff(item) if kind=='chair' else furniture_fade_cutoff(item))
-        fading=player_behind_upper_art(box,x,y,image.get_width(),cutoff,depth)
+        origin_x, origin_y = item.get('x', x), item.get('y', y)
+        width = item.get('width', image.get_width())
+        fading = player_behind_upper_art(box, origin_x, origin_y, width, cutoff, depth)
+        cutoff += round(origin_y - y)
         if fading:
             # Match the actual nontransparent sprite shape instead of its empty PNG corners.
             actor_box=(r.centerx-48,r.bottom+7-96,96,96)
@@ -731,12 +734,13 @@ class NPCShopSystem:
                 continue
             if kind == 'chair':
                 chair=payload
-                image=self.chairs.image(chair)
+                image = self.chairs.image(chair)
+                chair_x, chair_y = self.chairs.art_origin(chair)
                 if self.scene.map_data.get('independent_upper_occlusion_v9821',False):
-                    self._draw_grounded_world_sprite(screen,image,chair['x'],chair['y'],
+                    self._draw_grounded_world_sprite(screen,image,chair_x,chair_y,
                                                      draw_depth,chair,kind='chair')
                 else:
-                    screen.blit(image,(round(chair['x']-ox),round(chair['y']-oy)))
+                    screen.blit(image,(round(chair_x-ox),round(chair_y-oy)))
                 continue
             if kind == 'player':
                 if not player_translucent:
@@ -817,11 +821,12 @@ class NPCShopSystem:
                 # lower seated sprite; the actor's head remains above it.
                 chair = self.seat_for_npc(npc)
                 back = self.chairs.image(chair)
+                chair_x, chair_y = self.chairs.art_origin(chair)
                 if self.scene.map_data.get('independent_upper_occlusion_v9821',False):
-                    self._draw_grounded_world_sprite(screen,back,chair['x'],chair['y'],
+                    self._draw_grounded_world_sprite(screen,back,chair_x,chair_y,
                                                      draw_depth,chair,kind='chair')
                 else:
-                    screen.blit(back,(round(chair['x']-ox),round(chair['y']-oy)))
+                    screen.blit(back,(round(chair_x-ox),round(chair_y-oy)))
             elif npc.get('pose') == 'sit' and direction == 'up' and not self.seat_for_npc(npc).get('occupied_embedded_art'):
                 seat_id = npc.get('seat_id')
                 seat = next((c for c in self.scene.map_data.get('chairs', [])
@@ -830,8 +835,8 @@ class NPCShopSystem:
                 if seat is not None:
                     backrest = self.chairs.front_backrest(seat)
                     if backrest is not None:
-                        screen.blit(backrest, (round(seat['x']-ox),
-                                               round(seat['y']-oy)))
+                        seat_x, seat_y = self.chairs.art_origin(seat)
+                        screen.blit(backrest, (round(seat_x-ox), round(seat_y-oy)))
             prompt_offset = int(npc.get('counter_prompt_offset_y',
                                         92 if npc.get('pose') == 'sit' else 100))
             marker_bottom = visual_y - prompt_offset

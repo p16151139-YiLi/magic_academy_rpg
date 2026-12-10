@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import pygame
+from systems.sprite_registration import register_prop
 
 
 class MapRenderer:
@@ -84,17 +85,26 @@ class MapRenderer:
                     (int(item["depth_y"]), image, int(item["x"]), int(item["y"]),
                      bool(item.get("fade_when_overlapping", True))))
             elif image is not None and kind == "decal":
+                x, y = int(item["x"]), int(item["y"])
+                if item.get("standalone_art"):
+                    size = int(item["width"]), int(item["height"])
+                    image, (dx, dy) = register_prop(image, size, 1, keep_aspect=True)
+                    x, y = x + dx, y + dy
                 self._load_parts["decals"].append(
-                    (image, int(item["x"]), int(item["y"]),
+                    (image, x, y,
                      bool(item.get("fade_when_overlapping", True))))
             elif kind == "furniture":
                 if image is None:
                     raise FileNotFoundError('缺少必需的獨立家具：'+str(relative))
                 size=(int(item['width']),int(item['height']))
-                if image.get_size()!=size:
-                    image=pygame.transform.scale(image,size)
+                x, y = int(item["x"]), int(item["y"])
+                if item.get("standalone_art"):
+                    image, (dx, dy) = register_prop(image, size, 3)
+                    x, y = x + dx, y + dy
+                elif image.get_size() != size:
+                    image = pygame.transform.scale(image, size)
                 self._load_parts['furniture'].append(
-                    (float(item['depth_y']),image,int(item['x']),int(item['y']),str(item['id'])))
+                    (float(item['depth_y']), image, x, y, str(item['id'])))
         if self._load_pending:
             return False
         parts = self._load_parts

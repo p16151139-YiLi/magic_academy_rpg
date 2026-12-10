@@ -49,6 +49,10 @@ class ProjectIntegrityTests(unittest.TestCase):
         for path in sprites:
             with self.subTest(path=path.name), Image.open(path) as sprite:
                 self.assertEqual(sprite.mode, 'RGBA')
+                if path.parent == room_dir:
+                    # The ImageGen canvas is kept at source resolution.
+                    self.assertGreaterEqual(sprite.width, 512)
+                    self.assertGreaterEqual(sprite.height, 512)
                 bounds = sprite.getchannel('A').getbbox()
                 self.assertIsNotNone(bounds)
                 left, top, right, bottom = bounds

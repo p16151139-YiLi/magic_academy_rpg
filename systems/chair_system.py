@@ -1,7 +1,9 @@
 """Scene chair props: transparent sprites, independent solid footprints and seat anchors."""
 from pathlib import Path
 import pygame
-from systems.chair_geometry import chair_walking_obstacles, chair_solid_rects
+from systems.chair_geometry import chair_walking_obstacles
+from systems.sprite_registration import register_prop
+
 
 class ChairSystem:
     def __init__(self, root):
@@ -16,6 +18,13 @@ class ChairSystem:
         return [pygame.Rect(*box) for item in self.placements(map_data) for box in chair_walking_obstacles(item)]
 
     def image(self, chair):
+        return self._art(chair)[0]
+
+    def art_origin(self, chair):
+        _, (dx, dy) = self._art(chair)
+        return chair["x"] + dx, chair["y"] + dy
+
+    def _art(self, chair):
         """Load transparent chair PNG with or without an initialized display.
 
         convert_alpha() is only valid when a display mode exists.  The raw
@@ -24,17 +33,23 @@ class ChairSystem:
         for fast game rendering.  This never changes collisions or seating.
         """
         size = (int(chair["width"]), int(chair["height"]))
+        art_height = int(chair.get("art_height", size[1]))
         display_ready = (pygame.display.get_init()
                          and pygame.display.get_surface() is not None)
-        key = (chair["image"], *size, display_ready)
+        standalone = bool(chair.get("standalone_art"))
+        key = (chair["image"], *size, art_height, display_ready, standalone)
         if key not in self.cache:
             path = self.root / chair["image"]
             img = pygame.image.load(str(path))
             if display_ready:
                 img = img.convert_alpha()
-            if img.get_size() != size:
+            offset = (0, 0)
+            if standalone:
+                img, (dx, dy) = register_prop(img, (size[0], art_height), 2)
+                offset = dx, dy + size[1] - art_height
+            elif img.get_size() != size:
                 img = pygame.transform.scale(img, size)
-            self.cache[key] = img
+            self.cache[key] = img, offset
         return self.cache[key]
 
     def front_backrest(self, chair):
@@ -48,9 +63,8 @@ class ChairSystem:
         """
         if chair.get('facing') != 'up':
             return None
-        picture = self.image(chair)
-        key = (chair['image'], int(chair['width']), int(chair['height']),
-               pygame.display.get_init() and pygame.display.get_surface() is not None)
+        picture, (offset_x, offset_y) = self._art(chair)
+        key = id(picture)
         if key not in self.backrest_cache:
             occlusion = pygame.Surface(picture.get_size(), pygame.SRCALPHA)
             # The previous mask covered y=17..71 and hid almost the entire
@@ -59,11 +73,14 @@ class ChairSystem:
             # the lower body.  Coordinates are measured on the 82x88 PNG.
             # This preserves the head, shoulders, arms and book-facing torso
             # while naturally hiding the knees/boots behind the chair.
-            sx=picture.get_width()/82.0
-            sy=picture.get_height()/88.0
+            sx = chair["width"] / 82.0
+            sy = chair["height"] / 88.0
             regions = ((13, 48, 57, 10), (13, 58, 14, 30), (55, 58, 15, 30))
             for xx,yy,ww,hh in regions:
-                region=pygame.Rect(round(xx*sx),round(yy*sy),max(1,round(ww*sx)),max(1,round(hh*sy)))
+                region = pygame.Rect(
+                    round(xx * sx) - offset_x, round(yy * sy) - offset_y,
+                    max(1, round(ww * sx)), max(1, round(hh * sy)),
+                )
                 region=region.clip(picture.get_rect())
                 if region.w and region.h:
                     occlusion.blit(picture,region.topleft,region)

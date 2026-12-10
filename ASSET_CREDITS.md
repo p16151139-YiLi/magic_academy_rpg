@@ -45,5 +45,7 @@ Melee and ranged class turnaround poses: generated original artwork for this pro
 - `assets/characters/sprites/balanced_mage/combat_action_melee.png`：把生成圖各格裁切、對齊並按原遊戲 12 格時間軸合成。角色與手持武器像素來自原遊戲的無書版近戰圖集，新增特效直接使用 AI 格；角色命中索引 7 配對 AI 命中畫面。
 
 ## 學院室內場景與坐姿
-- `assets/maps/academy_interiors/`：OpenAI ImageGen 重新生成的教室、圖書館、星露雜貨店、赤鐵武器鋪背景。以各原場景為構圖參考。大廳四扇門、椅子與兩間店的服務櫃台分開輸出為透明 PNG。
+- `assets/maps/academy_interiors/`：OpenAI ImageGen 重新生成的教室、圖書館、星露雜貨店、赤鐵武器鋪背景。以各原場景為構圖參考。大廳四扇門、三種椅子與兩間店的服務櫃台均由 ImageGen 逐件生成，每個 PNG 均保留完整生成畫布，並清除背景的低透明度雜點。遊戲依圖像的可見範圍對準門框、座位和櫃台的位置。
 - `assets/characters/npcs/academy_interiors/`：OpenAI ImageGen 依原角色造型生成八名背向坐姿學生、兩名前向閱讀 NPC 的完整透明人像。遊戲依座標將完整的角色、椅背與桌子分層繪製。
+
+- 星露雜貨店店員艾琳的全身站姿由 OpenAI ImageGen 單獨生成，畫面中的下半身由獨立櫃台自然遮擋。

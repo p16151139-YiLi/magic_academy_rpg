@@ -218,7 +218,7 @@
       "interaction_radius": 115,
       "activity": "administration",
       "dialogue_profile": "edwin",
-      "sprite_scale": 1.0212766,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 96,
@@ -260,7 +260,7 @@
       "interaction_radius": 110,
       "activity": "reception",
       "dialogue_profile": "lia",
-      "sprite_scale": 1.0,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 94,
@@ -307,7 +307,7 @@
       "facing": "down",
       "dialogue_profile": "rain",
       "hair_style": "凌亂短髮",
-      "sprite_scale": 0.9787234,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 92,
@@ -353,7 +353,7 @@
       "pose": "roam",
       "facing": "down",
       "dialogue_profile": "noah",
-      "sprite_scale": 0.9787234,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 92,
@@ -392,7 +392,7 @@
       "activity": "review",
       "dialogue_profile": "mira",
       "hair_style": "湖藍長捲髮",
-      "sprite_scale": 0.9787234,
+      "sprite_scale": 0.95744681,
       "scale_check_v9847": {
         "player_real_alpha_height_px": 90,
         "target_npc_visible_height_px": 92,
@@ -691,24 +691,36 @@
   "decals": [
     {
       "image": "assets/maps/academy_interiors/door_library.png",
+      "standalone_art": true,
+      "width": 78,
+      "height": 92,
       "x": 227,
       "y": 760,
       "comment": "library_portal 一樓 2D 平面門"
     },
     {
       "image": "assets/maps/academy_interiors/door_item_shop.png",
+      "standalone_art": true,
+      "width": 78,
+      "height": 92,
       "x": 585,
       "y": 760,
       "comment": "item_shop_portal 一樓 2D 平面門"
     },
     {
       "image": "assets/maps/academy_interiors/door_weapon_shop.png",
+      "standalone_art": true,
+      "width": 78,
+      "height": 92,
       "x": 1005,
       "y": 760,
       "comment": "weapon_shop_portal 一樓 2D 平面門"
     },
     {
       "image": "assets/maps/academy_interiors/door_classroom.png",
+      "standalone_art": true,
+      "width": 78,
+      "height": 92,
       "x": 1368,
       "y": 760,
       "comment": "classroom_portal 一樓 2D 平面門"

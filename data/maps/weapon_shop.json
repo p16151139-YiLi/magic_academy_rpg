@@ -282,7 +282,7 @@
       "face_player": false,
       "draw_depth": 397,
       "idle_animation": true,
-      "sprite_scale": 1.0,
+      "sprite_scale": 0.95744681,
       "render_note": "在爐火旁鐵砧工作，面向鍛造台（非貼著牆邊）",
       "activity": "forging",
       "dialogue_profile": "grant",
@@ -303,7 +303,7 @@
       },
       "interaction_anchor": [
         1140,
-        540
+        477
       ],
       "sprite_visual_offset_y_px": -5
     }
@@ -412,47 +412,48 @@
     {
       "id": "weapon_shop_counter",
       "image": "assets/maps/academy_interiors/counter_weapon_shop.png",
+      "standalone_art": true,
       "x": 726,
       "y": 338,
       "width": 778,
-      "height": 177,
-      "depth_y": 515,
+      "height": 120,
+      "depth_y": 455,
       "collision_rects": [
         [
           20,
-          68,
+          46,
           738,
-          89
+          60
         ],
         [
           15,
-          115,
+          78,
           55,
-          61
+          41
         ],
         [
           706,
-          115,
+          78,
           55,
-          61
+          41
         ],
         [
           160,
-          148,
+          100,
           20,
-          28
+          19
         ],
         [
           379,
-          148,
+          100,
           20,
-          28
+          19
         ],
         [
           602,
-          148,
+          100,
           20,
-          28
+          19
         ]
       ],
       "group": "furniture",
