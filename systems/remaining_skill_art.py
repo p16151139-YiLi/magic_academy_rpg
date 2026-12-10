@@ -39,7 +39,7 @@ _ACTOR_OWNED = frozenset(('balanced_arrow','balanced_slash','balanced_burst'))
 _UNDERLAY = frozenset(('melee_mana_fortify','melee_defense_conversion',
     'melee_last_stand','ranged_mana_shield','ranged_mana_shield_sustain',
     'balanced_spirit_gain','balanced_spirit_decay','balanced_spirit_spend',
-    'balanced_drive','ranged_focus','ranged_arcane_power',
+    'balanced_drive','balanced_haste','ranged_focus','ranged_arcane_power',
     'balanced_form_to_melee','balanced_form_to_ranged'))
 # The actor uses a 96 px displayed sprite while the collision footprint is 24x18.
 # Attack VFX sit just ahead of its hands. These are WORLD offsets, never baked into the actor.
@@ -108,6 +108,8 @@ class RemainingSkillArtwork:
             y=center[1]-camera.y
         elif sid=='balanced_drive':
             y=center[1]-camera.y-16
+        elif sid=='balanced_haste':
+            y=center[1]-camera.y-6
         else:
             # Original 96px character image middle = 32px above small hitbox.
             y=center[1]-camera.y-32
@@ -158,7 +160,7 @@ class RemainingSkillArtwork:
             frame=(min(count-1,int(actor_visual['progress']*count))
                    if is_actor_action else self._frame_index(action,sid,count))
             source=frames[FACES.index(face)*count+frame]
-            size=self.DRAW_SIZE[sid]
+            size=72 if sid=='balanced_haste' else self.DRAW_SIZE[sid]
             img=(pygame.transform.scale(source,(size,size))
                  if source.get_width()!=size else source)
             if sid=='melee_empowered_slash' and not isinstance(action.get('direction'),str):

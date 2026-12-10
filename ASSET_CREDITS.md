@@ -41,4 +41,4 @@ Melee and ranged class turnaround poses: generated original artwork for this pro
 - `assets/effects/skills/directional/ai/`: original OpenAI ImageGen effects for this game. The runtime PNGs are the generated frames trimmed for alpha, aligned to their gameplay anchors, and packed as four chronological columns with rows ordered down, left, right, up. The manifest records the source fingerprints and the packed atlases. The two Mirror Step variants sequence frames from the same generated portal sheet.
 
 ## 均衡型法師魔力劍
-- `assets/characters/sprites/balanced_mage/combat_action_melee.png`：沿用原遊戲無書均衡型法師的四方向 12 格近戰動作。從 OpenAI ImageGen 生成素材分離冰藍斬光，僅合成到命中與收勢格的角色輪廓外；所有原有角色與手持武器像素直接保留。
+- `assets/characters/sprites/balanced_mage/combat_action_melee.png`：沿用原遊戲無書均衡型法師的四方向 12 格近戰動作。從 OpenAI ImageGen 生成素材分離冰藍斬光，依照蓄力、揮斬、命中和收勢配置七張不同的特效格，只合成到角色輪廓外；所有原有角色與手持武器像素直接保留。
