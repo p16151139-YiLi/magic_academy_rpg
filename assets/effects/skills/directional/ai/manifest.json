@@ -1,0 +1,122 @@
+{
+  "explosive_flight": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "c0cce2a7b90edbc814129ca3d573dd4fbc836a6f1a39c4c1c69a225c6f757403",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "448ead3dff6d647f8fa4f76ad57102e7f96b661886ed2c9a657774cc04d1d888"
+  },
+  "explosive_impact": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "572c15ce0b8ad3c9e531aeba56a749f946ab50f667a2197c645e6d9484c3c304",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "c7c0cb0177641cf9e0ce5436e5d753fd79eac0fc9b46a8eb288889c26b050daf"
+  },
+  "mirror_departure": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "49d7c3ff2c565202c22ea4fe4247d42d7bbd45b7859d030f65819e9c0c8bb194",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "43279f6e249cff3ad1768a92a66cef85467397f7c0975ee8b38799d3de8bf1b4"
+  },
+  "mirror_landing": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "49d7c3ff2c565202c22ea4fe4247d42d7bbd45b7859d030f65819e9c0c8bb194",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "b2f625d49fe0355238d04658d00f13d75dcd305337416656d82fb7396c0d934c"
+  },
+  "guardian_slash": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "10175800b83ddd1844debeef8ac8f5dca5f4ecd7c766a325645956baec151e14",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "1ebcafbdef82c5385ff9eddb7d20db759c9486a48cada626e141a7d973259fb3"
+  },
+  "guardian_lightning": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "b1c1e0926840746e5c73feca58fba9d16217e16e17a865a3525f47b3415f00d5",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "70838b9b97c937db304420591599f7182680a4a2be111e39e3a4ed527d2d4118"
+  },
+  "guardian_binding": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "aea2c715539b62857747e3e911ac40b497563bc1fe84ca728259c777d097af16",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "40ed184ba0e32482837120645c5f6f07e30064ce94bdd6360cae724ee5124416"
+  },
+  "mental_strength": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "eb6caa73a83136c2575040dc7fdb4d9a8196177576f8cbe1df5dd03b3c4cc025",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "3b9102bae677968a3157a03d793968cd198c0f477bb2bebe9a970bf59db8e313"
+  },
+  "meteor_target": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "40d1980278d8463eadae031eda7f56bab2b5ca5e430e3afe4e371b3bd715d803",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "074e677c6322d111b9ff2e5a9f3c179bb10ebd9c0f8161b7d0d1291d68422da0"
+  },
+  "arrow_wake": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "fda4d96b291656d13389f41819f3f8c6b77e1cdca02e8ecd4242e6cf6504f53e",
+    "frames_per_direction": 4,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "905cb6d07a8846131441287b287e6bd59ca6e1ef1838930db9d51d65888605d8"
+  }
+}

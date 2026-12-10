@@ -10,7 +10,7 @@ import settings
 from scenes.scene_manager import SceneManager
 from systems import save_store
 from systems.academy_objective import investigation_step
-from systems.directional_skill_art import DirectionalSkillArtwork
+from systems.directional_skill_art import AI_ATLASES, DirectionalSkillArtwork, FACES
 from tools.build_skill_directional_effects import PALETTES
 from systems.quest_journal import RUINS_WARDS, ruins_ward_status
 
@@ -23,10 +23,17 @@ class OpeningSDLTests(unittest.TestCase):
         art = DirectionalSkillArtwork()
         for name in PALETTES:
             with self.subTest(name=name):
-                rows = [art.frame(name, direction, .12, .40) for direction in
-                        ('down', 'left', 'right', 'up')]
-                self.assertTrue(all(frame.get_bounding_rect().width for frame in rows))
-                self.assertEqual(len({pygame.image.tobytes(frame, 'RGBA') for frame in rows}), 4)
+                rows = art._load(name)
+                self.assertEqual(len(rows), len(FACES))
+                if name in AI_ATLASES:
+                    self.assertEqual(AI_ATLASES[name]['source'], 'OpenAI ImageGen')
+                    self.assertTrue(all(len(row) == 4 for row in rows))
+                self.assertTrue(all(frame.get_bounding_rect(min_alpha=20).width
+                                    for row in rows for frame in row))
+                self.assertEqual(len({
+                    b''.join(pygame.image.tobytes(frame, 'RGBA') for frame in row)
+                    for row in rows
+                }), 4)
 
 
     def test_new_game_quest_and_continue(self):

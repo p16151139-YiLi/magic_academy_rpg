@@ -36,3 +36,6 @@ Melee and ranged class turnaround poses: generated original artwork for this pro
 - V9.8.72 `combat_action_melee.png`：本對話 AI 生成之棕髮角色雙手持藍色光束刃逐格動畫，經尺寸、透明背景、角色站位與四方向遊戲資料整理；左右方向新動作，上下方向以既有遊戲角色素材補足過渡。
 - V9.8.72 `combat_action_ranged.png`：本對話前面已生成並確認的棕髮均衡法師拉弓影格整理，移除示範用魔導書區域；遠程投射物仍是獨立特效資產。
 - V9.8.72 `combat_walk_melee.png` 與 `combat_walk_ranged.png`：原遊戲本職業步伐素材、無書持武角色分層合成，未使用地圖、家具、NPC 的裁切素材。
+
+## Four-direction AI skill effects
+- `assets/effects/skills/directional/ai/`: original OpenAI ImageGen effects for this game. The runtime PNGs are the generated frames trimmed for alpha, aligned to their gameplay anchors, and packed as four chronological columns with rows ordered down, left, right, up. The manifest records the source fingerprints and the packed atlases. The two Mirror Step variants sequence frames from the same generated portal sheet.
