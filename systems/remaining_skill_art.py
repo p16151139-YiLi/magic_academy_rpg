@@ -147,7 +147,8 @@ class RemainingSkillArtwork:
                 # vector cached by CombatSkills.  Keep their event timestamps
                 # and positioning intact, and do not spawn another actor.
                 face=self.cardinal(actor_visual['face'])
-            elif sid=='ranged_mana_shield_sustain' and actor_visual:
+            elif sid in ('ranged_mana_shield_sustain', 'mana_recovery_pulse',
+                         'ranged_focus', 'ranged_arcane_power') and actor_visual:
                 # A sustained protection field follows the CURRENT actor
                 # direction even after the cast animation finishes.
                 face=self.cardinal(actor_visual['face'])

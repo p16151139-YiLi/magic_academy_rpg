@@ -144,7 +144,12 @@ class CombatSkills:
         self._last_balanced_position=None
 
     def refresh(self):
-        self._stats_cache=self.progress.snapshot()
+        previous = self._stats_cache
+        self._stats_cache = self.progress.snapshot()
+        if (previous is not None and level_of(self._stats_cache['player'], 'mental_strength')
+                > level_of(previous['player'], 'mental_strength')):
+            self.visual_actions.append({'sid': 'mental_strength', 'elapsed': 0.0,
+                                        'duration': .7})
         self._stats_age=0.0
         return self._stats_cache
 
@@ -297,6 +302,10 @@ class CombatSkills:
         cast_speed = self.cast_speed_multiplier()
         self._pay_mp(sid)
         self.cooldowns[sid]=self.val(sid,'cooldown')
+        if sid == 'magic_bolt' and self.snapshot['player']['class_id'] != 'ranged_mage':
+            self.visual_actions.append({'sid': 'magic_bolt_cast', 'elapsed': 0.0,
+                                        'pos': center, 'anchor': 'player',
+                                        'direction': direction, 'duration': .38 / cast_speed})
         if (sid=='magic_bolt' and self.snapshot['player']['class_id']=='ranged_mage'
                 and self.level('ranged_arcane_power')>0):
             self.visual_actions.append({'sid':'ranged_arcane_power','elapsed':0.,
@@ -615,7 +624,7 @@ class CombatSkills:
                 # already shows the impact on its timeline damage frame.
                 if sid not in RANGED_TIMELINES:
                     self.effects.append({'kind':'aoe','pos':center_hit,'radius':self.val(sid,'radius'),
-                                         'remaining':.55,'sid':sid})
+                                         'remaining':.55,'sid':sid,'direction':d})
                 hits=False
                 for t in self.targets:
                     pos,radius=attack_point(t,center_hit)
@@ -754,15 +763,24 @@ class CombatSkills:
                             fraction = max(0, min(1, contact/length))
                     if fraction is not None and (wall is None or fraction < wall):
                         candidates.append((fraction, target))
+                contact = wall
                 if candidates:
-                    _, target = min(candidates, key=lambda candidate: candidate[0])
+                    contact, target = min(candidates, key=lambda candidate: candidate[0])
                     if self._deal(target,fx['sid'])>0:self._on_attack_hit(fx['sid'])
-                    fx['remaining']=0
-                elif wall is not None:
-                    fx['remaining']=0
+                if contact is not None:
+                    fx['remaining'] = 0
+                    if fx['sid'] == 'ranged_explosive_bolt':
+                        impact = (old[0] + (end[0] - old[0]) * contact,
+                                  old[1] + (end[1] - old[1]) * contact)
+                        self.add_directional_burst('explosive_impact', impact, d, .38, 140)
                 fx['position']=end
                 if end==full:fx['remaining']=0
             if fx['remaining']<=0:self.effects.remove(fx)
+
+    def add_directional_burst(self, sid, position, direction, duration, size):
+        self.effects.append({'kind': 'directional_burst', 'sid': sid, 'pos': tuple(position),
+                             'direction': direction, 'elapsed': 0.0, 'remaining': duration,
+                             'duration': duration, 'size': size})
 
     def receive_hit(self,raw_physical=0,raw_magic=0, *, whole_damage=False):
         """Resolve an incoming attack through defense and shields."""

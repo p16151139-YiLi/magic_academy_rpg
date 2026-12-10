@@ -716,6 +716,9 @@ class GameScene(BaseScene):
         appearance.fill((145, 215, 255, 175), special_flags=pygame.BLEND_RGBA_MULT)
         self.mirror_decoy = MirrorDecoy(rect.center, appearance=appearance)
         self.player.controller.teleport(*landing.center)
+        self.player.play_skill_animation('mirror_step', duration_override=.32)
+        combat.add_directional_burst('mirror_departure', start, facing, .43, 126)
+        combat.add_directional_burst('mirror_landing', landing.center, facing, .43, 126)
         self.player_world.show_message('幻步分身', 1.5)
 
     def _use_field_item(self, item_id, inventory):

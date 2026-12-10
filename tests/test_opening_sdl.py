@@ -10,10 +10,25 @@ import settings
 from scenes.scene_manager import SceneManager
 from systems import save_store
 from systems.academy_objective import investigation_step
+from systems.directional_skill_art import DirectionalSkillArtwork
+from tools.build_skill_directional_effects import PALETTES
 from systems.quest_journal import RUINS_WARDS, ruins_ward_status
 
 
 class OpeningSDLTests(unittest.TestCase):
+    def test_new_effect_atlases_have_four_distinct_visible_rows(self):
+        pygame.display.init()
+        pygame.display.set_mode((32, 32))
+        self.addCleanup(pygame.display.quit)
+        art = DirectionalSkillArtwork()
+        for name in PALETTES:
+            with self.subTest(name=name):
+                rows = [art.frame(name, direction, .12, .40) for direction in
+                        ('down', 'left', 'right', 'up')]
+                self.assertTrue(all(frame.get_bounding_rect().width for frame in rows))
+                self.assertEqual(len({pygame.image.tobytes(frame, 'RGBA') for frame in rows}), 4)
+
+
     def test_new_game_quest_and_continue(self):
         root = Path(__file__).resolve().parents[1]
         original_draw = SceneManager.draw
@@ -78,6 +93,49 @@ class OpeningSDLTests(unittest.TestCase):
             elif name == 'class_selection':
                 key(pygame.K_RETURN)
             elif name == 'academy_entrance' and saved_position is not None:
+                combat = scene.combat_skills
+                player = combat.progress.reload()
+                player['hidden_skills'].append('star_resonance')
+                combat.progress.save()
+                origin = scene.player.rect.center
+                for face in ('down', 'left', 'right', 'up'):
+                    scene.player.controller.teleport(*origin)
+                    scene.player.controller.direction = face
+                    combat.cooldowns.pop('mirror_step', None)
+                    combat.effects.clear()
+                    with (patch.object(scene.player_world, 'get_obstacles', return_value=[]),
+                          patch.object(scene.player_world, 'get_extra_movement_obstacles', return_value=[]),
+                          patch.object(scene.npc_shop, 'npc_obstacles', return_value=[])):
+                        scene._cast_mirror_step()
+                    self.assertNotEqual(scene.player.rect.center, origin)
+                    self.assertEqual([(fx['sid'], fx['direction']) for fx in combat.effects],
+                                     [('mirror_departure', face), ('mirror_landing', face)])
+                    scene.draw()
+                    self.assertFalse(scene._draw_error)
+                player = combat.progress.reload()
+                player['skill_levels']['ranged_explosive_bolt'] = 1
+                combat.progress.save()
+                for dx, dy in ((0, 1), (-1, 0), (1, 0), (0, -1)):
+                    player = combat.progress.reload()
+                    player['mp'] = player['max_mp']
+                    combat.progress.save()
+                    combat.refresh()
+                    combat.cooldowns.clear()
+                    combat.action_lock = 0
+                    combat.effects.clear()
+                    target_pos = (origin[0] + dx * 75, origin[1] + dy * 75)
+                    target = {'hp': 1000, 'position': target_pos, 'radius': 18}
+                    self.assertTrue(combat.cast('ranged_explosive_bolt', aim=target_pos,
+                                                position=origin, obstacles=[], targets=[target]))
+                    for _ in range(30):
+                        combat.update(1 / 60, position=origin, obstacles=[], targets=[target])
+                        impact = next((fx for fx in combat.effects
+                                       if fx['sid'] == 'explosive_impact'), None)
+                        if impact:
+                            break
+                    self.assertIsNotNone(impact)
+                    self.assertEqual(impact['direction'], (dx, dy))
+                    self.assertLess(target['hp'], 1000)
                 scene.player_world.transition('ancient_ruins_path')
             elif name == 'runestone_meadow':
                 self.assertEqual(len(scene.enemies), 12)
@@ -126,6 +184,8 @@ class OpeningSDLTests(unittest.TestCase):
                 converse(scene, 'edwin')
                 self.assertEqual(investigation_step(scene.npc_shop.quests)[0], '已完成')
                 self.assertTrue(scene.combat_skills.level('magic_bolt'))
+                self.assertTrue(any(action['sid'] == 'mental_strength'
+                                    for action in scene.combat_skills.visual_actions))
                 saved_position = scene.player.rect.center
                 click(scene.back_button.center)
             else:

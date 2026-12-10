@@ -1,5 +1,4 @@
 """Runtime skill VFX layers: approved actor animations + V9.8.94 transparent art."""
-import math
 from functools import lru_cache
 from pathlib import Path
 
@@ -10,6 +9,7 @@ from systems.ranged_skill_art import RangedSkillArtwork
 from systems.balanced_skill_art import BalancedSkillArtwork
 from systems.remaining_skill_art import RemainingSkillArtwork
 from systems.spirit_hud_art import SpiritHUDArt
+from systems.directional_skill_art import DirectionalSkillArtwork
 
 class CombatSkillRenderer:
     def __init__(self):
@@ -17,6 +17,7 @@ class CombatSkillRenderer:
         self.balanced_art=BalancedSkillArtwork()
         self.remaining_art=RemainingSkillArtwork()
         self.spirit_hud=SpiritHUDArt()
+        self.directional_art = DirectionalSkillArtwork()
 
     @staticmethod
     @lru_cache(maxsize=12)
@@ -56,38 +57,49 @@ class CombatSkillRenderer:
         self.balanced_art.draw_actions(screen,camera,visual_actions or [],player_pos)
         self.remaining_art.draw_actions(screen,camera,visual_actions or [],player_pos,
                                         layer='front',actor_visual=actor_visual)
+        for action in visual_actions or ():
+            sid = action['sid']
+            if sid == 'ranged_meteor':
+                self.directional_art.draw(screen, camera, 'meteor_target', action['pos'],
+                                          action['direction'], action['elapsed'], action['duration'], 185)
+            elif sid == 'mental_strength' and player_pos is not None:
+                self.directional_art.draw(screen, camera, sid, (player_pos[0], player_pos[1] - 27),
+                                          player_direction, action['elapsed'], action['duration'], 98)
+
         for fx in effects:
             sid = fx.get('sid')
             kind = fx.get('kind')
+            direction = fx.get('direction', (0, 1))
+            elapsed = fx.get('elapsed', 0.0)
             if kind == 'weapon_proc':
                 self.draw_generated_effect(screen, camera, sid, fx['pos'], 82)
             elif sid == 'guardian_lightning' and kind == 'aoe':
-                self.draw_generated_effect(screen, camera, sid, fx['pos'], 154, feet=True)
+                self.directional_art.draw(screen, camera, sid, fx['pos'], direction, elapsed, .55, 154)
             elif sid == 'guardian_slash' and kind == 'slash':
-                sprite = self._generated_effect(sid, 118)
-                dx, dy = fx['direction']
-                sprite = pygame.transform.rotate(sprite, -math.degrees(math.atan2(dy, dx)))
                 x, y = fx['pos']
-                point = camera.world_to_screen(x + dx * 65, y + dy * 65)
-                screen.blit(sprite, sprite.get_rect(center=point))
+                dx, dy = direction
+                self.directional_art.draw(screen, camera, sid, (x + dx * 28, y + dy * 28),
+                                          direction, elapsed, .24, 148)
             elif sid == 'guardian_binding' and kind == 'beam':
-                self.balanced_art.draw_projectile_or_beam(
-                    screen, camera, {**fx, 'sid': 'balanced_burst'})
+                self.directional_art.draw_binding(screen, camera, fx)
+            elif kind == 'directional_burst':
+                self.directional_art.draw(screen, camera, sid, fx['pos'], direction,
+                                          elapsed, fx['duration'], fx['size'])
             elif kind == 'burn_tick':
                 size = 35 + round(25 * max(0, fx['remaining']))
                 sprite = self._fire_sprite('burn_flame', size)
                 x, y = camera.world_to_screen(*fx['pos'])
                 screen.blit(sprite, sprite.get_rect(midbottom=(x, y)))
             elif sid == 'ranged_explosive_bolt' and kind == 'projectile':
-                sprite = self._fire_sprite('explosive_bolt', 56)
-                dx, dy = fx['direction']
-                sprite = pygame.transform.rotate(sprite, -math.degrees(math.atan2(dy, dx)))
-                point = camera.world_to_screen(*fx['position'])
-                screen.blit(sprite, sprite.get_rect(center=point))
+                self.directional_art.draw(screen, camera, 'explosive_flight', fx['position'],
+                                          direction, elapsed, .32, 82, loop=True)
             elif sid == 'magic_bolt' and kind == 'projectile':
                 self.remaining_art.draw_magic_bolt(screen,camera,fx)
-            elif ((sid == 'balanced_arrow' and kind == 'projectile')
-                  or (sid == 'balanced_burst' and kind == 'beam')):
+            elif sid == 'balanced_arrow' and kind == 'projectile':
+                self.directional_art.draw(screen, camera, 'arrow_wake', fx['position'],
+                                          direction, elapsed, .32, 72, loop=True)
+                self.balanced_art.draw_projectile_or_beam(screen,camera,fx)
+            elif sid == 'balanced_burst' and kind == 'beam':
                 self.balanced_art.draw_projectile_or_beam(screen,camera,fx)
 
     def draw_hud(self, screen, combat, font, quests=None):
