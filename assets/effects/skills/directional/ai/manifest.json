@@ -118,5 +118,17 @@
       "up"
     ],
     "sha256": "905cb6d07a8846131441287b287e6bd59ca6e1ef1838930db9d51d65888605d8"
+  },
+  "balanced_slash_contact": {
+    "source": "OpenAI ImageGen",
+    "source_sha256": "ca0a443d69af86852e91f74da919d719ab32d7a49ef4cea6f8c409d2b98710c6",
+    "frames_per_direction": 2,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "sha256": "eb550215b91b8fc92a470a069c20b584cf3487d41bd7cd5262a830af082fd12c"
   }
 }

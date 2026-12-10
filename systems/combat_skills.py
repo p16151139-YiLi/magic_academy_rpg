@@ -644,7 +644,11 @@ class CombatSkills:
                     if (valid_target(t) and pos is not None
                             and hit_slash(pos,center,d,reach,self.val(sid,'arc_degrees'),radius)
                             and math.dist(world_collision_end(center,pos,self.obstacles,channel='melee'),pos)<=1.5):
-                        if self._deal(t,sid)>0:hits=True
+                        if self._deal(t, sid) > 0:
+                            hits = True
+                            if sid == 'balanced_slash':
+                                self.add_directional_burst('balanced_slash_contact',
+                                    (pos[0], pos[1] - 18), d, .22, 60)
                 if hits:self._on_attack_hit(sid)
 
     def update(self,dt,position=None,obstacles=None,targets=None):
