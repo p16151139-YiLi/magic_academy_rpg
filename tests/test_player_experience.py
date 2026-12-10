@@ -10,7 +10,7 @@ from systems import save_store
 from systems.academy_objective import investigation_step
 from systems.character_progression import calculate
 from systems.player_class_manager import PlayerClassManager
-from systems.quest_journal import journal_entries
+from systems.quest_journal import journal_entries, npc_quest_markers
 
 
 class BrowserStorage:
@@ -105,3 +105,21 @@ class PlayerExperienceTests(unittest.TestCase):
             ('米菈的練習筆記', '待回報'), ('職業突破', '進行中'),
             ('遺跡調查', '進行中'), ('古代魔法調查', '已完成'),
         ])
+
+    def test_npc_markers_follow_offers_objectives_and_turn_ins(self):
+        player = {'class_id': 'ranged_mage'}
+        self.assertEqual(npc_quest_markers(player, {}), {'edwin': 'available', 'mira': 'available'})
+        player['side_quests'] = {'reading_notes': 'accepted'}
+        world = {'ancient_record': True}
+        self.assertEqual(npc_quest_markers(player, world), {'isaac': 'objective', 'selena': 'objective'})
+        player['side_quests']['reading_notes'] = 'recovered'
+        world['ancient_record_clue'] = True
+        self.assertEqual(npc_quest_markers(player, world), {'edwin': 'turn_in', 'mira': 'turn_in'})
+        player['side_quests']['reading_notes'] = 'complete'
+        player['skill_quest_flags'] = {'beginner_complete': True}
+        world['ancient_record_complete'] = True
+        self.assertEqual(npc_quest_markers(player, world), {'oscar': 'available'})
+        world['breakthrough_started_ranged_mage'] = True
+        self.assertEqual(npc_quest_markers(player, world), {'oscar': 'objective'})
+        player['skill_quest_flags']['breakthrough'] = {'ranged_mage': True}
+        self.assertEqual(npc_quest_markers(player, world), {})

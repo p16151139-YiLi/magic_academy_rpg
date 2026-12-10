@@ -39,3 +39,35 @@ def journal_entries(player, world):
         entries.append(('星圖調查', '待回報', '將古代星圖帶回中央大廳交給院長'))
 
     return sorted(entries, key=lambda entry: entry[1] == '已完成')
+
+
+def npc_quest_markers(player, world):
+    """Visible objectives and offers keyed by the NPC who can advance them."""
+    markers = {}
+    if world.get('gatekeeper_defeated') and not world.get('ruins_chapter_complete'):
+        markers['edwin'] = 'turn_in'
+    elif not world.get('ancient_record_complete'):
+        if world.get('ancient_record_clue'):
+            markers['edwin'] = 'turn_in'
+        elif world.get('ancient_record'):
+            markers['isaac'] = 'objective'
+        else:
+            markers['edwin'] = 'available'
+    if world.get('star_chart') and not world.get('star_chart_returned'):
+        markers['edwin'] = 'turn_in'
+
+    notes = player.get('side_quests', {}).get(READING_NOTES)
+    if notes == 'accepted':
+        markers['selena'] = 'objective'
+    elif notes == 'recovered':
+        markers['mira'] = 'turn_in'
+    elif notes is None:
+        markers['mira'] = 'available'
+
+    flags = player.get('skill_quest_flags', {})
+    class_id = player.get('class_id')
+    if flags.get('beginner_complete') and not flags.get('breakthrough', {}).get(class_id):
+        started = world.get(f'breakthrough_started_{class_id}')
+        markers['oscar'] = 'objective' if started else 'available'
+
+    return markers

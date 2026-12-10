@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import pygame
+from systems.quest_journal import npc_quest_markers
 
 from systems.story_database import scene_pages
 from ui.menu_art import draw_etched_panel
@@ -678,10 +679,11 @@ class NPCShopSystem:
     def draw_npcs(self, screen, include_player=False):
         ox,oy=self.scene.camera.x,self.scene.camera.y
         who=self.nearby() if not self.shop and not self.dialogue else None
-        investigation_target = None
-        if not self.quests.get('ancient_record_complete') and not (self.shop or self.dialogue):
-            looking_for_transcript = self.quests.get('ancient_record') and not self.quests.get('ancient_record_clue')
-            investigation_target = 'isaac' if looking_for_transcript else 'edwin'
+        quest_markers = {}
+        if not (self.shop or self.dialogue):
+            player = self.scene.combat_skills.snapshot['player']
+            quest_markers = npc_quest_markers(player, self.quests)
+        markers_to_draw = []
         # V9.8.9: Tall fixtures remain opaque. A hidden player is delayed and
         # composited transparently once, ABOVE the world (no double drawing).
         # Tables, chairs and all physics/collision rectangles are unchanged.
@@ -838,15 +840,37 @@ class NPCShopSystem:
                     if backrest is not None:
                         screen.blit(backrest, (round(seat['x']-ox),
                                                round(seat['y']-oy)))
-            if who is npc or npc.get('id') == investigation_target:
-                prefix = '任務 · ' if npc.get('id') == investigation_target else ''
-                action = '  E 交談' if who is npc else ''
-                label=self.font.render(prefix + npc['name'] + action,True,(250,232,185))
-                prompt_offset=int(npc.get('counter_prompt_offset_y',
-                                          92 if npc.get('pose')=='sit' else 100))
-                bg=label.get_rect(midbottom=(x,visual_y-prompt_offset)).inflate(16,10)
+            prompt_offset = int(npc.get('counter_prompt_offset_y',
+                                        92 if npc.get('pose') == 'sit' else 100))
+            marker_bottom = visual_y - prompt_offset
+            marker = quest_markers.get(npc['id'])
+            if who is npc:
+                hint = {'available': '可接取任務', 'objective': '任務目標',
+                        'turn_in': '可回報任務'}.get(marker)
+                label_text = npc['name'] + (f' · {hint}' if hint else '') + '  E 交談'
+                label = self.font.render(label_text, True, (250, 232, 185))
+                bg = label.get_rect(midbottom=(x, marker_bottom)).inflate(16, 10)
                 draw_etched_panel(screen, bg)
-                screen.blit(label,label.get_rect(center=bg.center))
+                screen.blit(label, label.get_rect(center=bg.center))
+                marker_bottom = bg.top - 4
+
+            if marker:
+                markers_to_draw.append((marker, x, marker_bottom - 15))
+
+        for marker, x, y in markers_to_draw:
+            self._draw_quest_marker(screen, marker, x, y)
+
+    def _draw_quest_marker(self, screen, marker, x, y):
+        symbol, color = {
+            'available': ('!', (255, 219, 105)),
+            'objective': ('…', (129, 218, 247)),
+            'turn_in': ('?', (152, 244, 183)),
+        }[marker]
+        diamond = ((x, y - 15), (x + 15, y), (x, y + 15), (x - 15, y))
+        pygame.draw.polygon(screen, (18, 19, 35), diamond)
+        pygame.draw.polygon(screen, color, diamond, width=2)
+        glyph = self.font.render(symbol, True, color)
+        screen.blit(glyph, glyph.get_rect(center=(x, y)))
 
     def _draw_wrapped(self,screen,text,pos,width,color):
         # Chinese text wraps by rendered pixel width, not English word count.
