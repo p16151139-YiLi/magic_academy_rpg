@@ -1,4 +1,4 @@
-from systems.academy_objective import investigation_step
+from systems.quest_journal import journal_entries
 from ui.menu_art import draw_arcane_star, draw_etched_panel, draw_meter
 
 import pygame
@@ -457,37 +457,20 @@ class PlayerMenu:
                 txt(description,xx+180,yy+8,13,(228,223,235))
         elif self.tab == 3:
             data = self.stat_allocation_panel.snapshot()['player']
-            flags = data.get('skill_quest_flags', {})
             world = self.world.npc_shop.quests if self.world else {}
-            challenge = self.inventory_panel.manager
-            challenge.reload()
-            elite_kills = challenge.data.get('elite_challenge_kills', 0)
-            milestones = (
-                ('新手訓練', flags.get('beginner_complete')),
-                ('職業突破', flags.get('breakthrough', {}).get(data.get('class_id'))),
-                ('清理遺跡外庭', world.get('ancient_ruins_cleared')),
-                ('擊敗守門人', world.get('gatekeeper_defeated')),
-                ('遺跡篇・回報艾德溫院長', self.world and self.world.npc_shop.ruins_chapter_complete),
-                ('星圖調查回報', world.get('star_chart_returned')),
-                (f'挑戰者勳章・越級擊敗菁英 {elite_kills}/3', elite_kills >= 3),
-            )
-            for i, (name, done) in enumerate(milestones):
-                x, y = 72 + (i // 4) * 433, 253 + (i % 4) * 49
-                panel((x, y, 416, 42), selected=bool(done))
-                txt(name, x + 14, y + 10, 16)
-                txt('已完成' if done else '未完成', x + 320, y + 10, 15,
-                    (174, 223, 185) if done else DIM)
-
-            status, objective = investigation_step(world)
-            panel((505, 400, 416, 42), selected=status == '已完成')
-            txt(f'古代魔法調查　{status}', 519, 402, 15, GOLD)
-            txt(objective, 519, 421, 14)
-
-            hunter_kills = challenge.data.get('hunter_kills', 0)
-            panel((72, 450, 849, 36), selected=hunter_kills >= 99)
-            txt(f'獵人勳章　擊敗怪物 {hunter_kills}/99', 86, 459, 16)
-            if challenge.data.get('lantern_wolf_story_read'):
-                txt('最後一盞燈・霧棲村', 515, 459, 16, GOLD)
+            entries = journal_entries(data, world)
+            if not entries:
+                panel((72, 253, 849, 50))
+                txt('目前沒有已接取的任務', 86, 269, 17, DIM)
+            for i, (name, status, objective) in enumerate(entries):
+                x, y = 72 + (i // 4) * 433, 253 + (i % 4) * 50
+                done = status == '已完成'
+                panel((x, y, 416, 46), selected=done)
+                txt(name, x + 14, y + (12 if done else 4), 17, GOLD)
+                txt(status, x + 320, y + (12 if done else 4), 15,
+                    (174, 223, 185) if done else GOLD)
+                if objective:
+                    txt(objective, x + 14, y + 24, 14)
 
         elif self.tab == 4:
             if self._map_directory is None:

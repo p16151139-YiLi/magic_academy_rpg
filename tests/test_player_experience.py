@@ -10,6 +10,7 @@ from systems import save_store
 from systems.academy_objective import investigation_step
 from systems.character_progression import calculate
 from systems.player_class_manager import PlayerClassManager
+from systems.quest_journal import journal_entries
 
 
 class BrowserStorage:
@@ -90,3 +91,17 @@ class PlayerExperienceTests(unittest.TestCase):
             self.assertEqual(investigation_step(quests)[0], expected)
             if flag:
                 quests[flag] = True
+
+    def test_journal_only_lists_accepted_quests(self):
+        player = {'class_id': 'ranged_mage', 'hunter_kills': 30}
+        self.assertEqual(journal_entries(player, {}), [])
+        self.assertEqual(journal_entries(player, {'breakthrough_started_melee_mage': True}), [])
+        self.assertEqual([row[:2] for row in journal_entries(player, {'ancient_record': True})],
+                         [('古代魔法調查', '進行中')])
+        player['side_quests'] = {'reading_notes': 'recovered'}
+        self.assertEqual([row[:2] for row in journal_entries(player, {
+            'ancient_record_complete': True, 'breakthrough_started_ranged_mage': True,
+        })], [
+            ('米菈的練習筆記', '待回報'), ('職業突破', '進行中'),
+            ('遺跡調查', '進行中'), ('古代魔法調查', '已完成'),
+        ])

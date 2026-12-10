@@ -302,6 +302,9 @@ class NPCShopSystem:
             elif flags['breakthrough'].get(class_id):
                 text = '你已通過目前職業的考核，可以在技能樹查看專屬技能。'
             else:
+                started = f'breakthrough_started_{class_id}'
+                if not self.quests.get(started):
+                    self.save_quest_flag(started)
                 d['breakthrough_exam'] = True
                 d['selected'] = 0
                 return

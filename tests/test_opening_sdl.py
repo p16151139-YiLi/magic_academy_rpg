@@ -43,6 +43,12 @@ class OpeningSDLTests(unittest.TestCase):
             self.assertEqual(shop.dialogue['mode'], 'reply')
             shop.handle_key(pygame.K_ESCAPE)
 
+        def render_journal(scene):
+            scene.player_menu.open(tab=3)
+            scene.draw()
+            self.assertFalse(scene._draw_error)
+            scene.player_menu.close()
+
         def draw(manager):
             nonlocal frames, step, saved_position
             frames += 1
@@ -69,6 +75,7 @@ class OpeningSDLTests(unittest.TestCase):
             elif name == 'class_selection':
                 key(pygame.K_RETURN)
             elif name == 'academy_entrance':
+                render_journal(scene)
                 self.assertEqual(scene.combat_skills.snapshot['player']['class_id'], 'ranged_mage')
                 self.assertEqual(scene.combat_skills.stats()['max_mp'], 80)
                 self.assertFalse(scene.combat_skills._can('ranged_meteor'))
@@ -92,6 +99,7 @@ class OpeningSDLTests(unittest.TestCase):
             else:
                 converse(scene, 'edwin')
                 self.assertEqual(investigation_step(scene.npc_shop.quests)[0], '進行中')
+                render_journal(scene)
                 scene.player_world.transition('library_portal')
             step = next(steps, None)
 
