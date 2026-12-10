@@ -373,6 +373,18 @@ class BalancedSkillArtwork:
         # Both ray endpoints were computed in CombatSkills from this muzzle.
         return True
 
+    @classmethod
+    def arrow_draw_position(cls, effect):
+        """Start the arrow at the bow in the approved frame, then join its hit path."""
+        face = cls.cardinal(effect['direction'])
+        # F10 bow anchors relative to the center of the 24x18 foot collider.
+        anchors = {'down': (0, -32), 'left': (-31, -47),
+                   'right': (31, -47), 'up': (1, -71)}
+        dx, dy = anchors[face]
+        blend = max(0.0, 1.0 - effect.get('elapsed', 0.0) / .18)
+        x, y = effect['position']
+        return x + dx * blend, y + dy * blend
+
     def draw_projectile_or_beam(self,screen,camera,fx):
         self.load()
         sid=fx.get('sid')
@@ -390,7 +402,7 @@ class BalancedSkillArtwork:
             idx=min(len(frames)-1,int((1-min(1,fx.get('remaining',0)/.3))*len(frames)))
         src=frames[idx]
         if sid=='balanced_arrow':
-            center=fx['position'];direction=fx['direction']
+            center=self.arrow_draw_position(fx);direction=fx['direction']
             base=pygame.transform.smoothscale(src,(120,60))
         else:
             a=fx['start'];b=fx['end'];center=((a[0]+b[0])/2,(a[1]+b[1])/2)

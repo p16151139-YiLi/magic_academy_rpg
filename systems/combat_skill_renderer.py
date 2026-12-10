@@ -96,8 +96,12 @@ class CombatSkillRenderer:
             elif sid == 'magic_bolt' and kind == 'projectile':
                 self.remaining_art.draw_magic_bolt(screen,camera,fx)
             elif sid == 'balanced_arrow' and kind == 'projectile':
-                self.directional_art.draw(screen, camera, 'arrow_wake', fx['position'],
-                                          direction, elapsed, .32, 72, loop=True)
+                # Let the bow release and the arrow silhouette read before
+                # the projectile's trailing effect appears.
+                if elapsed >= .075:
+                    arrow_pos = self.balanced_art.arrow_draw_position(fx)
+                    self.directional_art.draw(screen, camera, 'arrow_wake', arrow_pos,
+                                              direction, elapsed - .075, .32, 72, loop=True)
                 self.balanced_art.draw_projectile_or_beam(screen,camera,fx)
             elif sid == 'balanced_burst' and kind == 'beam':
                 self.balanced_art.draw_projectile_or_beam(screen,camera,fx)

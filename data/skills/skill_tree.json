@@ -409,7 +409,7 @@
       "scope": "balanced_mage",
       "kind": "projectile",
       "max_level": 5,
-      "description": "遠程型態單體魔法攻擊",
+      "description": "均衡型法師在遠程型態召喚魔法弓，拉弦後射出魔力箭。",
       "effect": {
         "damage": [
           1.12,
