@@ -711,9 +711,7 @@ class NPCShopSystem:
             # exactly once, after its seated NPC, so the back hides the torso
             # while the head remains visible. Never overlay part of the same
             # chair a second time; never cut sprites from map images.
-            if (self.scene.map_id == 'academy_classroom' and
-                    chair.get('occupied_by') and chair.get('facing') == 'up' and
-                    chair.get('chair_art_version','').startswith('V9827')):
+            if chair.get('occupied_by') and chair.get('draw_over_sitter'):
                 continue
             entities.append((float(chair['seat_anchor'][1]-1 if chair.get('occupied_by') else chair['y']+chair['height']-7),-1,'chair',chair))
         if include_player:
@@ -808,18 +806,12 @@ class NPCShopSystem:
                                 npc.get('sprite_scale',1.0), npc.get('pose','stand'),
                                 alpha=npc_alpha,
                                 fade_upper_only=self.scene.map_data.get(
-                                    'independent_upper_occlusion_v9821',False),
-                                clip_bottom_y=(npc['counter_clip_world_y']-oy)
-                                    if self.scene.map_id=='item_shop' and
-                                       npc.get('counter_clip_world_y') is not None
-                                    else None)
+                                    'independent_upper_occlusion_v9821',False))
             # Back-facing seated students need a FRONT chair-back pass.
             # Previously the entire NPC (including boots) was painted over the
             # chair. Depth-sorting alone cannot represent the tall seat back.
             # Keep chair art independent; never erase/crop NPC feet to hide it.
-            if (npc.get('pose') == 'sit' and direction == 'up' and
-                    self.scene.map_id == 'academy_classroom' and
-                    self.seat_for_npc(npc).get('chair_art_version','').startswith('V9827')):
+            if npc.get('pose') == 'sit' and self.seat_for_npc(npc).get('draw_over_sitter'):
                 # One chair and one NPC, both truly independent PNGs. The
                 # rear-chair image is intentionally placed in FRONT of the
                 # lower seated sprite; the actor's head remains above it.

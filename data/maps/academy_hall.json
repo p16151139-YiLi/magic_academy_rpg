@@ -690,25 +690,25 @@
   "occluders": [],
   "decals": [
     {
-      "image": "assets/maps/foreground/doors/flat_2d_academy_door.png",
+      "image": "assets/maps/academy_interiors/door_library.png",
       "x": 227,
       "y": 760,
       "comment": "library_portal 一樓 2D 平面門"
     },
     {
-      "image": "assets/maps/foreground/doors/flat_2d_academy_door.png",
+      "image": "assets/maps/academy_interiors/door_item_shop.png",
       "x": 585,
       "y": 760,
       "comment": "item_shop_portal 一樓 2D 平面門"
     },
     {
-      "image": "assets/maps/foreground/doors/flat_2d_academy_door.png",
+      "image": "assets/maps/academy_interiors/door_weapon_shop.png",
       "x": 1005,
       "y": 760,
       "comment": "weapon_shop_portal 一樓 2D 平面門"
     },
     {
-      "image": "assets/maps/foreground/doors/flat_2d_academy_door.png",
+      "image": "assets/maps/academy_interiors/door_classroom.png",
       "x": 1368,
       "y": 760,
       "comment": "classroom_portal 一樓 2D 平面門"

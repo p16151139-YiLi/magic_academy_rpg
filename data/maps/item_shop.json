@@ -4,7 +4,7 @@
   "width": 1672,
   "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/item_shop_independent_counter.png",
+  "background": "assets/maps/academy_interiors/item_shop.png",
   "spawn_points": {
     "default": [
       824,
@@ -277,7 +277,7 @@
       "idle_animation": false,
       "draw_depth": 275,
       "render_note": "Independent counter covers merchant via the furniture depth pass.",
-      "sprite_visual_offset_y_px": 75,
+      "sprite_visual_offset_y_px": 55,
       "sprite_scale": 1.0,
       "activity": "shopkeeping",
       "talk_animation": true,
@@ -459,7 +459,7 @@
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/item_shop_independent_counter.png"
+    "ground": "assets/maps/academy_interiors/item_shop.png"
   },
   "collision_calibration_version": "V9.8.57_user_uploaded_background_pixel_geometries",
   "occluders": [],
@@ -471,7 +471,7 @@
       "y": 272,
       "width": 464,
       "height": 171,
-      "image": "assets/maps/furniture/item_shop_independent_counter.png",
+      "image": "assets/maps/academy_interiors/counter_item_shop.png",
       "depth_y": 440,
       "solid": true,
       "render_over_baked_background": true,

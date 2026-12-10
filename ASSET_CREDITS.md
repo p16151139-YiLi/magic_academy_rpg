@@ -43,3 +43,7 @@ Melee and ranged class turnaround poses: generated original artwork for this pro
 ## 均衡型法師魔力劍
 - `docs/skill_art/balanced_slash_imagegen_source.png`：OpenAI ImageGen 原始透明圖集，四方向各四張獨立生成的蓄力、揮出、命中與消散影格。
 - `assets/characters/sprites/balanced_mage/combat_action_melee.png`：把生成圖各格裁切、對齊並按原遊戲 12 格時間軸合成。角色與手持武器像素來自原遊戲的無書版近戰圖集，新增特效直接使用 AI 格；角色命中索引 7 配對 AI 命中畫面。
+
+## 學院室內場景與坐姿
+- `assets/maps/academy_interiors/`：OpenAI ImageGen 重新生成的教室、圖書館、星露雜貨店、赤鐵武器鋪背景。以各原場景為構圖參考。大廳四扇門、椅子與兩間店的服務櫃台分開輸出為透明 PNG。
+- `assets/characters/npcs/academy_interiors/`：OpenAI ImageGen 依原角色造型生成八名背向坐姿學生、兩名前向閱讀 NPC 的完整透明人像。遊戲依座標將完整的角色、椅背與桌子分層繪製。

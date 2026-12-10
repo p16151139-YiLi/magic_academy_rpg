@@ -4,7 +4,7 @@
   "width": 1672,
   "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/weapon_shop.png",
+  "background": "assets/maps/academy_interiors/weapon_shop.png",
   "spawn_points": {
     "default": [
       836,
@@ -278,7 +278,7 @@
       "sprite": "npc_grant",
       "behavior": "stationary",
       "pose": "stand",
-      "facing": "left",
+      "facing": "right",
       "face_player": false,
       "draw_depth": 397,
       "idle_animation": true,
@@ -305,13 +305,13 @@
         1140,
         540
       ],
-      "sprite_visual_offset_y_px": 25
+      "sprite_visual_offset_y_px": -5
     }
   ],
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/weapon_shop.png"
+    "ground": "assets/maps/academy_interiors/weapon_shop.png"
   },
   "collision_calibration_version": "v8_exact_new_background",
   "occluders": [],
@@ -411,7 +411,7 @@
     },
     {
       "id": "weapon_shop_counter",
-      "image": "assets/maps/furniture/weapon_forging_counter.png",
+      "image": "assets/maps/academy_interiors/counter_weapon_shop.png",
       "x": 726,
       "y": 338,
       "width": 778,

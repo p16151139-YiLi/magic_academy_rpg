@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import unittest
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -31,3 +33,26 @@ class ProjectIntegrityTests(unittest.TestCase):
         for class_id, portrait in portraits.items():
             with self.subTest(class_id=class_id):
                 self.assertTrue((ROOT / portrait['portrait']).is_file())
+
+    def test_generated_room_sprites_have_clear_alpha_borders(self):
+        room_dir = ROOT / 'assets/maps/academy_interiors'
+        for room in ('academy_classroom', 'academy_library', 'item_shop', 'weapon_shop'):
+            data = read(f'data/maps/{room}.json')
+            self.assertEqual(data['layers']['ground'], data['background'])
+            with Image.open(ROOT / data['background']) as background:
+                self.assertEqual(background.size, (data['width'], data['height']))
+
+        sprites = list(room_dir.glob('door_*.png')) + list(room_dir.glob('chair_*.png'))
+        sprites += list(room_dir.glob('counter_*.png'))
+        sprites += list((ROOT / 'assets/characters/npcs/academy_interiors').glob('*.png'))
+        self.assertEqual(len(sprites), 19)
+        for path in sprites:
+            with self.subTest(path=path.name), Image.open(path) as sprite:
+                self.assertEqual(sprite.mode, 'RGBA')
+                bounds = sprite.getchannel('A').getbbox()
+                self.assertIsNotNone(bounds)
+                left, top, right, bottom = bounds
+                self.assertGreater(left, 0)
+                self.assertGreater(top, 0)
+                self.assertLess(right, sprite.width)
+                self.assertLess(bottom, sprite.height)

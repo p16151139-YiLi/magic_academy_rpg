@@ -41,9 +41,9 @@ class NPCSpriteLibrary:
                     raise ValueError('商店 NPC 圖片不含可見人物: '+str(path))
                 # Keep the full original PNG on disk. In-memory alpha bounds
                 # are only used to align its size and feet anchor correctly.
-                sprite=raw.subsurface(bounds).copy()
-                self.cache[name]=[[sprite for _ in range(4)] for _ in range(4)]
-                self.reference_heights[name]=sprite.get_height()
+                sprite = raw.subsurface(raw.get_bounding_rect()).copy()
+                self.cache[name] = [[sprite for _ in range(4)] for _ in range(4)]
+                self.reference_heights[name] = bounds.height
             return self.cache[name]
         if entry.get('mode')!='four_direction_atlas':
             raise ValueError(f'{name} 是固定坐姿角色，禁止使用未校正的站立方向圖集')
@@ -71,13 +71,13 @@ class NPCSpriteLibrary:
                     if not bounds.height or bounds.height==reference:
                         continue
                     factor=reference/bounds.height
-                    width=max(1,round(bounds.width*factor))
-                    height=max(1,round(bounds.height*factor))
-                    cropped=frame.subsurface(bounds).copy()
-                    corrected=pygame.transform.scale(cropped,(width,height))
-                    cell=pygame.Surface((fw,fh),pygame.SRCALPHA)
-                    cell.blit(corrected,((fw-width)//2,max(0,fh-height-4)))
-                    atlas[row][col]=cell
+                    extent = frame.get_bounding_rect()
+                    width = max(1, round(extent.width * factor))
+                    height = max(1, round(extent.height * factor))
+                    # A frame may grow wider than its atlas cell. Scale the
+                    # complete sprite and anchor it in render(), outside the grid.
+                    atlas[row][col] = pygame.transform.scale(
+                        frame.subsurface(extent), (width, height))
             self.cache[name]=atlas
             self.reference_heights[name]=reference
         return self.cache[name]
@@ -111,15 +111,14 @@ class NPCSpriteLibrary:
             visible=raw.get_bounding_rect(min_alpha=25)
             if visible.height<=0:
                 raise ValueError('坐姿模型是空白圖片：'+str(path))
-            cropped=raw.subsurface(visible).copy()
-            # Preserve original width/height ratio. Never widen a narrow model to
-            # an arbitrary minimum, which previously distorted limbs and shoes.
-            target_h=max(1,int(target_h))
-            target_w=max(1,round(visible.width*target_h/visible.height))
-            self.seated_cache[key]=pygame.transform.scale(cropped,(target_w,target_h))
+            extent = raw.get_bounding_rect()
+            factor = max(1, int(target_h)) / visible.height
+            dimensions = (max(1, round(extent.width * factor)),
+                          max(1, round(extent.height * factor)))
+            self.seated_cache[key] = pygame.transform.scale(raw.subsurface(extent), dimensions)
         return self.seated_cache[key]
 
-    def render(self,surface,name,direction,moving,frame,x,y,scale=1.0,pose='stand',alpha=255,fade_upper_only=False,clip_bottom_y=None):
+    def render(self,surface,name,direction,moving,frame,x,y,scale=1.0,pose='stand',alpha=255,fade_upper_only=False):
         if pose=='sit':
             if moving:
                 raise ValueError('坐姿 NPC 不可播放行走動畫')
@@ -164,14 +163,4 @@ class NPCSpriteLibrary:
                             special_flags=pygame.BLEND_RGBA_MULT)
             else:
                 sprite.set_alpha(alpha)
-        if clip_bottom_y is not None:
-            # The approved counter is baked into the BACKGROUND. Hide the lower
-            # merchant sprite behind it using a screen clip, never a cropped
-            # duplicate counter image or second drawing of the character.
-            old_clip=surface.get_clip()
-            limit=max(0,round(clip_bottom_y))
-            surface.set_clip(old_clip.clip(pygame.Rect(0,0,surface.get_width(),limit)))
-            surface.blit(sprite,(round(x-visible.centerx),round(y-visible.bottom)))
-            surface.set_clip(old_clip)
-        else:
-            surface.blit(sprite,(round(x-visible.centerx),round(y-visible.bottom)))
+        surface.blit(sprite, (round(x - visible.centerx), round(y - visible.bottom)))

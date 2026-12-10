@@ -4,7 +4,7 @@
   "width": 1672,
   "height": 941,
   "tile_size": 32,
-  "background": "assets/maps/backgrounds/academy_library_v9814_architecture.png",
+  "background": "assets/maps/academy_interiors/academy_library.png",
   "spawn_points": {
     "default": [
       837,
@@ -92,7 +92,8 @@
       "seat_id": "lib13_left_back_A",
       "seated_sprite_art": "v9817_user_approved_independently_generated_png",
       "seated_visual_height_px": 73,
-      "sprite_scale": 0.77659574,
+      "sprite_pose_adjust_y_px": 22,
+      "sprite_scale": 0.89361702,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 84,
@@ -184,7 +185,8 @@
       "seat_id": "lib13_left_back_B",
       "seated_visual_height_px": 73,
       "seated_sprite_art": "v9818_new_independent_generated_sprite_including_one_chair_94px",
-      "sprite_scale": 0.77659574,
+      "sprite_pose_adjust_y_px": 22,
+      "sprite_scale": 0.89361702,
       "scale_check_v9846": {
         "player_visible_height_px": 90,
         "target_npc_visible_height_px": 85,
@@ -287,7 +289,7 @@
   "enemies": [],
   "music": null,
   "layers": {
-    "ground": "assets/maps/backgrounds/academy_library_v9814_architecture.png"
+    "ground": "assets/maps/academy_interiors/academy_library.png"
   },
   "save_crystals": [
     {
@@ -336,7 +338,7 @@
   "chairs": [
     {
       "id": "lib13_left_back_A",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
+      "image": "assets/maps/academy_interiors/chair_front_library.png",
       "x": 373,
       "y": 623,
       "width": 82,
@@ -389,7 +391,7 @@
     },
     {
       "id": "lib13_left_back_B",
-      "image": "assets/maps/furniture/academy_highback_chair_down.png",
+      "image": "assets/maps/academy_interiors/chair_front_library.png",
       "x": 523,
       "y": 623,
       "width": 82,
@@ -443,7 +445,7 @@
     },
     {
       "id": "lib13_left_front_1",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 341,
       "y": 744,
       "width": 82,
@@ -481,7 +483,7 @@
     },
     {
       "id": "lib13_left_front_2",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 420,
       "y": 744,
       "width": 82,
@@ -519,7 +521,7 @@
     },
     {
       "id": "lib13_left_front_3",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 499,
       "y": 744,
       "width": 82,
@@ -557,7 +559,7 @@
     },
     {
       "id": "lib13_side_upper_L",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 123,
       "y": 350,
       "width": 82,
@@ -595,7 +597,7 @@
     },
     {
       "id": "lib13_side_upper_R",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 1398,
       "y": 350,
       "width": 82,
@@ -633,7 +635,7 @@
     },
     {
       "id": "lib13_side_upper_L_second",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 213,
       "y": 350,
       "width": 82,
@@ -671,7 +673,7 @@
     },
     {
       "id": "lib13_side_upper_R_second",
-      "image": "assets/maps/furniture/academy_highback_chair_up.png",
+      "image": "assets/maps/academy_interiors/chair_back_library.png",
       "x": 1488,
       "y": 350,
       "width": 82,

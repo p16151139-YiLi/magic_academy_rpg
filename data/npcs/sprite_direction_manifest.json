@@ -64,7 +64,7 @@
       "frame_columns": 4,
       "visual_audit": "Manual visual review of all four animation frames in each direction row: down/front face and feet down; left row face, torso and feet left; right row face, torso and feet right; up row rear view. Direction row order is down, left, right, up.",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_green_original.png"
+        "up": "assets/characters/npcs/academy_interiors/cora_seated_up.png"
       },
       "visual_direction_audit": {
         "down": {
@@ -113,7 +113,7 @@
       "frame_columns": 4,
       "visual_audit": "Manual visual review of all four animation frames in each direction row: down/front face and feet down; left row face, torso and feet left; right row face, torso and feet right; up row rear view. Direction row order is down, left, right, up.",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_lavender_original.png"
+        "up": "assets/characters/npcs/academy_interiors/leo_seated_up.png"
       },
       "visual_direction_audit": {
         "down": {
@@ -460,7 +460,7 @@
       "standing_atlas_status": "disabled_legacy_front_only",
       "visual_note": "固定坐姿；不呼叫舊的四方向站立圖集",
       "seated_assets": {
-        "down": "assets/characters/npcs/independent/scale_v9846/npc_selena_transparent_original.png"
+        "down": "assets/characters/npcs/academy_interiors/selena_seated_down.png"
       },
       "visual_audit": "Seated-only sprite: front/down face, torso, knees and feet all oriented toward the desk; no standing atlas fallback.",
       "visual_direction_audit": {
@@ -571,7 +571,7 @@
       },
       "v985_source": "new independent 5x4 directional character art (real directional views)",
       "seated_assets": {
-        "down": "assets/characters/npcs/independent/scale_v9846/npc_nina_transparent_original.png"
+        "down": "assets/characters/npcs/academy_interiors/nina_seated_down.png"
       },
       "asset_origin": "Independently image-generated seated figure including its own chair: single rendered seat; not cropped from a game map.",
       "seated_review_version": "v9818_chair_embedded_single_render_94px",
@@ -709,7 +709,7 @@
     "npc_student_anya": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_silver_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_anya_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
@@ -718,7 +718,7 @@
     "npc_student_fio": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_brown_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_fio_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
@@ -727,7 +727,7 @@
     "npc_student_kati": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_blue_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_kati_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
@@ -736,7 +736,7 @@
     "npc_student_iven": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_pink_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_iven_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
@@ -745,7 +745,7 @@
     "npc_student_vira": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_blonde_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_vira_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
@@ -754,7 +754,7 @@
     "npc_student_ron": {
       "mode": "seated_only",
       "seated_assets": {
-        "up": "assets/characters/npcs/classroom_v9826/back_seated_black_original.png"
+        "up": "assets/characters/npcs/academy_interiors/student_ron_seated_up.png"
       },
       "seated_source_v9825": "independently generated back-facing sitter, never cut from a scene",
       "seated_visible_height_v9825": 70,
